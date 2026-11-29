@@ -7,7 +7,7 @@ python -m news_desk --n 2      초안 수를 바꿈
 - 뉴스: 네이버 API HUB 뉴스 검색(키가 있으면) → 없거나 모자라면 구글 뉴스 RSS. 최근 하루치 제목·요약.
 - 한국소비자원 보도자료(kca.go.kr 보도자료 목록): 새 글이면 여러 언론 규칙 없이 넣고, 메일 위에 따로 모아 알려 줌 (2026-11-15).
 - 고르기: AI가 기사로 다시 쓸 만한 이슈 10개를 고름 (소비자 피해·물가·금융·통신·유통·공정위·소비자원 등).
-- 초안(--n 4로 켤 때만): 고른 이슈 위 4개를 원문(제목·요약·본문 앞부분)만 보고 경기일보 오민주 기자 문체로 1300자 안팎 새로 씀.
+- 초안(운영자 2026-11-29: 고른 이슈 전부, --n 0이면 끔): 고른 이슈마다 원문(제목·요약·본문 앞부분)만 보고 경기일보 오민주 기자 문체로 1300자 안팎 새로 씀.
   문장은 처음부터 새로 쓰고, 지어낸 인터뷰는 【가안】 표시 (운영자가 실제로 바꿈). 숫자는 원문에 있는 것만.
 - 원문과 문장이 너무 비슷하면(네이버 자체기사 기준: 90% 비슷한 문장) 메일에 표시.
 - 받는 사람: 서버 설정 NEWS_DESK_TO (쉼표로 여럿), 없으면 OPS_EMAIL.
@@ -26,8 +26,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 MODEL = 'gpt-6-luna'
-DRAFTS = 0  # 운영자 2026-11-10: 초안 말고 이슈 정리만 (--n 4로 초안도 붙일 수 있음)
 PICKS = 10
+DRAFTS = PICKS  # 운영자 2026-11-29: 고른 이슈 전부 오민주 기자 문체 기사로도 (이슈 바로 밑에, 복사하기 편하게). --n 0이면 이슈 정리만
 QUERIES = ['소비자 피해', '소비자원', '공정위', '리콜', '환불', '가격 인상', '물가', '소비자물가', '금리', '대출',
            '카드사', '보험료', '통신요금', '배달앱', '쿠팡', '플랫폼 수수료', '프랜차이즈', '식품 이물', '전세 사기',
            '보이스피싱', '구독 해지', '항공권 환불', '중고거래', '국정감사 소비자']
@@ -260,6 +260,10 @@ def today_yamas(day):
     return [(t, (sm or '').split('\n')[0], f'https://{host}/admin/life/{i}') for i, t, sm in rows]
 
 
+def draft_text(dr):
+    return '\n'.join([dr.get('title') or ''] + ['- ' + x for x in dr.get('deck') or []] + [''] + [p for p in (dr.get('body') or '').split('\n') if p.strip()])
+
+
 def render(today, issues, items, drafts, kca=(), alerts=(), yamas=()):
     d = f'{today.month}월 {today.day}일({KO_WEEK[today.weekday()]})'
     wrap = 'font-family:Pretendard,Apple SD Gothic Neo,Malgun Gothic,sans-serif;color:#191f28;line-height:1.7;word-break:keep-all;max-width:680px;margin:0 auto;padding:24px 16px;background:#F6F2EC'
@@ -267,7 +271,7 @@ def render(today, issues, items, drafts, kca=(), alerts=(), yamas=()):
     h = [f'<div style="{wrap}"><div style="border-bottom:3px solid #191f28;padding-bottom:12px">'
          f'<div style="color:#EF920E;font-weight:800;font-size:13px">소비자를위한신문 · 아침 데스크</div>'
          f'<div style="font-size:26px;font-weight:800;margin:4px 0 2px">{d} 경제·소비자 이슈 {len(issues)}</div>'
-         '<div style="color:#4e5968">어제와 오늘 나온 뉴스 가운데 우리가 받아 쓸 만한 것만 골랐어요.</div></div>',
+         '<div style="color:#4e5968">어제와 오늘 나온 뉴스 가운데 우리가 받아 쓸 만한 것만 골랐어요.' + (' 이슈마다 밑에 기사로 쓴 글이 있어요. 흰 상자 안을 그대로 복사하세요.' if any(drafts) else '') + '</div></div>',
          f'<div style="{card};margin-top:18px"><b>오늘 목차</b><ol style="margin:6px 0 0;padding-left:20px;color:#4e5968">'
          + ''.join(f'<li>{e(i.get("title") or i.get("issue"))}</li>' for i in issues) + '</ol></div>']
     if kca:  # 운영자 2026-11-15: 소비자원 새 보도자료는 AI가 안 골라도 전부 알려 줌
@@ -280,6 +284,17 @@ def render(today, issues, items, drafts, kca=(), alerts=(), yamas=()):
     if yamas:
         h.append(f'<div style="{card};border:2px solid #191f28"><b>소비자 취재 야마 {len(yamas)}건</b> <span style="color:#8b95a1;font-size:13px">관리자 기사 목록에 취재 메모로 있어요</span><ul style="margin:6px 0 0;padding-left:20px">'
                  + ''.join(f'<li><a href="{e(u)}" style="color:#191f28;font-weight:700">{e(t)}</a><br><span style="color:#4e5968">{e(x)}</span></li>' for t, x, u in yamas) + '</ul></div>')
+    def draft_html(dr):
+        # 운영자 2026-11-29: 복사하기 편하게 — 제목·부제·본문만 한 상자에 (꾸밈 없이), 드래그 한 번으로 복사
+        body = ''.join(f'<p style="margin:0 0 14px">{e(p)}</p>' for p in (dr.get('body') or '').split('\n') if p.strip())
+        warn = f' · <span style="color:#F04452">원문과 비슷한 문장 {round(dr["similar"] * 100)}% (다시 고쳐 쓰세요)</span>' if dr.get('similar', 0) >= .1 else ''
+        needs = ''.join(f'<li>{e(x)}</li>' for x in dr.get('needs') or [])
+        return (f'<div style="margin:12px 0 0;border:1px solid #E5E8EB;border-radius:12px;padding:18px;background:#fff">'
+                f'<div style="color:#8b95a1;font-size:13px;margin:0 0 10px">기사로 쓰면 · {dr.get("chars", 0):,}자 · 【가안】은 실제 취재로 바꿔 주세요{warn}</div>'
+                f'<div style="font-size:15px;line-height:1.8;color:#191f28"><p style="margin:0 0 6px;font-size:18px;font-weight:800">{e(dr.get("title"))}</p>'
+                + ''.join(f'<p style="margin:0;font-weight:600;color:#4e5968">- {e(x)}</p>' for x in dr.get('deck') or []) + f'<p style="margin:0 0 14px"></p>{body}</div>'
+                + (f'<div style="border-top:1px solid #F2F4F6;margin-top:6px;padding-top:8px;color:#4e5968;font-size:13px"><b>기자가 채울 것</b><ul style="margin:4px 0 0;padding-left:18px">{needs}</ul></div>' if needs else '')
+                + '</div>')
     for n, i in enumerate(issues, 1):
         arts = [a for k in i.get('ids', []) if isinstance(k, int) and 0 < k <= len(items) for a in [items[k - 1]] + items[k - 1].get('also', [])][:5]
         links = ''.join(f'<a href="{e(a["url"])}" style="color:#8b95a1;margin-right:12px">{e(a["source"] or "원문")}</a>' for a in arts)
@@ -290,18 +305,14 @@ def render(today, issues, items, drafts, kca=(), alerts=(), yamas=()):
                  f'<div style="margin:0 0 10px">{e(i.get("fact") or i.get("why"))}</div>'
                  '<table style="border-top:1px solid #E8E1D7;width:100%;font-size:15px;padding-top:6px;border-collapse:collapse">'
                  + row('더할 방향', i.get('angle')) + row('더 찾을 것', i.get('more')) + row('인터뷰', i.get('people')) +
-                 f'</table><div style="font-size:13px;margin-top:10px">{links}</div></div>')
-    for n, dr in enumerate(drafts, 1):
-        if not dr: continue
-        body = ''.join(f'<p style="margin:0 0 12px">{e(p)}</p>' for p in dr.get('body', '').split('\n') if p.strip())
-        h.append(f'<div style="{card}"><div style="color:#EF920E;font-weight:700">초안 {n} · {e(dr.get("category"))} · {dr["chars"]:,}자</div>'
-                 f'<div style="font-size:19px;font-weight:800;margin:6px 0">{e(dr.get("title"))}</div>'
-                 + ''.join(f'<div style="color:#4e5968;font-weight:600">{e(x)}</div>' for x in dr.get('deck') or []) + f'<div style="margin-top:14px">{body}</div></div>')
+                 f'</table><div style="font-size:13px;margin-top:10px">{links}</div>'
+                 + (draft_html(drafts[n - 1]) if n <= len(drafts) and drafts[n - 1] else '') + '</div>')
     h.append('<div style="color:#8b95a1;font-size:13px;margin-top:20px">매일 아침 6시 30분에 와요. 고른 기준: 소비자 지갑·피해에 닿고 숫자나 기업 실명이 있는 것.</div></div>')
     text = f'{d} 경제·소비자 이슈\n\n' + (('한국소비자원 새 보도자료\n' + '\n'.join(f'- {k["title"]} {k["url"]}' for k in kca) + '\n\n') if kca else '') + ''.join(
         f'새 {name}\n' + '\n'.join(f'- {x}' for x in lines) + '\n\n' for name, lines, src in alerts) + (('소비자 취재 야마\n' + '\n'.join(f'- {t} {u}' for t, x, u in yamas) + '\n\n') if yamas else '') + '\n\n'.join(
         f'{n}. [{i.get("category")}] {i.get("title") or i.get("issue")}\n{i.get("fact", "")}\n- 더할 방향: {i.get("angle", "")}\n- 더 찾을 것: {i.get("more", "")}\n- 인터뷰: {i.get("people", "")}\n'
-        + '\n'.join('  ' + items[k - 1]['url'] for k in i.get('ids', []) if isinstance(k, int) and 0 < k <= len(items)) for n, i in enumerate(issues, 1))
+        + '\n'.join('  ' + items[k - 1]['url'] for k in i.get('ids', []) if isinstance(k, int) and 0 < k <= len(items))
+        + (('\n\n[기사로 쓰면]\n' + draft_text(drafts[n - 1])) if n <= len(drafts) and drafts[n - 1] else '') for n, i in enumerate(issues, 1))
     return f'[아침 데스크] {d} 경제·소비자 이슈 {len(issues)}' + (f' · 소비자원 보도자료 {len(kca)}' if kca else ''), text, ''.join(h)
 
 
@@ -318,10 +329,11 @@ def run(n_drafts=DRAFTS, dry=False, today=None, send=None):
     if len(items) < 5: raise RuntimeError(f'모은 뉴스가 {len(items)}개뿐이에요')
     listing = '\n'.join(f'{n}. {it["title"]} (' + ('소비자원 보도자료' if it.get('kca') else f'{it["outlets"]}개 언론{", 통신사" if it.get("wire") else ""}') + f') — {it["summary"][:120]}' for n, it in enumerate(items, 1))
     issues = [i for i in (chat(PICK_SYSTEM, '[지난 하루 뉴스]\n' + listing, 3000).get('issues') or []) if isinstance(i, dict)][:PICKS]
-    drafts = []
-    for i in issues[:n_drafts]:
-        try: drafts.append(write_draft(i, items, today))
-        except Exception as ex: print('초안 실패:', i.get('issue'), ex); drafts.append(None)
+    def one(i):
+        try: return write_draft(i, items, today)
+        except Exception as ex: print('초안 실패:', i.get('issue'), ex); return None
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(4) as pool: drafts = list(pool.map(one, issues[:n_drafts]))  # 운영자 2026-11-29: 10편이라 4개씩 같이 씀
     try:
         import public_data
         alerts = public_data.fresh_alerts()
