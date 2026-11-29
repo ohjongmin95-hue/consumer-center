@@ -7,8 +7,8 @@ python -m news_desk --n 2      초안 수를 바꿈
 - 뉴스: 네이버 API HUB 뉴스 검색(키가 있으면) → 없거나 모자라면 구글 뉴스 RSS. 최근 하루치 제목·요약.
 - 한국소비자원 보도자료(kca.go.kr 보도자료 목록): 새 글이면 여러 언론 규칙 없이 넣고, 메일 위에 따로 모아 알려 줌 (2026-11-15).
 - 고르기: AI가 기사로 다시 쓸 만한 이슈 10개를 고름 (소비자 피해·물가·금융·통신·유통·공정위·소비자원 등).
-- 초안(운영자 2026-11-29: 고른 이슈 전부, --n 0이면 끔): 고른 이슈마다 원문(제목·요약·본문 앞부분)만 보고 경기일보 오민주 기자 문체로 1300자 안팎 새로 씀.
-  문장은 처음부터 새로 쓰고, 지어낸 인터뷰는 【가안】 표시 (운영자가 실제로 바꿈). 숫자는 원문에 있는 것만.
+- 초안(운영자 2026-11-29: 고른 이슈 전부, --n 0이면 끔): 고른 이슈마다 '전담 기사작성 데스크' 지침대로 본문 1,000~1,200자 새로 씀.
+  같은 이슈 다른 언론 기사까지 본문을 읽어 사실을 모두 합침(우라까이). 지어낸 멘트·숫자 없음. 출력: 제목 3개·부제·본문·추가 취재·출처·자체 평가.
 - 원문과 문장이 너무 비슷하면(네이버 자체기사 기준: 90% 비슷한 문장) 메일에 표시.
 - 받는 사람: 서버 설정 NEWS_DESK_TO (쉼표로 여럿), 없으면 OPS_EMAIL.
 - AI 비용: GPT-6 Luna 하루 다섯 번쯤 부름 (관리자 > AI 사용량 '기사 데스크'에서 확인).
@@ -27,7 +27,7 @@ from pathlib import Path
 
 MODEL = 'gpt-6-luna'
 PICKS = 10
-DRAFTS = PICKS  # 운영자 2026-11-29: 고른 이슈 전부 오민주 기자 문체 기사로도 (이슈 바로 밑에, 복사하기 편하게). --n 0이면 이슈 정리만
+DRAFTS = PICKS  # 운영자 2026-11-29: 고른 이슈 전부 기사로도 ('전담 기사작성 데스크' 지침) (이슈 바로 밑에, 복사하기 편하게). --n 0이면 이슈 정리만
 QUERIES = ['소비자 피해', '소비자원', '공정위', '리콜', '환불', '가격 인상', '물가', '소비자물가', '금리', '대출',
            '카드사', '보험료', '통신요금', '배달앱', '쿠팡', '플랫폼 수수료', '프랜차이즈', '식품 이물', '전세 사기',
            '보이스피싱', '구독 해지', '항공권 환불', '중고거래', '국정감사 소비자']
@@ -196,25 +196,28 @@ PICK_SYSTEM = ('너는 소비자 전문 일간지 「소비자를위한신문」
                '- more: 더 찾아볼 공개 자료 한 줄 (국감 자료, 통계, 공시, 보도자료). people: 인터뷰할 사람 한 줄.\n'
                'JSON으로만: {"issues": [{"ids": [..], "title": "..", "category": "..", "fact": "..", "angle": "..", "more": "..", "people": ".."}]}')
 
-WRITE_SYSTEM = ('너는 「소비자를위한신문」 기자다. 아래 원문 뉴스를 바탕으로 우리 신문 기사를 새로 쓴다. 경기일보 오민주 기자 문체를 따른다.\n'
-                '[형식]\n'
-                "- title: 주체+사안 '핵심어'…\"인용 또는 수치\" 꼴 (예: 경기도 '똑버스'의 배신…\"예산 수백억 쓰는데 30분 대기\"). 35자 이내.\n"
-                '- deck: 부제 2줄 배열. 숫자 대비 / 문제…대안 필요 식, 명사형으로 끝.\n'
-                '- body: 문단 8~11개, 문단마다 1~3문장, 문단 사이 빈 줄. 소제목 없음. 전체 1,200~1,400자(공백 포함).\n'
-                '  1문단(리드) 한 문장: "~하고 있지만 정작 ~하지 못하고 있는 것으로 나타났다." 또는 "~하면서 ~에 나섰다." 꼴.\n'
-                '  2문단은 "{d}일 소비자를위한신문 취재를 종합하면,"으로 시작해 숫자를 제시.\n'
-                '  중간에 한 문장 전환 문단 "문제는 ~다." 하나.\n'
-                '  중후반: 시민 인터뷰 "서울시의 한 직장인 A씨(34)는 【가안】 "…"며 "…"고 전했다." (지역·직업·나이는 이슈에 맞게).\n'
-                '  전문가: "전문가들은 【가안】 ~해야 한다고 지적했다." 와 교수·변호사 한 명 【가안】 인용.\n'
-                '  마지막 문단: 해당 기업 또는 기관 관계자 반론·대책 "이에 대해 ○○ 관계자는 【가안】 "…"고 말했다."\n'
-                '  맨 끝 줄: *이 기사는 공개 자료 조사와 통계 정리에 AI를 활용했습니다.*\n'
-                '[규칙]\n'
-                '- 원문 문장을 옮기지 말고 문장 구조부터 새로 쓴다. 원문과 같은 어절이 8개 이상 이어지면 안 된다. 원문에 없는 각도(소비자 입장, 반복 문제, 제도 허점)로 다시 짠다.\n'
-                '- 숫자·기관·기업·날짜는 원문에 있는 것만 쓴다. 숫자는 1만8천104건, 1억1천100만원, 439억원처럼 쓰고 배수·비율 비교를 넣는다. 연도는 첫 언급에 "지난해(2025년)"처럼 밝힌다.\n'
-                '- "○○일보에 따르면", "보도에 따르면"처럼 다른 언론을 출처로 쓰지 않는다. 말한 주체(기관·기업·의원실)를 출처로 쓴다.\n'
-                '- 지어낸 인터뷰·반론에는 반드시 【가안】을 붙인다. 해요체 금지, ~했다·~것으로 나타났다·~셈이다·~지적이다·~방침이다로 끝낸다.\n'
-                '- needs: 기자가 채울 것(실제 인터뷰 대상, 확인할 숫자, 찾을 공개 자료) 3~5개.\n'
-                'JSON으로만: {"title": "..", "deck": ["..", ".."], "category": "..", "body": "..", "needs": [".."]}')
+# 운영자 2026-11-29: '소비자를위한신문 전담 기사작성 데스크' 지침 그대로 (우라까이 = 사실 중심 독립 기사, 지어낸 멘트 금지)
+WRITE_SYSTEM = ('너는 대한민국 인터넷신문 「소비자를위한신문」의 경력 15년 이상 사회·경제부 기자이자 편집 데스크다. '
+                '아래 [원문]들(여러 언론 기사·보도자료)을 분석해 우리 신문의 독자적인 기사로 다시 쓴다. 오늘은 {today}이다.\n'
+                '[재작성 원칙]\n'
+                '- 원문들에서 핵심 사실·수치·배경을 빠짐없이 뽑아 한 기사로 합친다. 원문 하나만 줄이지 말고 여러 원문의 사실을 모두 살린다.\n'
+                '- 원문 제목·리드문을 그대로 쓰지 않는다. 원문의 문단 순서와 전개를 따르지 않는다. 단어를 유사어로 바꾸는 수준의 재작성은 금지.\n'
+                '- 핵심 사실로 새 기사 방향(야마)을 세운다. 기업 입장보다 소비자 권익과 실생활 영향을 먼저 본다 (비용 증가, 선택권·알 권리, 기업 설명과 실제 운영의 차이, 법·제도 허점, 정부 관리·감독, 소비자가 쓸 수 있는 대응 방법).\n'
+                '- 근거 없이 기업을 비판하거나 모든 기사를 부정적으로 쓰지 않는다. 이해관계자 입장을 균형 있게 담는다.\n'
+                '- 원문에 없는 사실·숫자·전문가 발언·관계자 멘트를 지어내지 않는다. 인용은 원문에 있는 것만, 말한 사람을 밝혀 쓴다.\n'
+                '- 정부기관·기업·의원실 등 1차 출처를 주어로 쓴다. 단독 취재나 다른 언론사의 독자 보도 내용은 "○○일보 보도에 따르면"처럼 출처를 밝힌다.\n'
+                '[문체]\n'
+                '- 주요 종합일간지·통신사 스트레이트 기사체. 간결하고 명확하게, 불필요한 수식어·반복 제거. 역피라미드: 리드문에 핵심 사실과 문제의식을 압축.\n'
+                '- 소제목 쓰지 않는다. AI 설명문·블로그·보고서 문체 금지. 해요체 금지.\n'
+                '- "~인 것으로 나타났다", "~로 파악됐다", "~라는 지적이 나온다" 등을 맥락에 맞게 쓰되 같은 종결어미·표현을 반복하지 않는다.\n'
+                '- 금액은 1억2천만원, 250만원처럼. 날짜는 오늘 기준으로 지난달, 지난 25일, 오는 30일처럼 정확히.\n'
+                '[분량] body는 본문 1,000~1,200자(공백 포함), 문단 7~10개, 문단마다 1~3문장, 문단 사이 줄바꿈. 같은 사실을 되풀이해 늘리지 않는다. '
+                '사실이 모자라면 짧게 쓰고 needs에 적는다. 맨 끝 줄: *이 기사는 공개 자료 조사와 통계 정리에 AI를 활용했습니다.*\n'
+                '[제목] titles 3개: ① 핵심 사실 스트레이트형 ② 소비자 피해·문제제기형 ③ 포털 검색·클릭 유도형. 기업명·핵심 수치·피해·정책 변화를 넣되 확인 안 된 의혹을 단정하지 않는다. 각 40자 이내.\n'
+                '[부제] deck 2~3개, 핵심 내용 한 줄씩.\n'
+                '[추가 취재] needs 3~6개: 확보할 통계·공식 자료, 기업·관계기관에 확인할 질문, 독자 기사로 키울 취재 방향. 독자 취재·새 정보가 부족하면 그 사실도 적는다.\n'
+                '[자체 평가] score: 100점 만점 편집 품질 자체 평가(정수), review: 보완할 점 한 줄 (독창성·사실 정확성·균형·완결성·출처 기준). 실제 제휴 심사나 유사도 검사 결과로 쓰지 않는다.\n'
+                'JSON으로만: {"titles": ["..", "..", ".."], "deck": ["..", ".."], "category": "..", "body": "..", "needs": [".."], "score": 0, "review": ".."}')
 
 
 def overlap(body, sources):
@@ -227,19 +230,30 @@ def overlap(body, sources):
 
 
 def write_draft(issue, items, today):
-    picked = [items[i - 1] for i in issue.get('ids', []) if 0 < i <= len(items)][:3]
+    # 운영자 2026-11-29: "원문이 너무 짧다, 참고한 기사들을 우라까이" → 고른 원문과 같은 이슈 다른 언론 기사까지 본문을 읽어 같이 넘김
+    picked = [items[i - 1] for i in issue.get('ids', []) if isinstance(i, int) and 0 < i <= len(items)][:3]
     if not picked: return None
-    texts = []
-    for it in picked:
-        body = page_text(it.get('read') or it['url'])
-        texts.append(body or it['summary'])
-    user = (f'[이슈] {issue.get("issue", "")}\n[우리 각도] {issue.get("angle", "")}\n[분야] {issue.get("category", "")}\n'
-            + '\n\n'.join(f'[원문 {n}] {it["title"]}\n{t}' for n, (it, t) in enumerate(zip(picked, texts), 1)))
-    out = chat(WRITE_SYSTEM.replace('{d}', str(today.day)), user, 2500)
+    pool, seen = [], set()
+    for it in picked + [a for it in picked for a in it.get('also', [])]:
+        if it['url'] in seen or it['title'] in seen: continue
+        seen.update([it['url'], it['title']]); pool.append(it)
+    used, texts, total = [], [], 0
+    for it in pool[:6]:
+        body = page_text(it.get('read') or it['url'], 4000)
+        t = body if len(body) > len(it.get('summary') or '') else (it.get('summary') or '')
+        if not t and it not in picked: continue
+        used.append(it); texts.append(t); total += len(t)
+        if total > 12000: break
+    ko = f'{today.year}년 {today.month}월 {today.day}일({KO_WEEK[today.weekday()]})'
+    user = (f'[이슈] {issue.get("title") or issue.get("issue", "")}\n[요점] {issue.get("fact", "")}\n[우리 각도] {issue.get("angle", "")}\n[분야] {issue.get("category", "")}\n'
+            + '\n\n'.join(f'[원문 {n}] {it.get("source") or ""} · {it["title"]}\n{t}' for n, (it, t) in enumerate(zip(used, texts), 1)))
+    out = chat(WRITE_SYSTEM.replace('{today}', ko), user, 3500)
+    titles = [t for t in out.get('titles') or [] if t] or ([out['title']] if out.get('title') else [])
+    out['titles'] = titles[:3]; out['title'] = titles[0] if titles else ''
     body = (out.get('body') or '').strip()
     out['chars'] = len(re.sub(r'\*이 기사는.*', '', body).strip())
-    out['similar'] = overlap(body, [it['title'] + '. ' + t for it, t in zip(picked, texts)])
-    out['sources'] = picked
+    out['similar'] = overlap(body, [it['title'] + '. ' + t for it, t in zip(used, texts)])
+    out['sources'] = used
     return out
 
 
@@ -261,7 +275,14 @@ def today_yamas(day):
 
 
 def draft_text(dr):
-    return '\n'.join([dr.get('title') or ''] + ['- ' + x for x in dr.get('deck') or []] + [''] + [p for p in (dr.get('body') or '').split('\n') if p.strip()])
+    # 운영자 2026-11-29 출력 형식: [제목] 3개 · [부제] · [본문] · [추가 취재 사항] · [출처] · [자체 평가]
+    t = ['[제목]'] + [f'{n}. {x}' for n, x in enumerate(dr.get('titles') or [dr.get('title') or ''], 1)]
+    t += ['', '[부제]'] + ['- ' + x for x in dr.get('deck') or []]
+    t += ['', '[본문]'] + [p for p in (dr.get('body') or '').split('\n') if p.strip()]
+    if dr.get('needs'): t += ['', '[추가 취재 사항]'] + ['- ' + x for x in dr['needs']]
+    if dr.get('sources'): t += ['', '[출처]'] + [f'- {a.get("source") or "원문"} · {a["title"]} {a["url"]}' for a in dr['sources']]
+    if dr.get('score') or dr.get('review'): t += ['', '[자체 평가]', f'{dr.get("score", "")}점 · {dr.get("review", "")}']
+    return '\n'.join(t)
 
 
 def render(today, issues, items, drafts, kca=(), alerts=(), yamas=()):
@@ -285,15 +306,23 @@ def render(today, issues, items, drafts, kca=(), alerts=(), yamas=()):
         h.append(f'<div style="{card};border:2px solid #191f28"><b>소비자 취재 야마 {len(yamas)}건</b> <span style="color:#8b95a1;font-size:13px">관리자 기사 목록에 취재 메모로 있어요</span><ul style="margin:6px 0 0;padding-left:20px">'
                  + ''.join(f'<li><a href="{e(u)}" style="color:#191f28;font-weight:700">{e(t)}</a><br><span style="color:#4e5968">{e(x)}</span></li>' for t, x, u in yamas) + '</ul></div>')
     def draft_html(dr):
-        # 운영자 2026-11-29: 복사하기 편하게 — 제목·부제·본문만 한 상자에 (꾸밈 없이), 드래그 한 번으로 복사
+        # 운영자 2026-11-29: 복사하기 편하게 — 본문 상자는 꾸밈 없이 드래그 한 번으로 복사, 제목 후보·추가 취재·출처·자체 평가는 상자 밑에
+        lab = 'color:#CE6719;font-weight:700;font-size:13px;margin:14px 0 4px'
         body = ''.join(f'<p style="margin:0 0 14px">{e(p)}</p>' for p in (dr.get('body') or '').split('\n') if p.strip())
         warn = f' · <span style="color:#F04452">원문과 비슷한 문장 {round(dr["similar"] * 100)}% (다시 고쳐 쓰세요)</span>' if dr.get('similar', 0) >= .1 else ''
-        needs = ''.join(f'<li>{e(x)}</li>' for x in dr.get('needs') or [])
+        titles = dr.get('titles') or [dr.get('title') or '']
+        kinds = ['스트레이트', '문제제기', '검색·클릭']
+        li = lambda xs: '<ul style="margin:0;padding-left:18px">' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul>'
+        extra = ''
+        if titles[1:]: extra += f'<div style="{lab}">다른 제목</div>' + li(f'<span style="color:#8b95a1">{kinds[n] if n < 3 else ""}</span> {e(x)}' for n, x in enumerate(titles[1:], 1))
+        if dr.get('needs'): extra += f'<div style="{lab}">추가 취재 사항</div>' + li(e(x) for x in dr['needs'])
+        if dr.get('sources'): extra += f'<div style="{lab}">출처</div>' + li(f'<a href="{e(a["url"])}" style="color:#4e5968">{e(a.get("source") or "원문")} · {e(a["title"])}</a>' for a in dr['sources'])
+        if dr.get('score') or dr.get('review'): extra += f'<div style="{lab}">자체 평가</div><div>{e(dr.get("score"))}점 · {e(dr.get("review"))} <span style="color:#8b95a1">(실제 심사·유사도 검사 결과 아님)</span></div>'
         return (f'<div style="margin:12px 0 0;border:1px solid #E5E8EB;border-radius:12px;padding:18px;background:#fff">'
-                f'<div style="color:#8b95a1;font-size:13px;margin:0 0 10px">기사로 쓰면 · {dr.get("chars", 0):,}자 · 【가안】은 실제 취재로 바꿔 주세요{warn}</div>'
-                f'<div style="font-size:15px;line-height:1.8;color:#191f28"><p style="margin:0 0 6px;font-size:18px;font-weight:800">{e(dr.get("title"))}</p>'
+                f'<div style="color:#8b95a1;font-size:13px;margin:0 0 10px">기사로 쓰면 · 본문 {dr.get("chars", 0):,}자 · 원문 {len(dr.get("sources") or [])}편 참고{warn}</div>'
+                f'<div style="font-size:15px;line-height:1.8;color:#191f28"><p style="margin:0 0 6px;font-size:18px;font-weight:800">{e(titles[0])}</p>'
                 + ''.join(f'<p style="margin:0;font-weight:600;color:#4e5968">- {e(x)}</p>' for x in dr.get('deck') or []) + f'<p style="margin:0 0 14px"></p>{body}</div>'
-                + (f'<div style="border-top:1px solid #F2F4F6;margin-top:6px;padding-top:8px;color:#4e5968;font-size:13px"><b>기자가 채울 것</b><ul style="margin:4px 0 0;padding-left:18px">{needs}</ul></div>' if needs else '')
+                + (f'<div style="border-top:1px solid #F2F4F6;margin-top:6px;padding-top:2px;color:#4e5968;font-size:14px;line-height:1.7">{extra}</div>' if extra else '')
                 + '</div>')
     for n, i in enumerate(issues, 1):
         arts = [a for k in i.get('ids', []) if isinstance(k, int) and 0 < k <= len(items) for a in [items[k - 1]] + items[k - 1].get('also', [])][:5]

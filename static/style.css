@@ -2365,3 +2365,12 @@ html.flow-lock { overflow: hidden; }
 .co-picked { display: flex; align-items: center; gap: 10px; margin: 10px 0 0; padding: 12px 14px; border-radius: 12px; background: #FFF8EE; font-size: 14px; color: #4E5968; line-height: 1.5; }
 .co-picked b { color: #191F28; }
 .co-picked svg { flex: none; width: 22px; height: 22px; }
+/* 운영자 2026-11-29: 기업 답변 뒤 '해결됐어요, 완료하기' 큰 버튼 하나 + '아직 부족해요, 추가 요청하기' 글자 링크 (TDS) */
+.done-form{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.done-main{display:block;width:100%;min-height:54px;margin:12px 0 0;border:0;border-radius:14px;background:#FE9800;color:#fff;font-size:17px;font-weight:700}
+.done-main:active{background:#FB8800}
+.done-more{margin-top:14px}
+.done-more>summary{list-style:none;display:block;text-align:center;padding:10px 0;color:#6B7684;font-size:15px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.done-more>summary::-webkit-details-marker{display:none}
+.done-more[open]>summary{color:#191F28;text-decoration:none;border-top:1px solid #F2F4F6;padding-top:16px;text-align:left;font-size:16px;font-weight:700}
+.done-more-body{padding-top:2px}
