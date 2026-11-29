@@ -1075,7 +1075,7 @@ class SiteTest(unittest.TestCase):
         with self.site.conn() as db:  # AI 입장 요청서 정리가 있으면 기업 답변 페이지 위에 보여 주고 원문은 접어 둠
             db.execute("INSERT INTO company_requests(case_id,version,facts,origin,created) VALUES(?,99,?,'ai','x')", (case_id, json.dumps({'paragraphs': ['제보자에 따르면 환불이 늦어지고 있다고 합니다.'], 'demands': '환불', 'questions': ['환불 처리 일정을 알려 주시기 바랍니다.'], 'product': '확인 필요'}, ensure_ascii=False)))
         page = company.get(fresh).get_data(as_text=True)
-        for text in ('AI가 제보 내용을 정리했어요', '제보자에 따르면 환불이 늦어지고', '환불 처리 일정을', '제보자가 쓴 원문 보기'):
+        for text in ('AI가 제보 내용을 정리했어요', '제보자에 따르면 환불이 늦어지고', '원하는 해결이 가능한지', '제보자가 쓴 원문 보기'):
             self.assertIn(text, page)
         self.assertNotIn('확인 필요', page)
         self.assertEqual(company.get(path).status_code, 404)  # 예전 링크는 안 열림
@@ -2017,6 +2017,15 @@ class SiteTest(unittest.TestCase):
             self.assertEqual(row['article_url'], 'https://www.soboru.co.kr/news/123')
             self.assertTrue(row['article_sent_at'])
             self.assertIn('article', ev)
+            # 운영자 2026-11-29: 기사 주소를 넣으면 기사화로 체크되고, 목록 '기사화'에 뜸. 체크는 따로 켜고 끌 수 있음 (알림 없음)
+            listed = admin.get('/admin/reports?articled=1').get_data(as_text=True)
+            self.assertIn('기사화 알림 제보', listed)
+            self.assertIn('class="jl-art"', listed)
+            self.post_form(admin, '/admin/reports/%d' % case_id, {'form': 'articled', 'on': ''})
+            self.assertNotIn('기사화 알림 제보', admin.get('/admin/reports?articled=1').get_data(as_text=True))
+            self.post_form(admin, '/admin/reports/%d' % case_id, {'form': 'articled', 'on': '1'})
+            self.assertIn('기사화한 제보예요', admin.get('/admin/reports/%d' % case_id).get_data(as_text=True))
+            self.assertIn('기사화 알림 제보', admin.get('/admin/reports?articled=1').get_data(as_text=True))
         finally:
             notify.ASYNC = True
 
@@ -4120,16 +4129,19 @@ class SiteTest(unittest.TestCase):
         reporter = self.site.app.test_client()
         self.post_form(reporter, '/lookup', {'mode': 'phone', 'phone': '010-3131-2020', 'password': '1234'})
         page = reporter.get('/case').get_data(as_text=True)
-        self.assertIn('기업 답변을 받고 해결됐나요?', page)
+        self.assertIn('기업 답변으로 해결됐나요?', page)
+        self.assertIn('해결됐어요, 완료하기', page); self.assertIn('아직 부족해요, 추가 요청하기', page)
         self.assertIn('공개 제보 아래에 함께 보여 주세요', page)
         reporter.post('/case/outcome', data={'_csrf': self.csrf(reporter, '/case'), 'outcome': 'resolved', 'rating': '4'})
         self.post_form(reporter, '/case', {'message': '환불 받았어요. 010-3131-2020', 'want_public': '1'})
         with self.site.conn() as db:
-            row = db.execute('SELECT outcome,confirmed_at,rating FROM cases WHERE id=?', (case['id'],)).fetchone()
+            row = db.execute('SELECT outcome,confirmed_at,rating,status,closed_at FROM cases WHERE id=?', (case['id'],)).fetchone()
             opinion = db.execute("SELECT * FROM messages WHERE case_id=? AND author='제보자'", (case['id'],)).fetchone()
         self.assertEqual(row['outcome'], 'resolved')
         self.assertEqual(row['rating'], 4)
         self.assertTrue(row['confirmed_at'])
+        self.assertEqual(row['status'], '종결'); self.assertTrue(row['closed_at'])  # 운영자 2026-11-29: 완료하기 = 종결
+        self.assertIn('해결로 완료했어요', reporter.get('/case').get_data(as_text=True))
         self.assertEqual((opinion['want_public'], opinion['public']), (1, 0))
         self.assertIn('제보자가 해결됐다고 확인했어요', self.client.get('/reports/%d' % case['id']).get_data(as_text=True))
         self.assertIn('해결됐어요', biz.get('/biz/case/%d' % case['id']).get_data(as_text=True))
@@ -7976,20 +7988,20 @@ if __name__ == '__main__':
         self.post_form(admin, '/admin/reports/%d' % cid, {'form': 'review', 'review': 'ok'})
         page = admin.get('/admin/reports/%d' % cid).get_data(as_text=True)
         self.assertIn('https://pf.kakao.com/_more/chat', page); self.assertIn('보낼 글 복사', page); self.assertIn('/company/%d/' % cid, page)
-        self.assertNotIn('기업 답변이 만족스럽지 않나요?', reporter.get('/case').get_data(as_text=True))
+        self.assertNotIn('아직 부족해요, 추가 요청하기', reporter.get('/case').get_data(as_text=True))
         old = (datetime.datetime.now() - datetime.timedelta(days=4)).isoformat(timespec='seconds')
         with self.site.conn() as db:
             db.execute("INSERT INTO messages(case_id,author,body,created) VALUES(?,?,?,?)", (cid, '기업 답변', '확인 후 환불하겠습니다.', self.site.now()))
             db.execute("UPDATE cases SET status='기업 답변 도착' WHERE id=?", (cid,))
             db.execute('UPDATE company_notices SET created=? WHERE case_id=?', (old, cid))
         page = reporter.get('/case').get_data(as_text=True)
-        self.assertIn('기업 답변이 만족스럽지 않나요?', page); self.assertIn('기업이 답했어요', page)
+        self.assertIn('아직 부족해요, 추가 요청하기', page); self.assertIn('기업이 답했어요', page)
         mails.clear()
         self.post_form(reporter, '/case/followup', {'body': '일주일째 환불이 안 들어왔어요.'})
         with self.site.conn() as db:
-            row = db.execute('SELECT status,followup_at FROM cases WHERE id=?', (cid,)).fetchone()
-        self.assertEqual(row['status'], '기업 답변 대기'); self.assertTrue(row['followup_at'])
+            row = db.execute('SELECT status,followup_at,outcome FROM cases WHERE id=?', (cid,)).fetchone()
+        self.assertEqual(row['status'], '기업 답변 대기'); self.assertTrue(row['followup_at']); self.assertEqual(row['outcome'], 'unresolved')
         sent = [m for m in mails if m[0] == 'cs@more-shop.example']
         self.assertEqual(len(sent), 1); self.assertIn('추가 의견', sent[0][2])
         page = reporter.get('/case').get_data(as_text=True)
-        self.assertIn('[추가 불만] 일주일째', page); self.assertNotIn('추가 불만 남기기</button>', page)
+        self.assertIn('[추가 불만] 일주일째', page); self.assertNotIn('추가 요청 보내기</button>', page)

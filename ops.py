@@ -550,7 +550,7 @@ def install(S):
             if st['wait']: flash('추가 불만은 하루에 한 번 남길 수 있어요. 기업이 다시 답하면 알려 드릴게요.'); return redirect(url_for('case_detail') + '#followup')
             if not body or len(body) > 3000: flash('기업 답변에서 무엇이 부족한지 3,000자 이내로 적어 주세요.'); return redirect(url_for('case_detail') + '#followup')
             db.execute('INSERT INTO messages(case_id,author,body,created) VALUES(?,?,?,?)', (case['id'], '제보자', '[추가 불만] ' + body, now()))
-            db.execute('UPDATE cases SET followup_at=? WHERE id=?', (now(), case['id']))
+            db.execute("UPDATE cases SET followup_at=?,outcome='unresolved' WHERE id=?", (now(), case['id']))  # 추가 요청 = 아직 해결 안 됨
             if case['status'] in ('기업 답변 도착', '종결'):  # 기업 답변 도착·종결 → 다시 기업 답변 대기
                 db.execute("UPDATE cases SET status='기업 답변 대기' WHERE id=?", (case['id'],))
                 db.execute('INSERT INTO case_log(case_id,actor,action,created) VALUES(?,?,?,?)', (case['id'], '제보자', f"진행 단계 변경: {case['status']} → 기업 답변 대기 (추가 불만)", now()))

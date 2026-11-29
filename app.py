@@ -71,6 +71,9 @@ with conn() as db:
     if 'reply_unread' not in cols: db.execute("ALTER TABLE cases ADD COLUMN reply_unread TEXT NOT NULL DEFAULT ''")  # 운영자 2026-11-23: 제보자가 새로 남긴 답글을 관리자가 아직 안 봄 (그때 시각)
     for col in ('article_url','article_title','article_sent_at'):  # 제보가 기사로 나가면 기사 주소·제목 (운영자 2026-11-10: 제보자에게 알림톡으로 기사 보내기)
         if col not in cols: db.execute(f"ALTER TABLE cases ADD COLUMN {col} TEXT NOT NULL DEFAULT ''")
+    if 'articled_at' not in cols:  # 운영자 2026-11-29: 기사화한 제보를 관리자가 체크하고 목록에서 봄 (기사 주소가 있던 건은 기사화로 채움)
+        db.execute("ALTER TABLE cases ADD COLUMN articled_at TEXT NOT NULL DEFAULT ''")
+        db.execute("UPDATE cases SET articled_at=CASE WHEN article_sent_at!='' THEN article_sent_at ELSE created END WHERE article_url!=''")
     db.execute('CREATE TABLE IF NOT EXISTS notifications(id INTEGER PRIMARY KEY,case_id INTEGER NOT NULL,channel TEXT NOT NULL,event TEXT NOT NULL,target TEXT NOT NULL,status TEXT NOT NULL,detail TEXT NOT NULL DEFAULT \'\',created TEXT NOT NULL)')
     for col in ('reporter_name','phone','region_sido','region_sigungu','region_detail','gender','age_group','ip_hash','industry','pw_hash'):
         if col not in cols: db.execute(f"ALTER TABLE cases ADD COLUMN {col} TEXT NOT NULL DEFAULT ''")
@@ -2233,6 +2236,8 @@ def reports_list():
     if reply:where.append("COALESCE(reply_unread,'')!=''")
     answered='1' if request.args.get('answered')=='1' else ''  # 운영자 2026-11-23: 대시보드 '기업 답변 받음'을 누르면 그 제보들
     if answered:where.append("id IN (SELECT case_id FROM messages WHERE author='기업 답변')")
+    articled='1' if request.args.get('articled')=='1' else ''  # 운영자 2026-11-29: 기사화한 제보만
+    if articled:where.append("COALESCE(articled_at,'')!=''")
     if due:
         with conn() as db:over=ops_overdue_ids(db)
         where.append('id IN (%s)'%(','.join(str(int(i)) for i in over) or '0'))
@@ -2248,13 +2253,14 @@ def reports_list():
         review_counts={r['review']:r['n'] for r in db.execute('SELECT review,COUNT(*) AS n FROM cases GROUP BY review')}
         legacy_pending=db.execute('SELECT COUNT(*) FROM cases WHERE '+LEGACY_PENDING).fetchone()[0] if g.area=='admin' else 0
         order="CASE WHEN review='' THEN 0 ELSE 1 END,id DESC" if sort else 'id DESC'
-        cases=db.execute('SELECT id,receipt,industry,category,company,subject,status,created,assignee,public_consent,published,share_company,review,reply_unread FROM cases WHERE '+cond+' ORDER BY '+order+' LIMIT ? OFFSET ?',args+[STAFF_PAGE_SIZE,(page-1)*STAFF_PAGE_SIZE]).fetchall()
+        cases=db.execute('SELECT id,receipt,industry,category,company,subject,status,created,assignee,public_consent,published,share_company,review,reply_unread,articled_at FROM cases WHERE '+cond+' ORDER BY '+order+' LIMIT ? OFFSET ?',args+[STAFF_PAGE_SIZE,(page-1)*STAFF_PAGE_SIZE]).fetchall()
         track_counts=triage_counts(db);track_of=triage_rows(db,[c['id'] for c in cases])
         assignee_counts=db.execute("SELECT COALESCE(assignee,'') AS name,COUNT(*) AS n FROM cases GROUP BY 1 ORDER BY name=''").fetchall()
         clocks=ops_answer_clocks(db,[c['id'] for c in cases]) if g.area=='admin' else {}
         n_over=len(ops_overdue_ids(db)) if g.area=='admin' else 0
         n_reply=db.execute("SELECT COUNT(*) FROM cases WHERE COALESCE(reply_unread,'')!=''").fetchone()[0]
-    return render_template('reports_list.html',answered=answered,reply=reply,n_reply=n_reply,due=due,clocks=clocks,n_over=n_over,layout=ep['layout'],ep=ep,cases=cases,counts=counts,all_count=sum(counts.values()),status=status,q=q,mine=bool(mine),page=page,pages=max(1,-(-total//STAFF_PAGE_SIZE)),total=total,
+        n_articled=db.execute("SELECT COUNT(*) FROM cases WHERE COALESCE(articled_at,'')!=''").fetchone()[0]
+    return render_template('reports_list.html',articled=articled,n_articled=n_articled,answered=answered,reply=reply,n_reply=n_reply,due=due,clocks=clocks,n_over=n_over,layout=ep['layout'],ep=ep,cases=cases,counts=counts,all_count=sum(counts.values()),status=status,q=q,mine=bool(mine),page=page,pages=max(1,-(-total//STAFF_PAGE_SIZE)),total=total,
                            review=review,sort=sort,review_counts={k:review_counts.get(v,0) for k,v in jebo.REVIEW_KEYS.items()},reviews=jebo.REVIEWS,review_keys=jebo.REVIEW_KEYS,legacy_pending=legacy_pending,
                            track=track,track_counts=track_counts,track_of=track_of,assignee=assignee,assignee_counts=assignee_counts,view=view,need=need,need_cases=sum(len(c) for _,c in need),staff_names=staff_names,statuses=STATUSES)
 
@@ -2392,12 +2398,19 @@ def report_detail(case_id):
                 url=request.form.get('article_url','').strip()[:500];title=' '.join(request.form.get('article_title','').split())[:120]
                 if not re.fullmatch(r'https?://[^\s<>"]+\.[^\s<>"]+',url):
                     flash('기사 주소를 https:// 로 시작하게 넣어 주세요.');return redirect(url_for(ep['case'],case_id=case_id)+'#article')
-                db.execute('UPDATE cases SET article_url=?,article_title=? WHERE id=?',(url,title,case_id))
+                db.execute("UPDATE cases SET article_url=?,article_title=?,articled_at=CASE WHEN articled_at='' THEN ? ELSE articled_at END WHERE id=?",(url,title,now(),case_id))
                 log_case(db,case_id,f"기사 주소 등록: {title or url}")
                 if request.form.get('send')=='1':
                     db.execute('UPDATE cases SET article_sent_at=? WHERE id=?',(now(),case_id));notify_later(case_id,'article')
                     log_case(db,case_id,'제보자에게 기사 알림 보냄');flash('기사 주소를 저장하고 제보자에게 알렸어요. 아래 알림 기록에서 결과를 볼 수 있어요.')
                 else:flash('기사 주소를 저장했어요. 제보자 화면에 기사 링크가 보여요.')
+            elif form=='articled':
+                # 운영자 2026-11-29: 기사화한 제보 체크 (기사 주소 없이도). 제보자에게 알림은 안 감 (기사 주소를 넣고 보낼 때만)
+                on=request.form.get('on')=='1'
+                db.execute('UPDATE cases SET articled_at=? WHERE id=?',(now() if on else '',case_id))
+                log_case(db,case_id,'기사화로 표시' if on else '기사화 표시 뺌')
+                flash('기사화한 제보로 표시했어요. 목록 \'기사화\'에서 모아 볼 수 있어요.' if on else '기사화 표시를 뺐어요.')
+                return redirect(url_for(ep['case'],case_id=case_id))
             elif form=='lookup_pw':
                 pw=request.form.get('lookup_pw','')
                 if not LOOKUP_PW_MIN<=len(pw)<=30:flash('조회 비밀번호는 4~30자로 정해 주세요.');return redirect(url_for(ep['case'],case_id=case_id))
