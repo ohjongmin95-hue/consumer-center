@@ -139,6 +139,54 @@ textarea{min-height:110px;resize:vertical}
 :root[data-theme=dark] .hero2{background:#2a2410}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero2{background:#2a2410}}
 .hero2 img{width:min(100%,520px);display:block;margin:0 auto}.hero2 p{margin:8px 0 10px;font-weight:700;font-size:17px}
 .herostat{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;color:var(--sub);font-size:14px}.herostat b{color:var(--ink);font-size:20px;margin-right:3px}
+
+/* 홈 다듬기 (2026-12-20) */
+.banners{display:grid;grid-auto-flow:column;grid-auto-columns:88%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px}
+.bnr{position:relative;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border-radius:20px;padding:18px 18px 16px;min-height:150px;overflow:hidden;color:#1d1714}
+.bnr .bk{font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;background:#1d1714;color:#FFD21F;margin-bottom:6px}
+.bnr b{font:24px/1.2 "Black Han Sans","Noto Sans KR",sans-serif;max-width:64%;word-break:keep-all}
+.bnr .bs{font-size:13px;opacity:.8;max-width:62%}
+.bnr .go{margin-top:auto;font-size:13px;font-weight:700;padding-top:10px}
+.bnr>*:not(.art){position:relative;z-index:1}
+.bnr .art{position:absolute;right:-10px;bottom:-18px;width:34%;height:78%;border-radius:22px;overflow:hidden;transform:rotate(-6deg);box-shadow:0 6px 18px #0002}
+.bnr .art svg{width:100%;height:100%;display:block}
+.bnr .art.big{width:32%;height:auto;aspect-ratio:1;right:6px;bottom:10px;transform:rotate(8deg);border-radius:0;box-shadow:none}
+.b1{background:#FFD21F}.b2{background:#ffe1d6}.b3{background:#d9f2e4}
+.b1 .bk{background:#1d1714;color:#FFD21F}.b2 .bk{background:#e8392f;color:#fff}.b3 .bk{background:#2e9d6a;color:#fff}
+.statline{display:flex;justify-content:space-around;gap:6px;background:var(--card);border-radius:14px;padding:10px 6px;margin:12px 0;font-size:13px;color:var(--sub)}
+.statline b{display:block;text-align:center;font-size:18px;color:var(--ink)}
+.cats{gap:4px 6px;padding:12px 8px}
+.cat{gap:6px;font-size:13px;padding:6px 0 8px}
+.cat svg{width:50px;height:50px;transition:transform .15s}
+.cat:hover svg{transform:translateY(-2px)}
+.cat.on{background:transparent;color:var(--ink)}.cat.on svg rect:first-child{stroke:#1d1714;stroke-width:3}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.quick button{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:10px;font-size:14px;font-weight:700;min-height:52px}
+.quick span{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center}.quick svg{width:18px;height:18px}
+@media(max-width:560px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sech{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:24px 0 10px}.sech h2{margin:0}
+.more{font-size:14px;color:var(--sub);padding:4px 0}
+.hscroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none;margin:0 -16px;padding:0 16px 6px}
+.pick{flex:none;width:200px;scroll-snap-align:start;background:var(--card);border-radius:16px;overflow:hidden;text-align:left;padding:0}
+.pick .ph{position:relative;height:132px}
+.rk{position:absolute;left:10px;top:8px;font:28px/1 "Black Han Sans",sans-serif;color:#FFD21F;-webkit-text-stroke:1.5px #1d1714;paint-order:stroke fill;text-shadow:2px 2px 0 #1d1714}
+.sjtag{position:absolute;right:8px;top:8px;background:#1d1714;color:#FFD21F;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px}
+.pick .t,.rvc .t{padding:10px 12px}.pick .sc{font-size:15px}
+.deal .ph{position:relative}.off{position:absolute;left:8px;top:8px;background:#e8392f;color:#fff;font-weight:700;font-size:13px;border-radius:8px;padding:2px 8px}
+.rvc{flex:none;width:230px;scroll-snap-align:start;background:var(--card);border-radius:16px;overflow:hidden;text-align:left;padding:0}
+.rvc .ph{height:120px}.rvc .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.rvc .who{display:flex;align-items:center;gap:6px;font-size:13px}.rvc .who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:7em}
+.rvc .who .stars{font-size:12px;margin-left:auto}
+.av{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
+.rvc p{margin:6px 0 4px;font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+.shop{transition:transform .12s}.shop:hover{transform:translateY(-1px)}
+.shop .ph{border-radius:14px}
+@media(min-width:900px){
+ .banners{grid-auto-flow:row;grid-template-columns:1.4fr 1fr 1fr;margin:0;padding:0}
+ .bnr{min-height:180px}.b1 b{font-size:30px}
+ .hscroll{margin:0;padding:0 0 6px}
+ .pick{width:220px}
+}
 @media(min-width:900px){
  #app{max-width:1240px;padding:0 24px 40px 244px}
  header{margin:0 -24px 0 -244px;padding:12px 24px 12px 244px}
@@ -188,11 +236,29 @@ const ICON={
  heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',queue:'<circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><path d="M3 19c0-3 2-5 4-5s4 2 4 5M13 19c0-3 2-5 4-5s4 2 4 5"/>',stamp:'<circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/>',share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11 15.7 7M8.3 13l7.4 4"/>',flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',phone:'<path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/>'};
 const ic=(k,fill)=>`<svg viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 /* food picture: a dish drawn from category colours */
-const PAL={한식:['#f6d7a7','#d94f2b','#3f8f4f'],고기:['#3a2a24','#b9472b','#e9a15a'],중식:['#f2e0c2','#c2301f','#f5b700'],일식:['#e8eef5','#f07f5f','#2f4f6f'],양식:['#f3e3c3','#e0a43a','#6b8e23'],분식:['#ffe3ea','#e8392f','#f8c33c'],술집:['#2b2340','#f2b134','#e9e2c9'],카페:['#efe2d3','#7b4a2f','#f4efe8'],놀거리:['#d7f0e3','#2e9d6a','#ffd43b']};
-function pic(cat,seed=0){const [bg,a,b]=PAL[cat]||PAL.한식;const r=n=>((seed*9301+n*49297)%233280)/233280;let dots='';for(let i=0;i<7;i++){dots+=`<circle cx="${70+r(i)*60}" cy="${58+r(i+9)*34}" r="${4+r(i+3)*7}" fill="${i%2?b:'#fff'}" opacity=".9"/>`}
- if(cat==='카페')return `<svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 200 150"><rect width="200" height="150" fill="${bg}"/><ellipse cx="100" cy="122" rx="70" ry="14" fill="#0002"/><path d="M58 50h84l-8 64a12 12 0 0 1-12 10H78a12 12 0 0 1-12-10z" fill="${b}"/><path d="M142 62h10a14 14 0 0 1 0 28h-12" fill="none" stroke="${b}" stroke-width="8"/><ellipse cx="100" cy="52" rx="42" ry="9" fill="${a}"/><path d="M90 40q-8-10 0-20M108 40q-8-10 0-20" stroke="${a}" stroke-width="4" fill="none" opacity=".5"/></svg>`;
- if(cat==='놀거리')return `<svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 200 150"><rect width="200" height="150" fill="${bg}"/><circle cx="100" cy="72" r="44" fill="${a}"/><circle cx="100" cy="72" r="30" fill="${b}"/><circle cx="100" cy="72" r="14" fill="#fff"/><path d="M40 130h120" stroke="${a}" stroke-width="6"/></svg>`;
- return `<svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 200 150" aria-hidden="true"><rect width="200" height="150" fill="${bg}"/><ellipse cx="100" cy="112" rx="82" ry="22" fill="#0002"/><ellipse cx="100" cy="92" rx="78" ry="34" fill="#fff"/><ellipse cx="100" cy="90" rx="62" ry="25" fill="${a}"/>${dots}</svg>`;}
+const CATICON={
+all:`<rect x="10" y="10" width="16" height="16" rx="5" fill="#FFD21F"/><rect x="30" y="10" width="16" height="16" rx="5" fill="#ff8a3d"/><rect x="10" y="30" width="16" height="16" rx="5" fill="#4fb36b"/><rect x="30" y="30" width="16" height="16" rx="5" fill="#4b8de0"/>`,
+한식:`<path d="M9 28h38a19 17 0 0 1-38 0z" fill="#5b3a29"/><path d="M11 28h34" stroke="#3d261a" stroke-width="2"/><ellipse cx="28" cy="27" rx="18" ry="6" fill="#fff6e6"/><circle cx="20" cy="25.5" r="3.2" fill="#f2a33a"/><circle cx="27" cy="24" r="3" fill="#4fa357"/><circle cx="34" cy="26" r="3.2" fill="#e2572c"/><circle cx="28" cy="27.5" r="2.4" fill="#ffd84d"/><path d="M40 8l-6 17" stroke="#c9a07a" stroke-width="2.6" stroke-linecap="round"/><path d="M44 10l-7 15" stroke="#c9a07a" stroke-width="2.6" stroke-linecap="round"/>`,
+고기:`<circle cx="28" cy="30" r="19" fill="#3a2f2b"/><circle cx="28" cy="30" r="15" fill="none" stroke="#6d5f58" stroke-width="1.6"/><path d="M15 25h26M13 31h30M15 37h26" stroke="#6d5f58" stroke-width="1.6"/><path d="M17 21c5-2 9 0 11 3s-1 6-6 6-8-1-8-4z" fill="#d9583a"/><path d="M18 23c3-1 6 0 8 2" stroke="#f7c5b5" stroke-width="1.6" fill="none"/><path d="M29 30c5-3 10-1 11 2s-2 6-7 6-7-2-6-5z" fill="#c2452b"/><path d="M31 32c3-1 6 0 7 2" stroke="#f7c5b5" stroke-width="1.6" fill="none"/><path d="M22 11q-3 4 0 7M29 9q-3 4 0 7" stroke="#bbb" stroke-width="1.8" fill="none" stroke-linecap="round"/>`,
+중식:`<path d="M8 27h40a20 18 0 0 1-40 0z" fill="#d6332a"/><path d="M14 36h28" stroke="#f6c343" stroke-width="2" stroke-dasharray="3 3"/><ellipse cx="28" cy="27" rx="20" ry="6" fill="#b8251d"/><path d="M15 27q4-4 8 0t8 0 8 0" stroke="#ffd36b" stroke-width="2.4" fill="none"/><circle cx="21" cy="25" r="2.4" fill="#fff"/><path d="M33 24l3-1 1 3-3 1z" fill="#4fa357"/><path d="M30 6l9 20M36 5l6 21" stroke="#2b2b2b" stroke-width="2.4" stroke-linecap="round"/>`,
+일식:`<rect x="7" y="34" width="42" height="7" rx="3" fill="#a9744a"/><rect x="11" y="41" width="5" height="4" fill="#8a5a36"/><rect x="40" y="41" width="5" height="4" fill="#8a5a36"/><rect x="10" y="25" width="17" height="10" rx="5" fill="#fffaf0"/><path d="M9 25c2-6 17-6 19 0 0 3-19 3-19 0z" fill="#ff8a65"/><path d="M13 22l2 4M18 21l1 4M23 22l-1 4" stroke="#ffd2c0" stroke-width="1.4"/><rect x="29" y="25" width="17" height="10" rx="5" fill="#fffaf0"/><path d="M28 25c2-6 17-6 19 0 0 3-19 3-19 0z" fill="#e34b4b"/><rect x="35" y="23" width="5" height="12" fill="#26323a"/>`,
+양식:`<ellipse cx="27" cy="31" rx="20" ry="15" fill="#fff"/><ellipse cx="27" cy="31" rx="20" ry="15" fill="none" stroke="#e4ddd3" stroke-width="1.6"/><ellipse cx="27" cy="30" rx="12" ry="8" fill="#f3c25a"/><path d="M18 30q4-6 9-1t9 0M19 33q5-4 9 0t8-1M21 27q4-3 8 0" stroke="#d99a26" stroke-width="1.6" fill="none"/><circle cx="24" cy="28" r="2.6" fill="#d9472c"/><circle cx="31" cy="32" r="2.4" fill="#d9472c"/><path d="M33 26l2-1" stroke="#4fa357" stroke-width="2.4" stroke-linecap="round"/><path d="M48 9v14M45 9v8a3 3 0 0 0 6 0V9M48 23v20" stroke="#9aa3ab" stroke-width="2" stroke-linecap="round" fill="none"/>`,
+분식:`<ellipse cx="28" cy="33" rx="21" ry="13" fill="#fff"/><ellipse cx="28" cy="32" rx="16" ry="9" fill="#e8392f"/><rect x="17" y="27" width="11" height="5" rx="2.5" fill="#fff2e0" transform="rotate(-15 22 29)"/><rect x="27" y="31" width="11" height="5" rx="2.5" fill="#fff2e0" transform="rotate(10 32 33)"/><rect x="22" y="34" width="10" height="5" rx="2.5" fill="#fff2e0" transform="rotate(-5 27 36)"/><path d="M33 27l5-1" stroke="#4fa357" stroke-width="2" stroke-linecap="round"/><circle cx="36" cy="10" r="4" fill="#f8c33c"/><circle cx="36" cy="10" r="1.6" fill="#fff"/><path d="M30 6l12 24" stroke="#c9a07a" stroke-width="1.6"/>`,
+술집:`<rect x="13" y="16" width="22" height="30" rx="4" fill="#f5b52e"/><rect x="13" y="16" width="22" height="30" rx="4" fill="none" stroke="#d48a12" stroke-width="1.6"/><path d="M35 22h5a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5h-5" fill="none" stroke="#d48a12" stroke-width="3.4"/><path d="M11 18a5 5 0 0 1 4-7 6 6 0 0 1 10-2 5 5 0 0 1 9 2 4 4 0 0 1 1 7z" fill="#fff"/><circle cx="20" cy="30" r="1.6" fill="#fff" opacity=".7"/><circle cx="27" cy="36" r="1.2" fill="#fff" opacity=".7"/><circle cx="23" cy="40" r="1" fill="#fff" opacity=".7"/>`,
+카페:`<path d="M12 22h28l-3 20a5 5 0 0 1-5 4H20a5 5 0 0 1-5-4z" fill="#fff"/><path d="M12 22h28l-3 20a5 5 0 0 1-5 4H20a5 5 0 0 1-5-4z" fill="none" stroke="#d8cbbd" stroke-width="1.6"/><path d="M40 26h3a6 6 0 0 1 0 12h-4" fill="none" stroke="#d8cbbd" stroke-width="3"/><ellipse cx="26" cy="23" rx="13" ry="3.6" fill="#8b5a3c"/><path d="M23 23q3-3 6 0" stroke="#f3dcc6" stroke-width="1.6" fill="none"/><path d="M21 16q-3-4 0-7M28 16q-3-4 0-7" stroke="#b9a596" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="26" cy="47" rx="17" ry="3" fill="#e9dfd4"/>`,
+놀거리:`<path d="M19 9c-4 0-5 5-3 9 1 2-3 5-3 13 0 7 2 13 6 15h0c4-2 6-8 6-15 0-8-4-11-3-13 2-4 1-9-3-9z" fill="#fff"/><path d="M15 19h8M14 22h10" stroke="#e8392f" stroke-width="2"/><circle cx="36" cy="35" r="12" fill="#3b5bdb"/><circle cx="33" cy="30" r="1.8" fill="#1b2f8a"/><circle cx="38" cy="29" r="1.8" fill="#1b2f8a"/><circle cx="36" cy="34" r="1.8" fill="#1b2f8a"/><path d="M28 30a10 10 0 0 1 6-6" stroke="#8fa8ff" stroke-width="1.6" fill="none"/>`,
+};
+const CATBG={all:'#fff3c4',한식:'#fde8d6',고기:'#f6ddd6',중식:'#fde0dc',일식:'#e2ecf8',양식:'#fbecd0',분식:'#ffe2ea',술집:'#fff0c9',카페:'#efe4da',놀거리:'#dff3e8'};
+function catIcon(k){return `<svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="18" fill="${CATBG[k]||'#eee'}"/>${CATICON[k]||''}</svg>`}
+const PICBG={한식:['#f4c98f','#e9d5b9','#cfe3c8'],고기:['#3b302b','#5a463b','#2f3a36'],중식:['#f7d9a8','#e8c39a','#fbe3d1'],일식:['#cfe0ee','#e9e1d3','#253746'],양식:['#f1e2c4','#dfe8d6','#f6d5c8'],분식:['#ffd5df','#fbe6a8','#d8eef7'],술집:['#2b2340','#3a2f24','#1f3b3a'],카페:['#e8d9c8','#d9e4dc','#f3e6dd'],놀거리:['#cdeedd','#dcd8f5','#ffe8a8']};
+function pic(cat,seed=0){const B=PICBG[cat]||PICBG.한식,v=Math.abs(seed|0)%3,bg=B[v],dark=['고기','술집'].includes(cat)||(cat==='일식'&&v===2);
+ const r=n=>((Math.abs(seed|0)*9301+n*49297)%233280)/233280,ink=dark?'#ffffff':'#000000';
+ let pat='';if(v===0){for(let i=0;i<9;i++)pat+=`<circle cx="${(i*47+r(i)*30)%200}" cy="${(i*31+r(i+5)*40)%150}" r="${2+r(i+2)*3}" fill="${ink}" opacity=".07"/>`}
+ else if(v===1){for(let x=-150;x<200;x+=22)pat+=`<path d="M${x} 150L${x+150} 0" stroke="${ink}" stroke-width="7" opacity=".05"/>`}
+ else{for(let y=12;y<150;y+=26)pat+=`<path d="M0 ${y}h200" stroke="${ink}" stroke-width="1.5" opacity=".08"/>`}
+ const tilt=(r(7)-.5)*14,sc=2.35+r(3)*.25,cx=100+(r(4)-.5)*24;
+ const prop=r(8)>.5?`<rect x="${r(9)>.5?8:160}" y="96" width="32" height="44" rx="4" fill="${dark?'#ffffff':'#ffffff'}" opacity=".55" transform="rotate(${(r(10)-.5)*20} 30 118)"/>`:`<circle cx="${r(9)>.5?24:176}" cy="${30+r(11)*20}" r="10" fill="#4fa357" opacity=".55"/><circle cx="${r(9)>.5?34:166}" cy="${38+r(11)*20}" r="6" fill="#7cc36e" opacity=".55"/>`;
+ return `<svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 200 150" aria-hidden="true"><rect width="200" height="150" fill="${bg}"/>${pat}${prop}<ellipse cx="${cx}" cy="${78+26*sc/2.2}" rx="${46*sc/2.2}" ry="8" fill="#000" opacity=".16"/><g transform="translate(${cx} 76) rotate(${tilt}) scale(${sc}) translate(-28 -28)">${CATICON[cat]||CATICON.한식}</g></svg>`}
 const NAMES=['할매','원조','삼대째','골목','장군','왕','시골','명동','옛날','돌쇠'];
 const SAMPLE=[
  ['s1','을지로 원조 노가리','술집','을지로',15000,'서울 중구 을지로13길 19','16:00–24:00',['노가리','골뱅이무침','생맥주'],true,18],
@@ -259,15 +325,29 @@ function filtered(){let L=S.shops.filter(s=>(S.all||s.area===S.area));
  const k={추천순:s=>-(score(s).st*10+score(s).n+(s.sj?5:0)),별점순:s=>-score(s).st,가까운순:s=>+s.dist,리뷰많은순:s=>-score(s).n,가격낮은순:s=>score(s).spend}[S.sort];
  return L.sort((a,b)=>k(a)-k(b))}
 
-function vHome(){const L=filtered();const hero=`<section class="hero2"><img src="${LOGO_BIG}" alt="대중품평"><p>우리 동네 진짜 맛집, 대중이 매긴 별점</p><div class="herostat"><span><b>${S.shops.length}</b>곳</span><span><b>${S.reviews.length}</b>개 리뷰</span><span><b>${S.shops.filter(s=>s.sj).length}</b>곳 선정</span></div></section>`;const deals=S.shops.filter(s=>S.all||s.area===S.area).flatMap(s=>s.deals.slice(0,1).map(d=>({...d,s})));
- return (S.q?'':hero)+`<div class="cats">${CATS.map(([k,l,c])=>`<button class="cat ${S.cat===k?'on':''}" data-cat="${k}"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="19" fill="${c}" opacity=".16"/><circle cx="21" cy="21" r="10" fill="${c}"/></svg>${l}</button>`).join('')}</div>
- ${S.q?`<p class="note-s">"${esc(S.q)}" 검색 결과 ${L.length}곳 <button class="chip" data-clearq>검색 지우기</button></p>`:`<h2>오늘의 공동구매</h2><div class="deals">${deals.map(d=>`<button class="deal" data-buy="${esc(d.id)}"><div class="ph">${pic(d.s.cat,d.sold)}</div><div class="t"><b>${esc(d.s.name)}</b><div class="meta">${esc(d.title)}</div><span class="price">${won(d.price)}</span><span class="orig">${won(d.orig)}</span><div class="meta">${d.sold.toLocaleString()}명 구매</div></div></button>`).join('')}</div>`}
- <h2>${S.all?'전국':esc(S.area)} 맛집</h2>
+function vHome(){const L=filtered();const near=S.shops.filter(s=>S.all||s.area===S.area);
+ const deals=near.flatMap(s=>s.deals.slice(0,1).map(d=>({...d,s})));
+ const sj=S.shops.filter(s=>s.sj).sort((a,b)=>score(b).st-score(a).st);
+ const top=sj[0];const freeN=S.shops.filter(s=>s.free).length;const maxOff=Math.max(0,...deals.map(d=>Math.round((1-d.price/d.orig)*100)));
+ const fresh=S.reviews.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).filter(r=>shopById(r.shop)).slice(0,10);
+ const banners=`<div class="banners">
+  <button class="bnr b1" data-tab="rank"><span class="bk">이번 주 대중품평 선정</span><b>${top?esc(top.name):'선정 맛집'}</b><span class="bs">${top?`★ ${score(top).st.toFixed(1)} · 리뷰 ${score(top).n}개 · ${esc(top.area)}`:'대중이 고른 진짜 맛집'}</span><span class="go">랭킹 보기 ›</span><span class="art">${top?pic(top.cat,7):''}</span></button>
+  <button class="bnr b2" data-tab="deals"><span class="bk">공동구매</span><b>최대 ${maxOff}% 할인</b><span class="bs">오늘 ${deals.length}곳 · 줄 안 서고 바로 사용</span><span class="go">쿠폰 받기 ›</span><span class="art big">${catIcon('분식')}</span></button>
+  <button class="bnr b3" data-tab="deals"><span class="bk">공짜로 먹기</span><b>체험단 ${freeN}곳 모집 중</b><span class="bs">먹어 보고 솔직하게 리뷰만 쓰면 끝</span><span class="go">응모하기 ›</span><span class="art big">${catIcon('양식')}</span></button>
+ </div>`;
+ const quick=`<div class="quick">${[['rank','랭킹','<path d="M7 21V11h3v10M12.5 21V5h3v16M18 21v-7h3v7" />','#ff9f1a'],['deals','공동구매','<path d="M3 8h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM10 8v10"/>','#e8392f'],['feed','먹방 노트','<rect x="4" y="4" width="7" height="9" rx="1"/><rect x="13" y="4" width="7" height="5" rx="1"/><rect x="4" y="15" width="7" height="5" rx="1"/><rect x="13" y="11" width="7" height="9" rx="1"/>','#4b8de0'],['me','도장판','<circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>','#2e9d6a']].map(([t,l,p,c])=>`<button data-tab="${t}"><span style="background:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>${l}</button>`).join('')}</div>`;
+ const stat=`<div class="statline"><span><b>${S.shops.length.toLocaleString()}</b> 맛집</span><span><b>${S.reviews.length.toLocaleString()}</b> 리뷰</span><span><b>${sj.length}</b> 선정</span><span><b>${deals.length}</b> 공구</span></div>`;
+ const cats=`<div class="cats">${CATS.map(([k,l])=>`<button class="cat ${S.cat===k?'on':''}" data-cat="${k}">${catIcon(k)}<span>${l}</span></button>`).join('')}</div>`;
+ const sjRow=sj.length?`<div class="sech"><h2>대중품평 선정 맛집</h2><button class="more" data-tab="rank">전체 보기 ›</button></div><div class="hscroll">${sj.map((s,i)=>{const c=score(s);return `<button class="pick" data-go="${esc(s.id)}"><div class="ph">${pic(s.cat,i+3)}<span class="rk">${i+1}</span><span class="sjtag">선정</span></div><div class="t"><b>${esc(s.name)}</b><div class="row"><span class="stars">★</span><b class="sc">${c.st.toFixed(1)}</b><span class="meta">리뷰 ${c.n} · ${esc(s.area)}</span></div><div class="meta">${esc(s.cat)} · 1인 ${won(c.spend)}</div></div></button>`}).join('')}</div>`:'';
+ const dealRow=deals.length?`<div class="sech"><h2>오늘의 공동구매</h2><button class="more" data-tab="deals">더 보기 ›</button></div><div class="deals">${deals.map(d=>`<button class="deal" data-buy="${esc(d.id)}"><div class="ph">${pic(d.s.cat,d.sold)}<span class="off">${Math.round((1-d.price/d.orig)*100)}%</span></div><div class="t"><b>${esc(d.s.name)}</b><div class="meta">${esc(d.title)}</div><span class="price">${won(d.price)}</span><span class="orig">${won(d.orig)}</span><div class="meta">${d.sold.toLocaleString()}명 구매</div></div></button>`).join('')}</div>`:'';
+ const rvRow=fresh.length?`<div class="sech"><h2>방금 올라온 리뷰</h2><button class="more" data-tab="feed">먹방 노트 ›</button></div><div class="hscroll">${fresh.map(r=>{const s=shopById(r.shop);const ph=r.photos[0]?`<img src="${esc(/^(data:image\/|https:|\/)/.test(String(r.photos[0]))?r.photos[0]:'/_blob/'+r.photos[0])}" alt="">`:pic(s.cat,r.id.length+(r.likes||0));return `<button class="rvc" data-go="${esc(s.id)}"><div class="ph">${ph}</div><div class="t"><div class="who"><span class="av" style="background:${esc(r.col||'#e0a800')}">${esc((r.user||'손').slice(0,1))}</span><b>${esc(r.user)}</b><span class="stars">${'★'.repeat(r.stars)}</span></div><p>${esc(r.text)}</p><div class="meta">${esc(s.name)}</div></div></button>`}).join('')}</div>`:'';
+ if(S.q)return cats+`<p class="note-s">"${esc(S.q)}" 검색 결과 ${L.length}곳 <button class="chip" data-clearq>검색 지우기</button></p><div class="list" id="list">${L.map(shopCard).join('')||'<p class="empty">찾는 가게가 없어요. 다른 말로 찾아보세요.</p>'}</div>`;
+ return banners+stat+cats+quick+sjRow+dealRow+rvRow+`
+ <div class="sech"><h2>${S.all?'전국':esc(S.area)} 맛집</h2></div>
  <div class="chips">${['추천순','별점순','가까운순','리뷰많은순','가격낮은순'].map(x=>`<button class="chip ${S.sort===x?'on':''}" data-sort="${x}">${x}</button>`).join('')}</div>
  <div class="chips">${['전체','1만원 이하','1~2만원','2만원 이상'].map(x=>`<button class="chip ${S.price===x?'on':''}" data-price="${x}">${x}</button>`).join('')}<button class="chip ${S.onlySj?'on':''}" data-sj>선정 맛집만</button></div>
  <div class="list" id="list">${L.map(shopCard).join('')||(S.shops.length?'<p class="empty">조건에 맞는 가게가 없어요. 필터를 줄여 보세요.</p>':'<div class="panel"><p class="empty">아직 등록된 가게가 없어요.</p><button class="btn full" data-newshop>첫 가게 등록하기</button></div>')}</div>
  <p class="note-s">처음 들어 있는 가게와 리뷰는 예시 데이터예요.</p>`}
-
 function vShop(){const s=shopById(S.shopId);if(!s)return vHome();const c=score(s);const R=rvOf(s.id).sort((a,b)=>b.date.localeCompare(a.date));const fav=S.me.favs.includes(s.id);const ck=S.me.checkins.includes(s.id);const q=S.me.queues.find(x=>x.shop===s.id);
  const maxRec=Math.max(...s.dishes.map(d=>d.rec));
  return `<div class="hero">${pic(s.cat,7)}<button class="back" data-back>‹ 목록</button></div>
@@ -313,7 +393,7 @@ function vDeals(){const tabs=['공동구매','공짜로 먹기'];
  return `<h2>할인 · 쿠폰</h2><div class="seg">${tabs.map(t=>`<button class="${S.dealTab===t?'on':''}" data-dtab="${t}">${t}</button>`).join('')}</div><div style="margin-top:10px">${body}</div>`}
 
 function vFeed(){const R=S.reviews.slice().sort((a,b)=>(S.me.follow.includes(b.user)-S.me.follow.includes(a.user))||b.likes-a.likes).slice(0,24);
- return `<h2>먹방 노트</h2><p class="meta" style="margin-top:-4px">팔로우한 사람의 리뷰가 먼저 보여요.</p><div class="feed">${R.map(r=>{const s=shopById(r.shop);return `<button class="note" data-rv="${esc(r.id)}"><div class="ph">${r.photos[0]?`<img src="${esc(String(r.photos[0]).startsWith('data:image/')?r.photos[0]:'/_blob/'+r.photos[0])}" alt="" style="width:100%;height:100%;object-fit:cover">`:pic(s.cat,r.likes)}</div><div class="t"><b>${esc(s.name)}</b><div>${esc(r.text.slice(0,38))}…</div><div class="meta">${esc(r.user)} · 도움돼요 ${r.likes}</div></div></button>`}).join('')}</div>`}
+ return `<h2>먹방 노트</h2><p class="meta" style="margin-top:-4px">팔로우한 사람의 리뷰가 먼저 보여요.</p><div class="feed">${R.map(r=>{const s=shopById(r.shop);return `<button class="note" data-rv="${esc(r.id)}"><div class="ph">${r.photos[0]?`<img src="${esc(/^(data:image\/|https:|\/)/.test(String(r.photos[0]))?r.photos[0]:'/_blob/'+r.photos[0])}" alt="" style="width:100%;height:100%;object-fit:cover">`:pic(s.cat,r.likes)}</div><div class="t"><b>${esc(s.name)}</b><div>${esc(r.text.slice(0,38))}…</div><div class="meta">${esc(r.user)} · 도움돼요 ${r.likes}</div></div></button>`}).join('')}</div>`}
 
 function vMe(){const lv=myLv(),next=LEVELS[lv]??LEVELS[LEVELS.length-1],prev=LEVELS[lv-1];const mine=S.reviews.filter(r=>r.user==='나');const m=S.me;const own=shopById(m.myShop)||S.shops[0];
  const stamps=Array.from({length:10},(_,i)=>{const s=shopById(m.checkins[i]);return `<div class="stamp ${s?'on':''}">${s?esc(s.name.split(' ').pop()):i+1}</div>`}).join('');
