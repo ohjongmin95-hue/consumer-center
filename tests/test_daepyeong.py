@@ -92,7 +92,7 @@ def test_shop_owner_rights(dp):
     owner, other = dp.test_client(), dp.test_client()
     join(owner, '사장님')
     join(other, '손님')
-    assert put(owner, 'set', 'shops', 'snew', {'name': '새 국밥집', 'owner': 'x', 'deals': [], 'dishes': []}).status_code == 200
+    assert put(owner, 'set', 'shops', 'snew', {'name': '새 국밥집', 'mine': True, 'owner': 'x', 'deals': [], 'dishes': []}).status_code == 200
     shop = next(s for s in owner.get('/api/state').get_json()['shops'] if s['id'] == 'snew')
     assert shop['data']['owner'] == owner.get('/api/state').get_json()['uid']
     assert put(other, 'update', 'shops', 'snew', {'views': 999}).status_code == 200  # 조회수는 누구나, 1씩만
@@ -228,7 +228,7 @@ def test_real_review_tags_sponsored_and_receipt(dp):
 def test_owner_cannot_review_own_shop_and_report_review(dp):
     cl = dp.test_client()
     join(cl, '사장')
-    assert put(cl, 'set', 'shops', 'my1', {'name': '내 가게', 'cat': '뷰티'}).status_code == 200
+    assert put(cl, 'set', 'shops', 'my1', {'name': '내 가게', 'cat': '뷰티', 'mine': True}).status_code == 200
     r = put(cl, 'set', 'reviews', 'self1', {'shop': 'my1', 'text': '최고예요'})
     assert r.status_code == 403
     assert put(cl, 'set', 'reports', 'p1', {'shop': 's1', 'review': 'r0', 'kind': '리뷰 신고', 'text': '광고 같아요'}).status_code == 200
@@ -295,3 +295,12 @@ def test_terms_and_privacy_pages(dp):
     p = cl.get('/privacy')
     assert p.status_code == 200 and '개인정보' in p.get_data(as_text=True)
     assert '/privacy' in cl.get('/join').get_data(as_text=True)
+
+
+def test_customer_can_register_visited_shop_and_review_it(dp):
+    guest = dp.test_client()
+    join(guest, '단골손님')
+    assert put(guest, 'set', 'shops', 'svisit', {'name': '다녀온 국밥집', 'deals': [], 'dishes': []}).status_code == 200
+    shop = next(s for s in guest.get('/api/state').get_json()['shops'] if s['id'] == 'svisit')['data']
+    assert shop['owner'] == '' and shop['by'] == guest.get('/api/state').get_json()['uid']
+    assert put(guest, 'set', 'reviews', 'rvisit', {'shop': 'svisit', 'text': '국물이 진해요', 'stars': 5}).status_code == 200
