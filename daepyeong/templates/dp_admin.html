@@ -1,0 +1,43 @@
+{% extends 'dp_base.html' %}
+{% block title %}운영자 - 대중평{% endblock %}
+{% block width %}1000px{% endblock %}
+{% block head %}<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs a{padding:8px 14px;border-radius:99px;background:#fff;border:1px solid #ebe4dc;text-decoration:none;font-size:14px}.tabs a.on{background:#1d1714;color:#FFD21F;border-color:#1d1714}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:14px}th,td{padding:10px;border-bottom:1px solid #f0ebe5;text-align:left;vertical-align:top}th{background:#faf7f2;font-size:13px;color:#6f6259}
+.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}.bar form{display:inline}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:#eee}.tag.y{background:#fff1a8}
+</style>{% endblock %}
+{% block body %}
+<div class="bar">
+<span class="sub">회원 {{ counts.users }} · 가게 {{ counts.shops }} · 리뷰 {{ counts.reviews }} · 제보 {{ counts.reports }} · 예시 데이터 {{ counts.sample }}</span>
+<span>
+{% if counts.sample %}<form method="post" onsubmit="return confirm('예시 가게·리뷰를 모두 지울까요? 실제 회원이 쓴 글은 그대로예요.')"><input type="hidden" name="_csrf" value="{{ csrf() }}"><input type="hidden" name="act" value="clear_sample"><button class="btn s g">예시 데이터 지우기</button></form>
+{% else %}<form method="post"><input type="hidden" name="_csrf" value="{{ csrf() }}"><input type="hidden" name="act" value="seed"><button class="btn s g">예시 데이터 넣기</button></form>{% endif %}
+<form method="post" action="{{ url_for('admin_logout') }}"><input type="hidden" name="_csrf" value="{{ csrf() }}"><button class="btn s g">나가기</button></form>
+</span></div>
+<nav class="tabs">{% for k,l in [('reviews','리뷰'),('receipts','방문 인증 ' ~ counts.receipts),('shops','가게'),('reports','제보·신고'),('users','회원')] %}<a href="{{ url_for('admin', tab=k) }}" class="{{ 'on' if tab==k }}">{{ l }}</a>{% endfor %}</nav>
+<table>
+{% if tab == 'users' %}
+<tr><th>닉네임</th><th>가입</th><th>상태</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.nick }}</td><td>{{ r.created }}</td><td>{{ '정지' if r.blocked else '정상' }}</td>
+<td><form method="post"><input type="hidden" name="_csrf" value="{{ csrf() }}"><input type="hidden" name="act" value="block"><input type="hidden" name="tab" value="users"><input type="hidden" name="id" value="{{ r.id }}"><button class="btn s g">{{ '정지 풀기' if r.blocked else '정지' }}</button></form></td></tr>{% endfor %}
+{% elif tab == 'shops' %}
+<tr><th>가게</th><th>동네·종류</th><th>등록</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.name }} {% if r.sample %}<span class="tag">예시</span>{% endif %}{% if r.sj %}<span class="tag y">선정</span>{% endif %}</td><td>{{ r.area }} · {{ r.cat }}</td><td>{{ nick.get(r.owner, '예시' if r.uid=='sample' else '') }}<br><span class="sub">{{ r.created }}</span></td>
+<td><form method="post" onsubmit="return confirm('이 가게와 리뷰를 모두 지울까요?')"><input type="hidden" name="_csrf" value="{{ csrf() }}"><input type="hidden" name="act" value="del"><input type="hidden" name="col" value="shops"><input type="hidden" name="tab" value="shops"><input type="hidden" name="id" value="{{ r.id }}"><button class="btn s g">지우기</button></form></td></tr>{% endfor %}
+{% elif tab == 'receipts' %}
+<tr><th>가게</th><th>리뷰</th><th>영수증</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ shops.get(r.shop, {}).get('name', r.shop) }}<br><span class="sub">{{ nick.get(r.uid, '') }} · {{ r.created }}</span></td><td>{{ r.stars }}점 · {{ r.text }}</td><td><a href="{{ r.receipt }}" target="_blank" rel="noopener"><img src="{{ r.receipt }}" alt="영수증" style="max-width:160px;max-height:200px;border-radius:8px"></a></td>
+<td>{% for act,l in [('verify','인증 붙이기'),('reject','반려')] %}<form method="post" style="display:block;margin-bottom:6px"><input type="hidden" name="_csrf" value="{{ csrf() }}"><input type="hidden" name="act" value="{{ act }}"><input type="hidden" name="tab" value="receipts"><input type="hidden" name="id" value="{{ r.id }}"><button class="btn s {{ 'g' if act=='reject' }}">{{ l }}</button></form>{% endfor %}</td></tr>{% endfor %}
+{% elif tab == 'reports' %}
+<tr><th>가게</th><th>종류</th><th>내용</th><th>보낸 사람</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ shops.get(r.shop, {}).get('name', r.shop) }}</td><td>{{ r.kind }}</td><td>{{ r.text }}{% if r.review %}<br><span class="sub">리뷰 {{ r.review }}</span>{% endif %}</td><td>{{ nick.get(r.uid, '') }}<br><span class="sub">{{ r.created }}</span></td>
+<td><form method="post"><input type="hidden" name="_csrf" value="{{ csrf() }}"><input type="hidden" name="act" value="del"><input type="hidden" name="col" value="reports"><input type="hidden" name="tab" value="reports"><input type="hidden" name="id" value="{{ r.id }}"><button class="btn s g">처리 완료</button></form></td></tr>{% endfor %}
+{% else %}
+<tr><th>가게</th><th>별점</th><th>내용</th><th>쓴 사람</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ shops.get(r.shop, {}).get('name', r.shop) }}</td><td>{{ r.stars }}</td><td>{% if r.verified %}<span class="tag y">방문 인증</span> {% endif %}{% if r.sponsored %}<span class="tag">협찬</span> {% endif %}{{ r.text }}{% if r.photos %}<br><span class="sub">사진 {{ r.photos|length }}장</span>{% endif %}</td><td>{{ nick.get(r.uid) or r.nick or '' }}{% if r.uid=='sample' %} <span class="tag">예시</span>{% endif %}<br><span class="sub">{{ r.created }}</span></td>
+<td><form method="post" onsubmit="return confirm('이 리뷰를 지울까요?')"><input type="hidden" name="_csrf" value="{{ csrf() }}"><input type="hidden" name="act" value="del"><input type="hidden" name="col" value="reviews"><input type="hidden" name="tab" value="reviews"><input type="hidden" name="id" value="{{ r.id }}"><button class="btn s g">지우기</button></form></td></tr>{% endfor %}
+{% endif %}
+{% if not rows %}<tr><td colspan="5" class="sub">아직 없어요.</td></tr>{% endif %}
+</table>
+{% endblock %}

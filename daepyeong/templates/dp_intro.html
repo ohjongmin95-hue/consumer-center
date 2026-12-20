@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대중평 - 대중이 매긴 별점, 동네 가게 진짜 리뷰</title>
+<meta name="description" content="대중평은 맛집, 카페, 미용실, 헬스장, 숙소까지 동네 가게를 대중이 직접 매긴 별점과 진짜 리뷰로 찾는 서비스예요. 방문 인증, 협찬 표시로 믿을 수 있는 리뷰만.">
+<meta property="og:title" content="대중평 - 동네 가게 진짜 리뷰"><meta property="og:description" content="대중이 매긴 별점, 동네 가게 진짜 리뷰"><meta property="og:image" content="{{ url_for('static', filename='og.png', _external=True) }}">
+<link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml"><link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon.png') }}">
+<style>
+:root{--y:#FFC400;--ink:#1d1714;--sub:#6f6259;--bg:#f7f4ef;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;word-break:keep-all}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 var(--s5)}
+header{position:sticky;top:0;z-index:5;background:#fffffff2;backdrop-filter:blur(8px);border-bottom:1px solid #eee}
+header .wrap{display:flex;align-items:center;gap:10px;height:64px}
+.lg{height:22px;width:58px}.wm{height:20px;width:51px;margin-top:2px}
+.hgo{margin-left:auto;background:var(--y);border-radius:12px;padding:10px 18px;font-weight:800;text-decoration:none;font-size:15px}
+.hero{background:var(--y);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--s6);align-items:center;padding-top:var(--s8);padding-bottom:0}
+.kick{display:inline-block;background:var(--ink);color:var(--y);font-weight:800;font-size:14px;border-radius:99px;padding:4px 14px;margin-bottom:var(--s4)}
+h1{font-size:52px;line-height:1.2;letter-spacing:-.04em;margin:0 0 var(--s4);font-weight:900}
+.hero p{font-size:19px;line-height:1.65;margin:0 0 var(--s6);max-width:30em}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:17px;border-radius:14px;padding:16px 26px}
+.cta.y{background:var(--y);color:var(--ink)}
+.nums{display:flex;gap:var(--s6);margin-top:var(--s6);padding-bottom:var(--s8)}.nums b{display:block;font-size:30px;line-height:1.1;font-weight:900}.nums span{font-size:14px}
+.phone{position:relative;width:300px;margin:0 auto;border-radius:44px;background:#111;padding:38px 12px 14px;box-shadow:0 30px 60px #0003}
+.phone img{display:block;width:100%;border-radius:10px 10px 30px 30px}
+.phone:before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:84px;height:16px;background:#2a2a2a;background:#111;border-radius:99px;z-index:1}
+.hero .phone{margin-bottom:-120px;transform:rotate(4deg)}
+.sec{padding:calc(var(--s8) + 40px) 0 var(--s8)}
+.sec:nth-of-type(even){background:var(--bg)}
+.sec .wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--s7);align-items:center}
+.sec.r .txt{order:2}
+.no{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--y);font-weight:900;font-size:18px;margin-bottom:var(--s4)}
+h2{font-size:38px;line-height:1.25;letter-spacing:-.04em;margin:0 0 var(--s4);font-weight:900}h2 em{font-style:normal;background:linear-gradient(transparent 58%,#ffe27a 58%)}
+.txt p{font-size:18px;line-height:1.7;color:#3b332e;margin:0 0 var(--s5)}
+.pts{list-style:none;padding:0;margin:0;display:grid;gap:var(--s3)}
+.pts li{display:flex;gap:var(--s3);align-items:flex-start;background:#fff;border:1.5px solid #eee;border-radius:14px;padding:var(--s3) var(--s4);font-size:15px;line-height:1.5}
+.pts li b{display:block;font-size:16px}
+.pts li:before{content:"★";color:var(--y);-webkit-text-stroke:1px var(--ink);font-size:20px;line-height:1.2}
+.trust{background:var(--ink);color:#fff;padding:var(--s8) 0}
+.trust h2{color:var(--y);text-align:center}.trust .lead{text-align:center;color:#cfc5bc;font-size:18px;margin:0 0 var(--s6)}
+.tg{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4)}
+.tg div{background:#2b2420;border-radius:16px;padding:var(--s5) var(--s4)}.tg b{display:block;font-size:18px;margin-bottom:var(--s2);line-height:1.35}.tg span{color:#cfc5bc;font-size:15px;line-height:1.6}
+.end{background:var(--y);text-align:center;padding:var(--s8) 0}
+.end h2{margin-bottom:var(--s5)}
+footer{padding:var(--s6) 0;color:var(--sub);font-size:13px;text-align:center}
+@media(max-width:820px){
+ h1{font-size:36px}.hero p{font-size:17px}
+ .hero .wrap,.sec .wrap{grid-template-columns:1fr;gap:var(--s6)}
+ .hero .wrap{padding-top:var(--s7)}.nums{gap:var(--s5);padding-bottom:var(--s5)}.nums b{font-size:24px}
+ .hero .phone{margin-bottom:-80px;width:250px}
+ .sec{padding:calc(var(--s7) + 40px) 0 var(--s7)}.sec.r .txt{order:0}
+ h2{font-size:28px}.txt p{font-size:16px}
+ .phone{width:250px}
+ .tg{grid-template-columns:1fr 1fr}
+}
+</style></head><body>
+<header><div class="wrap"><svg class="lg" aria-hidden="true" viewBox="0 0 369.0 141.0"><g transform="translate(-11.20 -59.00)"><path d="M140.6 129.39999999999998Q140.6 149.8 131.5 165.8Q122.4 181.8 105.7 190.9Q89.0 200.0 67.0 200.0H11.200000000000001V59.0H67.0Q89.2 59.0 105.9 67.9Q122.60000000000001 76.8 131.6 92.8Q140.6 108.8 140.6 129.39999999999998ZM100.80000000000001 129.39999999999998Q100.80000000000001 112.0 91.0 102.5Q81.2 93.0 64.0 93.0H50.400000000000006V165.4H64.0Q81.2 165.4 91.0 156.0Q100.80000000000001 146.6 100.80000000000001 129.39999999999998Z M327.3872 152.4H307.98720000000003V200.0H268.7872V59.0H327.3872Q344.3872 59.0 356.2872 65.0Q368.1872 71.0 374.1872 81.6Q380.1872 92.19999999999999 380.1872 106.0Q380.1872 118.8 374.2872 129.3Q368.3872 139.8 356.48720000000003 146.10000000000002Q344.5872 152.4 327.3872 152.4ZM340.1872 106.0Q340.1872 90.6 323.5872 90.6H307.98720000000003V121.19999999999999H323.5872Q340.1872 121.19999999999999 340.1872 106.0Z" fill="currentColor"/><path d="M199.79,81.68Q203.09,74.99 206.39,81.68L216.45,102.04Q218.10,105.39 221.79,105.92L244.26,109.19Q251.64,110.26 246.30,115.47L230.04,131.32Q227.37,133.92 228.00,137.60L231.84,159.99Q233.10,167.34 226.50,163.87L206.39,153.30Q203.09,151.56 199.79,153.30L179.69,163.87Q173.09,167.34 174.35,159.99L178.19,137.60Q178.82,133.92 176.15,131.32L159.88,115.47Q154.54,110.26 161.92,109.19L184.40,105.92Q188.09,105.39 189.74,102.04Z" fill="#FFC400"/></g></svg><svg class="wm" aria-hidden="true" viewBox="0 0 276 108"><path d="M69.3 3.5999999999999943H84.60000000000001V97.4H69.3ZM58.6 38.9H72.9V51.8H58.6ZM48.5 5.0H63.400000000000006V93.2H48.5ZM5.800000000000001 64.2H12.600000000000001Q17.8 64.2 22.9 64.05Q28.0 63.9 33.2 63.4Q38.400000000000006 62.9 44.0 62.0L45.2 75.0Q39.5 76.0 34.1 76.55Q28.700000000000003 77.1 23.400000000000002 77.25Q18.1 77.4 12.600000000000001 77.4H5.800000000000001ZM5.800000000000001 14.200000000000003H40.300000000000004V27.099999999999994H21.700000000000003V70.6H5.800000000000001Z M129.9 50.9H146.0V67.5H129.9ZM95.5 45.599999999999994H180.4V58.3H95.5ZM137.7 63.2Q153.0 63.2 161.75 67.65Q170.5 72.1 170.5 80.4Q170.5 88.6 161.75 93.1Q153.0 97.6 137.7 97.6Q122.4 97.6 113.65 93.1Q104.9 88.6 104.9 80.4Q104.9 72.1 113.65 67.65Q122.4 63.2 137.7 63.2ZM137.7 75.3Q132.0 75.3 128.35 75.8Q124.7 76.3 122.95 77.4Q121.2 78.5 121.2 80.4Q121.2 82.2 122.95 83.35Q124.7 84.5 128.35 85.0Q132.0 85.5 137.7 85.5Q143.4 85.5 147.05 85.0Q150.7 84.5 152.45 83.35Q154.2 82.2 154.2 80.4Q154.2 78.5 152.45 77.4Q150.7 76.3 147.05 75.8Q143.4 75.3 137.7 75.3ZM126.7 13.099999999999994H141.0V15.099999999999994Q141.0 19.200000000000003 139.7 23.0Q138.4 26.799999999999997 135.65 30.15Q132.9 33.5 128.55 36.2Q124.2 38.9 118.1 40.65Q112.0 42.4 104.0 43.099999999999994L98.5 30.5Q105.3 30.0 110.15 28.799999999999997Q115.0 27.599999999999994 118.2 25.949999999999996Q121.4 24.299999999999997 123.25 22.4Q125.1 20.5 125.9 18.6Q126.7 16.700000000000003 126.7 15.099999999999994ZM134.9 13.099999999999994H149.2V15.099999999999994Q149.2 16.799999999999997 149.95 18.699999999999996Q150.7 20.599999999999994 152.55 22.449999999999996Q154.4 24.299999999999997 157.65 25.949999999999996Q160.9 27.599999999999994 165.75 28.799999999999997Q170.60000000000002 30.0 177.4 30.5L171.9 43.099999999999994Q163.9 42.4 157.8 40.65Q151.7 38.9 147.35 36.25Q143.0 33.599999999999994 140.25 30.249999999999996Q137.5 26.9 136.2 23.05Q134.9 19.200000000000003 134.9 15.099999999999994ZM103.2 7.299999999999997H172.8V19.89999999999999H103.2Z M242.1 17.799999999999997H260.0V30.5H242.1ZM242.1 35.9H260.0V48.599999999999994H242.1ZM189.6 9.299999999999997H239.2V22.099999999999994H189.6ZM188.9 58.4 187.4 45.5Q194.9 45.5 203.85000000000002 45.349999999999994Q212.8 45.199999999999996 222.05 44.75Q231.3 44.3 239.5 43.4L240.4 55.1Q231.9 56.599999999999994 222.8 57.3Q213.7 58.0 205.0 58.2Q196.3 58.4 188.9 58.4ZM196.0 20.299999999999997H211.5V50.3H196.0ZM217.4 20.299999999999997H232.8V50.3H217.4ZM250.60000000000002 3.6999999999999886H266.8V60.7H250.60000000000002ZM234.5 61.9Q249.7 61.9 258.4 66.55Q267.1 71.2 267.1 79.8Q267.1 88.3 258.4 92.94999999999999Q249.7 97.6 234.5 97.6Q219.4 97.6 210.65 92.94999999999999Q201.9 88.3 201.9 79.8Q201.9 71.2 210.65 66.55Q219.4 61.9 234.5 61.9ZM234.5 74.0Q228.9 74.0 225.2 74.55Q221.5 75.1 219.75 76.4Q218.0 77.7 218.0 79.8Q218.0 82.9 222.0 84.25Q226.0 85.6 234.5 85.6Q240.2 85.6 243.85 85.0Q247.5 84.4 249.25 83.15Q251.0 81.9 251.0 79.8Q251.0 77.7 249.25 76.4Q247.5 75.1 243.85 74.55Q240.2 74.0 234.5 74.0Z" fill="currentColor"/></svg><a class="hgo" href="{{ url_for('home') }}">대중평 열기</a></div></header>
+<section class="hero"><div class="wrap"><div>
+<span class="kick">동네 가게 진짜 리뷰 앱</span>
+<h1>대중이 매긴 별점,<br>동네 가게 진짜 리뷰</h1>
+<p>맛집부터 미용실, 헬스장, 숙소까지. 돈으로 산 별점 말고, 진짜 다녀온 사람들이 남긴 평으로 가게를 고르세요.</p>
+<a class="cta" href="{{ url_for('home') }}">지금 둘러보기 →</a>
+<div class="nums"><div><b>15개</b><span>생활 분야</span></div><div><b>방문 인증</b><span>영수증 확인 리뷰</span></div><div><b>0원</b><span>별점 광고</span></div></div>
+</div><div class="phone"><img src="{{ url_for('static', filename='intro/home.jpg') }}" alt="대중평 첫 화면"></div></div></section>
+
+<section class="sec"><div class="wrap"><div class="txt"><span class="no">01</span>
+<h2>광고 말고<br><em>진짜 리뷰</em>만 골라 봐요</h2>
+<p>영수증을 올린 리뷰엔 '방문 인증'이 붙고, 체험단·무료 제공 리뷰엔 '협찬'이 붙어요. 사진, 방문 인증, 아쉬운 리뷰만 골라 볼 수도 있어요.</p>
+<ul class="pts"><li><div><b>방문 인증</b>영수증은 운영자만 보고, 리뷰엔 표시만 붙어요.</div></li><li><div><b>협찬 표시</b>공짜로 받은 리뷰는 숨기지 않고 알려요.</div></li><li><div><b>사장님도 못 지워요</b>나쁜 리뷰엔 답글로만 말할 수 있어요.</div></li></ul>
+</div><div class="phone"><img src="{{ url_for('static', filename='intro/reviews.jpg') }}" alt="방문 인증 리뷰 화면" loading="lazy"></div></div></section>
+
+<section class="sec r"><div class="wrap"><div class="txt"><span class="no">02</span>
+<h2>맛집만이 아니라<br><em>동네 가게 전부</em></h2>
+<p>맛집, 카페, 술집, 뷰티, 운동, 놀거리, 숙소, 여행, 키즈, 반려동물, 병원, 생활 서비스, 학원, 쇼핑, 웨딩까지. 분야마다 맞는 세부 별점으로 평가해요.</p>
+<ul class="pts"><li><div><b>분야별 세부 별점</b>식당은 맛·분위기·서비스, 미용실은 실력·시설·친절.</div></li><li><div><b>많이 나온 키워드</b>"친절해요 12" 처럼 한눈에 보여요.</div></li></ul>
+</div><div class="phone"><img src="{{ url_for('static', filename='intro/cats.jpg') }}" alt="분야 아이콘 화면" loading="lazy"></div></div></section>
+
+<section class="sec"><div class="wrap"><div class="txt"><span class="no">03</span>
+<h2>별점 분포까지<br><em>숨김 없이</em></h2>
+<p>평균 별점만 보지 마세요. 5점부터 1점까지 몇 명이 줬는지, 사진은 어떤지 한 화면에 다 보여요.</p>
+<ul class="pts"><li><div><b>별점 분포</b>점수마다 몇 개인지 막대로.</div></li><li><div><b>사진 모아보기</b>리뷰 사진을 한곳에.</div></li></ul>
+</div><div class="phone"><img src="{{ url_for('static', filename='intro/trust.jpg') }}" alt="별점 분포와 키워드 화면" loading="lazy"></div></div></section>
+
+<section class="sec r"><div class="wrap"><div class="txt"><span class="no">04</span>
+<h2>공동구매·체험단으로<br><em>더 싸게</em></h2>
+<p>동네 가게 공동구매 쿠폰을 사고, 체험단에 응모해서 공짜로 먹고 써 보세요. 리뷰를 쓰면 포인트와 등급도 올라가요.</p>
+<ul class="pts"><li><div><b>공동구매 쿠폰</b>QR로 가게에서 바로 사용.</div></li><li><div><b>대중평 선정</b>리뷰·별점·재방문으로 해마다 뽑아요.</div></li></ul>
+</div><div class="phone"><img src="{{ url_for('static', filename='intro/deals.jpg') }}" alt="공동구매 화면" loading="lazy"></div></div></section>
+
+<section class="trust"><div class="wrap"><h2>대중평 진짜 리뷰 약속</h2><p class="lead">대중평은 별점을 팔지 않아요.</p>
+<div class="tg"><div><b>돈으로 별점 못 사요</b><span>광고비를 내도 별점과 순위는 그대로예요.</span></div><div><b>방문 인증 표시</b><span>영수증으로 다녀온 게 확인된 리뷰에 표시해요.</span></div><div><b>협찬은 협찬이라고</b><span>체험단·무료 제공 리뷰는 따로 표시해요.</span></div><div><b>사장님도 못 지워요</b><span>나쁜 리뷰도 지울 수 없고, 답글로만 말해요.</span></div></div></div></section>
+
+<section class="end"><div class="wrap"><h2>오늘 갈 가게,<br>대중한테 물어보세요</h2><a class="cta" href="{{ url_for('home') }}">대중평 시작하기 →</a></div></section>
+<footer>© 2026 대중평 · 대중이 매긴 별점, 동네 가게 진짜 리뷰</footer>
+</body></html>
