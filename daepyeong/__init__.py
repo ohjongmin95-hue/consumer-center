@@ -2,7 +2,7 @@
 
 따종디엔핑(大众点评)식 생활 가게 리뷰(맛집·카페·뷰티·운동·숙소 등). 화면은 한 장짜리 앱(page/index.html)이고, 데이터는 이 서버의 JSON API로 주고받는다.
 - 손님: /  (검색·랭킹·공동구매·체험단·리뷰 피드·내 정보 모두 한 화면 안에서)
-- 회원: /join  /login  /logout  (닉네임 + 비밀번호)
+- 회원: /join  /login  /logout  (닉네임 + 비밀번호), /auth/kakao|naver/start → callback (소보루와 같은 키, members.fetch_profile)
 - API: /api/state  /api/doc  /api/upload  /api/names  /img/<파일>
 - 운영자: /admin  (제보·리뷰·가게 관리, 예시 데이터 넣기/지우기)
 데이터는 문서(docs) 표 하나에 모음: shops / reviews / reports / profiles. 화면이 쓰는 모양 그대로 JSON으로 둔다.
@@ -27,12 +27,43 @@ import bcrypt
 from flask import Flask, Response, abort, flash, jsonify, redirect, render_template, request, send_from_directory, session, url_for
 
 BASE = Path(__file__).parent
+GOOGLE = dict(name='구글', key='GOOGLE_CLIENT_ID', secret='GOOGLE_CLIENT_SECRET',
+              authorize='https://accounts.google.com/o/oauth2/v2/auth', token='https://oauth2.googleapis.com/token',
+              me='https://openidconnect.googleapis.com/v1/userinfo')
+
+
+def provider_cfg(p):
+    if p == 'google':
+        return GOOGLE
+    import members
+    return members.PROVIDERS.get(p)
+
+
+def fetch_social(p, code, state, redirect_uri):
+    """인가 코드 → {'uid','nickname',...}. 카카오·네이버는 소보루(members)와 같은 코드, 구글은 여기서. 실패하면 None."""
+    import members
+    if p != 'google':
+        return members.fetch_profile(p, code, state, redirect_uri)
+    form = dict(grant_type='authorization_code', client_id=os.getenv(GOOGLE['key'], '').strip(),
+                client_secret=os.getenv(GOOGLE['secret'], '').strip(), code=code, redirect_uri=redirect_uri)
+    try:
+        st, tok = members.http('POST', GOOGLE['token'], form)
+        access = tok.get('access_token') if st == 200 else None
+        if not access:
+            return None
+        st, me = members.http('GET', GOOGLE['me'], headers={'Authorization': 'Bearer ' + access})
+    except (OSError, ValueError):
+        return None
+    if st != 200 or not me.get('sub'):
+        return None
+    return dict(uid=str(me['sub']), nickname=(me.get('name') or me.get('given_name') or '').strip())
 COLS = ('shops', 'reviews', 'reports', 'profiles')
 IMG_RE = r'(/[a-z]+)*/img/[0-9a-f]{24}\.jpg'
 # 가게 주인이 아닌 회원이 바꿀 수 있는 가게 칸 (추천 메뉴 수, 공구 판매 수, 대기 팀 수). 조회수는 따로 1씩
 SHOP_PUBLIC_FIELDS = {'dishes', 'deals', 'wait'}
 MAX_DOC = 64 * 1024
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS social(provider TEXT NOT NULL, sub TEXT NOT NULL, uid TEXT NOT NULL, created TEXT, PRIMARY KEY(provider, sub));
 CREATE TABLE IF NOT EXISTS docs(col TEXT NOT NULL, id TEXT NOT NULL, data TEXT NOT NULL, uid TEXT DEFAULT '', created TEXT, updated TEXT, PRIMARY KEY(col, id));
 CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY, nick TEXT UNIQUE NOT NULL, pw TEXT NOT NULL, created TEXT, blocked INTEGER DEFAULT 0);
 CREATE INDEX IF NOT EXISTS docs_uid ON docs(uid);
@@ -222,6 +253,85 @@ def create_app(db_path=None):
                 return redirect(request.script_root + nxt)
             flash('닉네임이나 비밀번호가 맞지 않아요.')
         return render_template('dp_auth.html', mode='login', nxt=nxt)
+
+    # ── 카카오·네이버 로그인 ─────────────────────────
+    # 키는 소보루 사이트와 같은 것(KAKAO_REST_API_KEY·KAKAO_CLIENT_SECRET, NAVER_CLIENT_ID·NAVER_CLIENT_SECRET)과
+    # 구글(GOOGLE_CLIENT_ID·GOOGLE_CLIENT_SECRET)을 쓴다. 키가 있는 것만 버튼이 보인다.
+    # 각 개발자 콘솔에 Redirect URI  https://<대중평 주소>/auth/<kakao|naver|google>/callback 을 추가해야 한다.
+    SOCIAL = {'kakao': '카카오', 'naver': '네이버', 'google': '구글'}
+
+    def social_ready(p):
+        cfg = provider_cfg(p)
+        if p not in SOCIAL or not cfg or os.getenv('DAEPYEONG_' + p.upper(), '1') == '0':
+            return False
+        return bool(os.getenv(cfg['key'], '').strip()) and (p == 'kakao' or bool(os.getenv(cfg['secret'], '').strip()))
+
+    def social_list():
+        return [(p, SOCIAL[p]) for p in SOCIAL if social_ready(p)]
+    dp.jinja_env.globals['social_list'] = social_list
+
+    def social_redirect(p):
+        base = os.getenv('DAEPYEONG_OAUTH_BASE', '').strip().rstrip('/') or ('https://' + request.host)
+        return f'{base}{request.script_root}/auth/{p}/callback'
+
+    def new_nick(db, want):
+        want = re.sub(r'[^0-9A-Za-z가-힣_]', '', want or '')[:9]
+        if len(want) < 2:
+            want = '대평'
+        for i in range(50):
+            n = want if i == 0 and len(want) >= 2 else f'{want}{secrets.randbelow(9000) + 1000}'
+            if not db.execute('SELECT 1 FROM users WHERE nick=?', (n,)).fetchone():
+                return n
+        return 'u' + secrets.token_hex(5)
+
+    @dp.route('/auth/<p>/start')
+    def social_start(p):
+        if not social_ready(p):
+            abort(404)
+        import urllib.parse
+        cfg = provider_cfg(p)
+        state = secrets.token_urlsafe(24)
+        session['dp_oauth'] = {'p': p, 'state': state, 'next': safe_next(request.args.get('next'))}
+        q = dict(response_type='code', client_id=os.getenv(cfg['key'], '').strip(), redirect_uri=social_redirect(p), state=state)
+        if p == 'google':
+            q['scope'] = 'openid profile'
+        return redirect(cfg['authorize'] + '?' + urllib.parse.urlencode(q))
+
+    @dp.route('/auth/<p>/callback')
+    def social_callback(p):
+        if not social_ready(p):
+            abort(404)
+        info = session.pop('dp_oauth', None)
+        if not info or info.get('p') != p or not hmac.compare_digest(str(info.get('state', '')), request.args.get('state', '')):
+            flash('로그인을 다시 시작해 주세요.')
+            return redirect(url_for('login'))
+        if request.args.get('error') or not request.args.get('code'):
+            flash(SOCIAL[p] + ' 로그인을 취소했어요.')
+            return redirect(url_for('login'))
+        prof = fetch_social(p, request.args['code'], request.args.get('state', ''), social_redirect(p))
+        if not prof:
+            flash(SOCIAL[p] + ' 로그인에 실패했어요. 잠시 뒤 다시 해 주세요.')
+            return redirect(url_for('login'))
+        with conn() as db:
+            row = db.execute('SELECT uid FROM social WHERE provider=? AND sub=?', (p, prof['uid'])).fetchone()
+            uid = row['uid'] if row else None
+            if uid:
+                u = db.execute('SELECT blocked FROM users WHERE id=?', (uid,)).fetchone()
+                if not u:
+                    db.execute('DELETE FROM social WHERE provider=? AND sub=?', (p, prof['uid']))
+                    uid = None
+                elif u['blocked']:
+                    flash('이용이 제한된 계정이에요.')
+                    return redirect(url_for('login'))
+            if not uid:
+                uid = 'u' + secrets.token_hex(8)
+                db.execute('INSERT INTO users(id,nick,pw,created) VALUES(?,?,?,?)',
+                           (uid, new_nick(db, prof.get('nickname')), bcrypt.hashpw(secrets.token_bytes(24), bcrypt.gensalt()).decode(), now()))
+                db.execute('INSERT INTO social(provider,sub,uid,created) VALUES(?,?,?,?)', (p, prof['uid'], uid, now()))
+        session.clear()
+        session.permanent = True
+        session['uid'] = uid
+        return redirect(request.script_root + info.get('next', '/'))
 
     @dp.route('/logout', methods=['POST'])
     def logout():

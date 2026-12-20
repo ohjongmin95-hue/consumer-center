@@ -255,3 +255,34 @@ def test_old_sample_data_is_replaced_but_real_data_kept(tmp_path, monkeypatch):
     cl = daepyeong.create_app(str(db)).test_client()
     ids = {s['id'] for s in cl.get('/api/state').get_json()['shops']}
     assert 'old1' not in ids and 'real1' in ids and len(ids) == 7
+
+
+def test_social_login_creates_member_and_logs_in(dp, monkeypatch):
+    monkeypatch.setenv('KAKAO_REST_API_KEY', 'k')
+    monkeypatch.delenv('NAVER_CLIENT_ID', raising=False)
+    monkeypatch.setenv('GOOGLE_CLIENT_ID', 'g')
+    monkeypatch.setenv('GOOGLE_CLIENT_SECRET', 'gs')
+    monkeypatch.setattr(daepyeong, 'fetch_social', lambda p, code, state, ru: {'uid': '42', 'nickname': '먹보 곰!'})
+    cl = dp.test_client()
+    assert '구글로 로그인' in cl.get('/login').get_data(as_text=True)
+    assert 'accounts.google.com' in cl.get('/auth/google/start').headers['Location']
+    assert '카카오로 로그인' in cl.get('/login').get_data(as_text=True)
+    assert '네이버' not in cl.get('/login').get_data(as_text=True)  # 키 없으면 버튼 안 보임
+    r = cl.get('/auth/kakao/start?next=/')
+    assert r.status_code == 302 and 'kauth.kakao.com' in r.headers['Location'] and '%2Fauth%2Fkakao%2Fcallback' in r.headers['Location']
+    with cl.session_transaction() as s:
+        state = s['dp_oauth']['state']
+    assert cl.get('/auth/kakao/callback?code=c&state=bad').status_code == 302
+    with cl.session_transaction() as s:
+        s['dp_oauth'] = {'p': 'kakao', 'state': state, 'next': '/'}
+    r = cl.get(f'/auth/kakao/callback?code=c&state={state}')
+    assert r.status_code == 302
+    st = cl.get('/api/state').get_json()
+    assert st['uid']
+    first = st['uid']
+    # 같은 카카오 계정으로 다시 로그인하면 같은 회원
+    cl.post('/logout', headers={'X-CSRF': ''})
+    with cl.session_transaction() as s:
+        s.clear(); s['dp_oauth'] = {'p': 'kakao', 'state': 'x', 'next': '/'}
+    cl.get('/auth/kakao/callback?code=c&state=x')
+    assert cl.get('/api/state').get_json()['uid'] == first
