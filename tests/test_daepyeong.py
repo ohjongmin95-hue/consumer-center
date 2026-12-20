@@ -39,7 +39,8 @@ def test_home_has_boot_and_sample_data(dp):
     assert '대중품평' in html and '<!--DP_BOOT-->' not in html and '%%B%%' not in html
     assert '/static/dp.js' in html and 'window.DP_USER=null' in html
     st = cl.get('/api/state').get_json()
-    assert len(st['shops']) == 12 and len(st['reviews']) == 54 and st['uid'] is None
+    assert len(st['shops']) == 26 and len(st['reviews']) == 115 and st['uid'] is None
+    assert {s['data']['cat'] for s in st['shops']} >= {'뷰티', '운동', '숙소', '병원', '웨딩'}  # 맛집만이 아니라 생활 가게 전체
     assert cl.get('/static/dp.js').status_code == 200
     assert cl.get('/manifest.webmanifest').get_json()['short_name'] == '대평'
 
@@ -144,12 +145,12 @@ def test_admin(dp):
     t = token(cl, '/admin/login')
     cl.post('/admin/login', data={'_csrf': t, 'pw': 'pw'})
     html = cl.get('/admin').get_data(as_text=True)
-    assert '예시 데이터 66' in html
+    assert '예시 데이터 141' in html
     cl.post('/admin', data={'_csrf': t, 'act': 'clear_sample'})
     st = cl.get('/api/state').get_json()
     assert st['shops'] == [] and st['reviews'] == []
     cl.post('/admin', data={'_csrf': t, 'act': 'seed'})
-    assert len(cl.get('/api/state').get_json()['shops']) == 12
+    assert len(cl.get('/api/state').get_json()['shops']) == 26
     cl.post('/admin', data={'_csrf': t, 'act': 'del', 'col': 'shops', 'id': 's1', 'tab': 'shops'})
     st = cl.get('/api/state').get_json()
     assert 's1' not in {s['id'] for s in st['shops']} and all(r['data']['shop'] != 's1' for r in st['reviews'])
@@ -187,3 +188,47 @@ def test_mount(monkeypatch, tmp_path):
     assert 'window.DP_BASE=""' in c.get('/', headers={'Host': 'www.daepyeong.kr'}).get_data(as_text=True)
     r = c.get('/daepyeong/admin?x=1')
     assert r.status_code == 302 and r.headers['Location'] == 'https://daepyeong.kr/admin?x=1'
+
+
+def _img(cl):
+    from PIL import Image
+    b = io.BytesIO()
+    Image.new('RGB', (40, 30), 'yellow').save(b, 'PNG')
+    r = cl.post('/api/upload', data={'f': (io.BytesIO(b.getvalue()), 'a.png')}, headers={'X-CSRF': token(cl)},
+                content_type='multipart/form-data')
+    return r.get_json()['id']
+
+
+def test_real_review_tags_sponsored_and_receipt(dp):
+    """진짜 리뷰: 키워드는 5개까지, 협찬 표시, 방문 인증은 본인이 못 붙이고 운영자가 영수증을 보고 붙인다."""
+    cl = dp.test_client()
+    join(cl)
+    rc = _img(cl)
+    data = {'shop': 's3', 'text': '좋아요', 'tags': ['맛있어요', 1, '', 'a' * 30, 'b', 'c', 'd', 'e'],
+            'sponsored': 1, 'verified': True, 'receipt': rc}
+    assert put(cl, 'set', 'reviews', 'rv1', data).status_code == 200
+    put(cl, 'set', 'reviews', 'rv2', {'shop': 's3', 'text': '그냥', 'receipt': 'https://evil.example/x.jpg'})
+    st = {r['id']: r['data'] for r in cl.get('/api/state').get_json()['reviews']}
+    r = st['rv1']
+    assert r['tags'] == ['맛있어요', 'a' * 12, 'b', 'c', 'd'] and r['sponsored'] is True and r['verified'] is False
+    assert 'receipt' not in r and r['pending'] is True  # 영수증 주소는 아무에게도 안 보임
+    assert 'receipt' not in st['rv2'] and 'pending' not in st['rv2']
+    # 운영자 화면에서 인증
+    ad = dp.test_client()
+    t = token(ad, '/admin/login')
+    ad.post('/admin/login', data={'_csrf': t, 'pw': 'pw'})
+    page = ad.get('/admin?tab=receipts').get_data(as_text=True)
+    assert rc in page and '인증 붙이기' in page
+    ad.post('/admin', data={'_csrf': t, 'act': 'verify', 'id': 'rv1', 'tab': 'receipts'})
+    r = {r['id']: r['data'] for r in cl.get('/api/state').get_json()['reviews']}['rv1']
+    assert r['verified'] is True and 'pending' not in r
+    assert rc not in ad.get('/admin?tab=receipts').get_data(as_text=True)
+
+
+def test_owner_cannot_review_own_shop_and_report_review(dp):
+    cl = dp.test_client()
+    join(cl, '사장')
+    assert put(cl, 'set', 'shops', 'my1', {'name': '내 가게', 'cat': '뷰티'}).status_code == 200
+    r = put(cl, 'set', 'reviews', 'self1', {'shop': 'my1', 'text': '최고예요'})
+    assert r.status_code == 403
+    assert put(cl, 'set', 'reports', 'p1', {'shop': 's1', 'review': 'r0', 'kind': '리뷰 신고', 'text': '광고 같아요'}).status_code == 200

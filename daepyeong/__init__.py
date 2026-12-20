@@ -1,6 +1,6 @@
 """대중품평: 대중이 매긴 별점, 우리 동네 진짜 맛집 (운영자 2026-12-20).
 
-따종디엔핑(大众点评)식 맛집 리뷰. 화면은 한 장짜리 앱(page/index.html)이고, 데이터는 이 서버의 JSON API로 주고받는다.
+따종디엔핑(大众点评)식 생활 가게 리뷰(맛집·카페·뷰티·운동·숙소 등). 화면은 한 장짜리 앱(page/index.html)이고, 데이터는 이 서버의 JSON API로 주고받는다.
 - 손님: /  (검색·랭킹·공동구매·체험단·리뷰 피드·내 정보 모두 한 화면 안에서)
 - 회원: /join  /login  /logout  (닉네임 + 비밀번호)
 - API: /api/state  /api/doc  /api/upload  /api/names  /img/<파일>
@@ -27,6 +27,7 @@ from flask import Flask, Response, abort, flash, jsonify, redirect, render_templ
 
 BASE = Path(__file__).parent
 COLS = ('shops', 'reviews', 'reports', 'profiles')
+IMG_RE = r'(/[a-z]+)*/img/[0-9a-f]{24}\.jpg'
 # 가게 주인이 아닌 회원이 바꿀 수 있는 가게 칸 (추천 메뉴 수, 공구 판매 수, 대기 팀 수). 조회수는 따로 1씩
 SHOP_PUBLIC_FIELDS = {'dishes', 'deals', 'wait'}
 MAX_DOC = 64 * 1024
@@ -142,7 +143,7 @@ def create_app(db_path=None):
     @dp.route('/manifest.webmanifest')
     def manifest():
         b = request.script_root
-        m = {'name': '대중품평', 'short_name': '대평', 'description': '대중이 매긴 별점, 우리 동네 진짜 맛집',
+        m = {'name': '대중품평', 'short_name': '대평', 'description': '대중이 매긴 별점, 동네 가게 진짜 리뷰',
              'start_url': b + '/', 'scope': b + '/', 'display': 'standalone', 'lang': 'ko',
              'background_color': '#FFD21F', 'theme_color': '#FFD21F',
              'icons': [{'src': f'{b}/static/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
@@ -228,6 +229,10 @@ def create_app(db_path=None):
         with conn() as db:
             shops = load(db.execute("SELECT id,data FROM docs WHERE col='shops' ORDER BY created"))
             reviews = load(db.execute("SELECT id,data FROM docs WHERE col='reviews' ORDER BY created"))
+            for r in reviews:  # 영수증은 운영자만 봄
+                if 'receipt' in r['data']:
+                    r['data'].pop('receipt')
+                    r['data']['pending'] = True
             prof = db.execute("SELECT data FROM docs WHERE col='profiles' AND id=?", (u['id'],)).fetchone() if u else None
         return jsonify(uid=u['id'] if u else None, nick=u['nick'] if u else None, shops=shops, reviews=reviews,
                        me=json.loads(prof['data']) if prof else None)
@@ -295,6 +300,9 @@ def create_app(db_path=None):
                         return err('리뷰 내용을 써 주세요.')
                     data['text'] = str(data['text'])[:2000]
                     data.pop('nick', None)
+                    shop = db.execute("SELECT data FROM docs WHERE col='shops' AND id=?", (str(data.get('shop', '')),)).fetchone()
+                    if shop and json.loads(shop['data']).get('owner') == uid:
+                        return err('내 가게에는 리뷰를 쓸 수 없어요.', 403)
                     new = {'stars': 5, 'taste': 5, 'mood': 5, 'service': 5, 'spend': 0, 'dishes': [], 'photos': [], 'pics': 0,
                            'likes': 0, 'reply': '', **data, 'uid': uid}
                     for k in ('stars', 'taste', 'mood', 'service'):
@@ -304,7 +312,14 @@ def create_app(db_path=None):
                             new[k] = 5
                     if not isinstance(new['dishes'], list) or not isinstance(new['photos'], list):
                         return err('잘못된 리뷰예요.')
-                    new['photos'] = [p for p in new['photos'] if isinstance(p, str) and re.fullmatch(r'(/[a-z]+)*/img/[0-9a-f]{24}\.jpg', p)][:6]
+                    new['photos'] = [p for p in new['photos'] if isinstance(p, str) and re.fullmatch(IMG_RE, p)][:6]
+                    tags = new.get('tags') if isinstance(new.get('tags'), list) else []
+                    new['tags'] = [str(t).strip()[:12] for t in tags if isinstance(t, str) and t.strip()][:5]
+                    new['sponsored'] = bool(new.get('sponsored'))
+                    new['verified'] = False  # 방문 인증은 운영자가 영수증을 보고 붙임
+                    rc = new.pop('receipt', None)
+                    if isinstance(rc, str) and re.fullmatch(IMG_RE, rc):
+                        new['receipt'] = rc
                 else:
                     if not row:
                         return err('없는 리뷰예요.', 404)
@@ -386,6 +401,15 @@ def create_app(db_path=None):
                 elif act == 'seed':
                     seed(db)
                     flash('예시 데이터를 넣었어요.')
+                elif act in ('verify', 'reject'):
+                    row = db.execute("SELECT data FROM docs WHERE col='reviews' AND id=?", (did,)).fetchone()
+                    if row:
+                        d = json.loads(row['data'])
+                        d.pop('receipt', None)
+                        d['verified'] = act == 'verify'
+                        db.execute("UPDATE docs SET data=?, updated=? WHERE col='reviews' AND id=?",
+                                   (json.dumps(d, ensure_ascii=False), now(), did))
+                        flash('방문 인증을 붙였어요.' if act == 'verify' else '영수증을 반려했어요.')
                 elif act == 'block':
                     db.execute('UPDATE users SET blocked=1-blocked WHERE id=?', (did,))
                     flash('회원 상태를 바꿨어요.')
@@ -394,10 +418,14 @@ def create_app(db_path=None):
         with conn() as db:
             counts = {c: db.execute('SELECT COUNT(*) FROM docs WHERE col=?', (c,)).fetchone()[0] for c in COLS}
             counts['users'] = db.execute('SELECT COUNT(*) FROM users').fetchone()[0]
+            counts['receipts'] = db.execute("SELECT COUNT(*) FROM docs WHERE col='reviews' AND json_extract(data,'$.receipt') IS NOT NULL").fetchone()[0]
             counts['sample'] = db.execute("SELECT COUNT(*) FROM docs WHERE uid='sample'").fetchone()[0]
             nick = {r['id']: r['nick'] for r in db.execute('SELECT id,nick FROM users')}
             shops = {r['id']: json.loads(r['data']) for r in db.execute("SELECT id,data FROM docs WHERE col='shops'")}
-            if tab == 'users':
+            if tab == 'receipts':
+                rows = [{'id': r['id'], 'uid': r['uid'], 'created': r['created'], **json.loads(r['data'])}
+                        for r in db.execute("SELECT id,uid,created,data FROM docs WHERE col='reviews' AND json_extract(data,'$.receipt') IS NOT NULL ORDER BY created LIMIT 300")]
+            elif tab == 'users':
                 rows = [dict(r) for r in db.execute('SELECT id,nick,created,blocked FROM users ORDER BY created DESC LIMIT 300')]
             else:
                 col = tab if tab in ('reviews', 'shops', 'reports') else 'reviews'
