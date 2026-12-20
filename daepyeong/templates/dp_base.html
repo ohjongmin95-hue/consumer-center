@@ -11,7 +11,7 @@
 body{margin:0;background:#f5f2ed;color:#1d1714;font:16px/1.55 "Noto Sans KR",system-ui,sans-serif}
 a{color:inherit}
 .wrap{max-width:{% block width %}420px{% endblock %};margin:0 auto;padding:28px 18px 60px}
-.logo{display:block;text-align:center;font:44px "Black Han Sans",sans-serif;color:#FFD21F;-webkit-text-stroke:2px #1d1714;paint-order:stroke fill;text-shadow:3px 3px 0 #1d1714;text-decoration:none;margin:10px 0 22px;letter-spacing:1px}
+.logo{display:flex;align-items:center;justify-content:center;gap:10px;font:900 32px/1 "Noto Sans KR",sans-serif;letter-spacing:-.03em;color:#1d1714;text-decoration:none;margin:10px 0 24px}.logo i{font-style:normal;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#FFD21F;font-size:17px;letter-spacing:-.04em}
 .card{background:#fff;border:1px solid #ebe4dc;border-radius:16px;padding:20px}
 h1{font-size:20px;margin:0 0 14px}
 label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
@@ -25,7 +25,7 @@ input:focus{outline:2px solid #FFD21F;border-color:#1d1714}
 .sub{color:#6f6259;font-size:14px}
 .alt{text-align:center;margin-top:16px;font-size:14px}
 </style>{% block head %}{% endblock %}</head><body><div class="wrap">
-<a class="logo" href="{{ url_for('home') }}">대중품평</a>
+<a class="logo" href="{{ url_for('home') }}"><i aria-hidden="true">대평</i>대중품평</a>
 {% for m in get_flashed_messages() %}<div class="msg" role="status">{{ m }}</div>{% endfor %}
 {% block body %}{% endblock %}
 </div></body></html>
