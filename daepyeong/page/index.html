@@ -33,6 +33,9 @@ header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px 
 .top{display:flex;align-items:center;gap:10px}
 .logo{white-space:nowrap;text-decoration:none;display:flex;align-items:center;gap:10px;font-size:26px;line-height:1;color:var(--ink)}
 .logo svg{width:36px;height:36px;flex:none}.logo .wmk{width:61px;height:24px;margin-top:3px}.logo .li{width:63px;height:24px;flex:none}
+.logo{background:#FFC400;color:#1D1714;padding:9px 14px 9px 14px;border-radius:10px;gap:9px}
+.logo .li [fill="#FFC400"]{fill:#fff}
+.logo .li{width:55px;height:21px}.logo .wmk{width:54px;height:21px;margin-top:2px}
 .area{margin-left:auto;width:auto;max-width:9em;border:1px solid var(--line);border-radius:22px;padding:0 12px;height:40px;background:var(--card);font-size:15px}
 .search{display:flex;gap:8px;margin-top:10px}
 .search input{flex:1;height:44px;border-radius:12px;border:2px solid #1d1714;padding:0 14px;background:var(--card);font-size:16px}
@@ -319,6 +322,20 @@ label{margin:var(--s4) 0 6px;line-height:1.4}
  .panel{padding:var(--s5)}
 }
 @media (prefers-reduced-motion:no-preference){.shop,.deal,.note,.rank{transition:transform .12s}.shop:active,.deal:active,.note:active,.rank:active{transform:scale(.98)}}
+.b-ex{background:#efebe6;color:#6f6259}
+.exbadge{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#efebe6;color:#6f6259}
+.exnote{margin:0 0 var(--s3,12px);padding:10px 12px;border-radius:10px;background:#f7f4ef;color:#6f6259;font-size:13px;line-height:1.5}
+.opening{background:#fff8dc;border:1.5px solid #ffd84d;border-radius:20px;padding:24px;margin:0 0 24px}
+.opening .ok{display:inline-block;font-size:12px;font-weight:800;background:#1d1714;color:#ffc400;padding:4px 10px;border-radius:999px}
+.opening h2{margin:12px 0 8px;font-size:22px;line-height:1.3}
+.opening p{margin:0;font-size:15px;line-height:1.6;color:#4a3f38}
+.opening .obtn{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.opening .obtn .btn{min-width:120px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.emptyp{text-align:center;padding:24px 16px}.emptyp b{display:block;font-size:16px;margin-bottom:6px}.emptyp .btn{margin-top:12px}
+.foot{margin:48px 0 16px;padding:24px 0 0;border-top:1px solid #eee5dc;color:#6f6259;font-size:13px;line-height:1.6}
+.foot .fl{display:flex;gap:8px;align-items:baseline}.foot .fl b{font-size:16px;color:#1d1714}
+.foot .fa{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}.foot .fa a,.foot .fa button{background:none;border:0;padding:0;font:inherit;color:#1d1714;font-weight:700;text-decoration:none;cursor:pointer}
+.foot p{margin:4px 0}.foot .cp{margin-top:12px;color:#a39689}
 </style>
 </head>
 <body>
@@ -483,7 +500,7 @@ async function connect(){
 }
 function addPts(n,why){S.me.points=(S.me.points||0)+n;saveMe();toast(`${why} · 포인트 +${n}`)}
 
-function shopCard(s){const c=score(s);return `<button class="shop" data-go="${esc(s.id)}"><div class="ph">${pic(s.cat,[...s.id].reduce((a,c)=>a+c.charCodeAt(0),0))}</div><div><h3>${esc(s.name)}</h3><div class="row"><span class="stars">${starStr(c.st)}</span><b>${c.st.toFixed(1)}</b><span class="meta">리뷰 ${c.n}</span></div><div class="meta ell">${esc(s.cat)} · ${esc(s.area)} ${s.dist}km · ${spendL(s.cat)} ${won(c.spend)}</div><div style="margin-top:4px">${s.sj?'<span class="badge b-sj">대중평 선정</span>':''}${s.deals.length?'<span class="badge b-deal">공구 '+won(s.deals[0].price)+'</span>':''}${s.wait?`<span class="badge b-q">대기 ${s.wait}팀</span>`:''}</div></div></button>`}
+function shopCard(s){const c=score(s);return `<button class="shop" data-go="${esc(s.id)}"><div class="ph">${pic(s.cat,[...s.id].reduce((a,c)=>a+c.charCodeAt(0),0))}</div><div><h3>${esc(s.name)}</h3><div class="row"><span class="stars">${starStr(c.st)}</span><b>${c.st.toFixed(1)}</b><span class="meta">리뷰 ${c.n}</span></div><div class="meta ell">${esc(s.cat)} · ${esc(s.area)} ${s.dist}km · ${spendL(s.cat)} ${won(c.spend)}</div><div style="margin-top:4px">${s.sample?'<span class="badge b-ex">예시</span>':''}${s.sj?'<span class="badge b-sj">대중평 선정</span>':''}${s.deals.length?'<span class="badge b-deal">공구 '+won(s.deals[0].price)+'</span>':''}${s.wait?`<span class="badge b-q">대기 ${s.wait}팀</span>`:''}</div></div></button>`}
 
 function filtered(){let L=S.shops.filter(s=>(S.all||s.area===S.area));
  if(S.cat!=='all')L=L.filter(s=>s.cat===S.cat||grp(s.cat)===S.cat);
@@ -498,26 +515,32 @@ function vHome(){const L=filtered();const near=S.shops.filter(s=>S.all||s.area==
  const sj=S.shops.filter(s=>s.sj).sort((a,b)=>score(b).st-score(a).st);
  const top=sj[0];const freeN=S.shops.filter(s=>s.free).length;const maxOff=Math.max(0,...deals.map(d=>Math.round((1-d.price/d.orig)*100)));
  const fresh=S.reviews.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).filter(r=>shopById(r.shop)).slice(0,10);
- const banners=`<div class="banners">
+ const exN=S.shops.filter(s=>s.sample).length;
+ const bl=[];
+ const banners0=`<div class="banners">
   <button class="bnr b1" data-tab="rank"><span class="bk">이번 주 대중평 선정</span><b>${top?esc(top.name):'선정 가게'}</b><span class="bs">${top?`★ ${score(top).st.toFixed(1)} · 리뷰 ${score(top).n}개 · ${esc(top.area)}`:'대중이 고른 진짜 가게'}</span><span class="go">랭킹 보기 ›</span><span class="art">${top?pic(top.cat,7):''}</span></button>
   <button class="bnr b2" data-tab="deals"><span class="bk">공동구매</span><b>최대 ${maxOff}% 할인</b><span class="bs">오늘 ${deals.length}곳 · 줄 안 서고 바로 사용</span><span class="go">쿠폰 받기 ›</span><span class="art big">${catIcon('분식')}</span></button>
   <button class="bnr b3" data-tab="deals"><span class="bk">공짜로 체험</span><b>체험단 ${freeN}곳 모집 중</b><span class="bs">써 보고 솔직하게 리뷰만 쓰면 끝. 협찬 표시는 꼭</span><span class="go">응모하기 ›</span><span class="art big">${catIcon('양식')}</span></button>
  </div>`;
+ const bx=[top?1:0,deals.length?1:0,freeN?1:0];
+ const banners=bx.some(Boolean)?banners0.replace(/<button class="bnr (b\d)"[\s\S]*?<\/button>/g,(m,b)=>bx[+b[1]-1]?m:''):'';
+ const opening=exN?`<div class="opening"><div class="ok">오픈 준비 중</div><h2>우리 동네 가게, 첫 리뷰를 남겨 주세요</h2><p>대중평은 지금 막 문을 열었어요. 아래에 보이는 ${exN}곳은 어떻게 보이는지 보여 드리는 <b>예시</b>예요. 다녀온 가게를 등록하고 솔직한 리뷰를 남기면 진짜 대중평이 시작돼요.</p><div class="obtn"><button class="btn" data-newshop>가게 등록하기</button>${window.DP_BASE!==undefined?`<a class="btn g" href="${esc(window.DP_BASE)}/intro">대중평 소개</a>`:''}</div></div>`:'';
  const quick=`<div class="quick">${[['rank','랭킹','<path d="M7 21V11h3v10M12.5 21V5h3v16M18 21v-7h3v7" />','#ff9f1a'],['deals','공동구매','<path d="M3 8h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM10 8v10"/>','#e8392f'],['feed','먹방 노트','<rect x="4" y="4" width="7" height="9" rx="1"/><rect x="13" y="4" width="7" height="5" rx="1"/><rect x="4" y="15" width="7" height="5" rx="1"/><rect x="13" y="11" width="7" height="9" rx="1"/>','#4b8de0'],['me','도장판','<circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>','#2e9d6a']].map(([t,l,p,c])=>`<button data-tab="${t}"><span style="background:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>${l}</button>`).join('')}</div>`;
- const stat=`<div class="statline"><span><b>${S.shops.length.toLocaleString()}</b> 가게</span><span><b>${S.reviews.length.toLocaleString()}</b> 진짜 리뷰</span><span><b>${sj.length}</b> 선정</span><span><b>${deals.length}</b> 공구</span></div>`;
+ const stat=S.reviews.length<100?'':`<div class="statline"><span><b>${S.shops.length.toLocaleString()}</b> 가게</span><span><b>${S.reviews.length.toLocaleString()}</b> 진짜 리뷰</span><span><b>${sj.length}</b> 선정</span><span><b>${deals.length}</b> 공구</span></div>`;
  const gsel=FOOD.includes(S.cat)?'맛집':S.cat;
  const cats=`<div class="cats">${GROUPS.map(([k,l])=>`<button class="cat ${gsel===k?'on':''}" data-cat="${k}">${tIcon(k)}<span>${l}</span></button>`).join('')}</div>${gsel==='맛집'?`<div class="subcats">${[['맛집','전체'],...FOOD.map(c=>[c,c])].map(([k,l])=>`<button class="sc ${S.cat===k?'on':''}" data-cat="${k}">${tIcon(k)}<span>${l}</span></button>`).join('')}</div>`:''}`;
  const trust=`<div class="trust"><h3>대중평 진짜 리뷰 약속</h3><div class="tg"><div><b>돈으로 별점 못 사요</b><span>광고비를 내도 별점과 순위는 그대로예요.</span></div><div><b>방문 인증 표시</b><span>영수증으로 다녀온 게 확인된 리뷰에 표시해요.</span></div><div><b>협찬은 협찬이라고</b><span>체험단·무료 제공 리뷰는 따로 표시해요.</span></div><div><b>사장님도 못 지워요</b><span>나쁜 리뷰도 지울 수 없고, 답글로만 말해요.</span></div></div></div>`;
  const sjRow=sj.length?`<div class="sech"><h2>대중평 선정</h2><button class="more" data-tab="rank">전체 보기 ›</button></div><div class="hscroll">${sj.map((s,i)=>{const c=score(s);return `<button class="pick" data-go="${esc(s.id)}"><div class="ph">${pic(s.cat,i+3)}<span class="rk">${i+1}</span><span class="sjtag">선정</span></div><div class="t"><b>${esc(s.name)}</b><div class="row"><span class="stars">★</span><b class="sc">${c.st.toFixed(1)}</b><span class="meta">리뷰 ${c.n} · ${esc(s.area)}</span></div><div class="meta">${esc(GNAME[s.cat]||s.cat)} · ${spendL(s.cat)} ${won(c.spend)}</div></div></button>`}).join('')}</div>`:'';
  const dealRow=deals.length?`<div class="sech"><h2>오늘의 공동구매</h2><button class="more" data-tab="deals">더 보기 ›</button></div><div class="deals">${deals.map(d=>`<button class="deal" data-buy="${esc(d.id)}"><div class="ph">${pic(d.s.cat,d.sold)}<span class="off">${Math.round((1-d.price/d.orig)*100)}%</span></div><div class="t"><b>${esc(d.s.name)}</b><div class="meta">${esc(d.title)}</div><span class="price">${won(d.price)}</span><span class="orig">${won(d.orig)}</span><div class="meta">${d.sold.toLocaleString()}명 구매</div></div></button>`).join('')}</div>`:'';
- const rvRow=fresh.length?`<div class="sech"><h2>방금 올라온 리뷰</h2><button class="more" data-tab="feed">먹방 노트 ›</button></div><div class="hscroll">${fresh.map(r=>{const s=shopById(r.shop);const ph=r.photos[0]?`<img src="${esc(/^(data:image\/|https:|\/)/.test(String(r.photos[0]))?r.photos[0]:'/_blob/'+r.photos[0])}" alt="">`:pic(s.cat,r.id.length+(r.likes||0));return `<button class="rvc" data-go="${esc(s.id)}"><div class="ph">${ph}</div><div class="t"><div class="who"><span class="av" style="background:${esc(r.col||'#e0a800')}">${esc((r.user||'손').slice(0,1))}</span><b>${esc(r.user)}</b><span class="stars">${'★'.repeat(r.stars)}</span></div><p>${esc(r.text)}</p><div class="meta">${esc(s.name)}</div></div></button>`}).join('')}</div>`:'';
+ const rvRow=fresh.length?`<div class="sech"><h2>방금 올라온 리뷰</h2><button class="more" data-tab="feed">먹방 노트 ›</button></div><div class="hscroll">${fresh.map(r=>{const s=shopById(r.shop);const ph=r.photos[0]?`<img src="${esc(/^(data:image\/|https:|\/)/.test(String(r.photos[0]))?r.photos[0]:'/_blob/'+r.photos[0])}" alt="">`:pic(s.cat,r.id.length+(r.likes||0));return `<button class="rvc" data-go="${esc(s.id)}"><div class="ph">${ph}</div><div class="t"><div class="who"><span class="av" style="background:${esc(r.col||'#e0a800')}">${esc((r.user||'손').slice(0,1))}</span><b>${esc(r.user)}</b><span class="stars">${'★'.repeat(r.stars)}</span></div><p>${r.uid==='sample'?'<span class="exbadge" style="margin-right:6px">예시</span>':''}${esc(r.text)}</p><div class="meta">${esc(s.name)}</div></div></button>`}).join('')}</div>`:'';
  if(S.q)return cats+`<p class="note-s">"${esc(S.q)}" 검색 결과 ${L.length}곳 <button class="chip" data-clearq>검색 지우기</button></p><div class="list" id="list">${L.map(shopCard).join('')||'<p class="empty">찾는 가게가 없어요. 다른 말로 찾아보세요.</p>'}</div>`;
- return banners+cats+stat+quick+sjRow+dealRow+rvRow+trust+`
+ return opening+banners+cats+stat+quick+sjRow+rvRow+dealRow+`
  <div class="sech"><h2>${S.all?'전국':esc(S.area)} ${S.cat==='all'?'인기 가게':esc(GNAME[S.cat]||S.cat)}</h2></div>
  <div class="chips">${['추천순','별점순','가까운순','리뷰많은순','가격낮은순'].map(x=>`<button class="chip ${S.sort===x?'on':''}" data-sort="${x}">${x}</button>`).join('')}</div>
  <div class="chips">${['전체','1만원 이하','1~2만원','2만원 이상'].map(x=>`<button class="chip ${S.price===x?'on':''}" data-price="${x}">${x}</button>`).join('')}<button class="chip ${S.onlySj?'on':''}" data-sj>선정 가게만</button></div>
  <div class="list" id="list">${L.map(shopCard).join('')||(S.shops.length?'<p class="empty">조건에 맞는 가게가 없어요. 필터를 줄여 보세요.</p>':'<div class="panel"><p class="empty">아직 등록된 가게가 없어요.</p><button class="btn full" data-newshop>첫 가게 등록하기</button></div>')}</div>
- <p class="note-s">처음 들어 있는 가게와 리뷰는 예시 데이터예요.</p>`}
+ `+trust+foot()}
+function foot(){const B=window.DP_BASE!==undefined?esc(window.DP_BASE):'';return `<footer class="foot"><div class="fl"><b>대중평</b><span>대중이 매긴 진짜 리뷰</span></div><div class="fa">${B!==''||window.DP_BASE!==undefined?`<a href="${B}/intro">서비스 소개</a>`:''}<button data-newshop>가게 등록</button><button data-tab="deals">공동구매·체험단</button></div><p>광고비를 내도 별점과 순위는 바뀌지 않아요. 체험단·협찬 리뷰는 따로 표시해요.</p><p class="cp">© 2026 대중평</p></footer>`}
 function vShop(){const s=shopById(S.shopId);if(!s)return vHome();const c=score(s);const all=rvOf(s.id);const L3=subl(s.cat);let R=all.slice();const f=S.rvf||'all';if(f==='photo')R=R.filter(r=>r.photos.length||r.pics);if(f==='ver')R=R.filter(r=>r.verified);if(f==='low')R=R.filter(r=>r.stars<=3);R.sort((S.rvs==='new')?(a,b)=>(b.date||'').localeCompare(a.date||''):(a,b)=>(b.likes-a.likes)||(b.date||'').localeCompare(a.date||''));
  const dist=[5,4,3,2,1].map(k=>all.filter(r=>Math.round(r.stars)===k).length);const dmax=Math.max(1,...dist);
  const tc={};all.forEach(r=>(r.tags||[]).forEach(t=>tc[t]=(tc[t]||0)+1));const topT=Object.entries(tc).sort((a,b)=>b[1]-a[1]).slice(0,8);
@@ -525,7 +548,7 @@ function vShop(){const s=shopById(S.shopId);if(!s)return vHome();const c=score(s
  const nver=all.filter(r=>r.verified).length;const fav=S.me.favs.includes(s.id);const ck=S.me.checkins.includes(s.id);const q=S.me.queues.find(x=>x.shop===s.id);
  const maxRec=Math.max(...s.dishes.map(d=>d.rec));
  return `<div class="hero">${pic(s.cat,7)}<button class="back" data-back>‹ 목록</button></div>
- <div class="panel"><div class="row">${s.sj?'<span class="badge b-sj">대중평 선정</span>':''}<span class="meta">${esc(s.cat)} · ${esc(s.area)} · 조회 ${s.views.toLocaleString()}</span></div>
+ <div class="panel">${s.sample?'<p class="exnote">예시로 보여 드리는 가게예요. 실제 가게 정보와 리뷰가 아니에요.</p>':''}<div class="row">${s.sample?'<span class="badge b-ex">예시</span>':''}${s.sj?'<span class="badge b-sj">대중평 선정</span>':''}<span class="meta">${esc(s.cat)} · ${esc(s.area)}${s.views?` · 조회 ${s.views.toLocaleString()}`:''}</span></div>
  <h2 style="margin:6px 0">${esc(s.name)}</h2>
  <div class="row"><span class="big">${c.st.toFixed(1)}</span><span class="stars" style="font-size:20px">${starStr(c.st)}</span><span class="meta">리뷰 ${c.n}개 · ${spendL(s.cat)} ${won(c.spend)}</span></div>
  <div class="sub3"><div>${L3[0]}<b>${c.t.toFixed(1)}</b></div><div>${L3[1]}<b>${c.m.toFixed(1)}</b></div><div>${L3[2]}<b>${c.sv.toFixed(1)}</b></div></div>
@@ -550,7 +573,7 @@ function vShop(){const s=shopById(S.shopId);if(!s)return vHome();const c=score(s
  ${R.length?R.map(r=>rvHtml(r)).join(''):'<p class="meta" style="padding:14px 0">조건에 맞는 리뷰가 없어요.</p>'}</div>`}
 
 function rvHtml(r,withShop){const s=shopById(r.shop);const pics=[...r.photos.map(u=>`<img src="${esc(/^(data:image\/|https:|\/)/.test(String(u))?u:'/_blob/'+u)}" alt="리뷰 사진">`),...Array.from({length:r.pics},(_,i)=>`<div class="ph">${pic(s.cat,r.id.length+i*13+r.likes)}</div>`)].join('');
- return `<div class="rv"><div class="row"><div class="av" style="background:${esc(r.col||'#e0a800')}">${esc(r.user[0])}</div><div style="flex:1"><b>${esc(r.user)}</b> <span class="lv">Lv${r.lv}</span>${r.verified?' <span class="vbadge">방문 인증</span>':''}${r.sponsored?' <span class="spbadge">협찬</span>':''}${r.pending&&UID&&r.uid===UID?' <span class="spbadge">인증 확인 중</span>':''}${r.user!=='나'?` <button class="chip" style="min-height:30px;padding:0 10px" data-follow="${esc(r.user)}">${S.me.follow.includes(r.user)?'팔로잉':'+ 팔로우'}</button>`:''}<div class="meta"><span class="stars">${starStr(r.stars)}</span> ${subl(s.cat).map((l,i)=>l+' '+[r.taste,r.mood,r.service][i]).join(' · ')}${r.spend?` · ${spendL(s.cat)} ${won(r.spend)}`:''}</div></div></div>
+ return `<div class="rv"><div class="row"><div class="av" style="background:${esc(r.col||'#e0a800')}">${esc(r.user[0])}</div><div style="flex:1"><b>${esc(r.user)}</b> <span class="lv">Lv${r.lv}</span>${r.verified?' <span class="vbadge">방문 인증</span>':''}${r.sponsored?' <span class="spbadge">협찬</span>':''}${r.uid==='sample'?' <span class="exbadge">예시 리뷰</span>':''}${r.pending&&UID&&r.uid===UID?' <span class="spbadge">인증 확인 중</span>':''}${r.user!=='나'&&r.uid!=='sample'?` <button class="chip" style="min-height:30px;padding:0 10px" data-follow="${esc(r.user)}">${S.me.follow.includes(r.user)?'팔로잉':'+ 팔로우'}</button>`:''}<div class="meta"><span class="stars">${starStr(r.stars)}</span> ${subl(s.cat).map((l,i)=>l+' '+[r.taste,r.mood,r.service][i]).join(' · ')}${r.spend?` · ${spendL(s.cat)} ${won(r.spend)}`:''}</div></div></div>
  ${withShop?`<button class="chip" style="margin-top:6px" data-go="${esc(s.id)}">${esc(s.name)} ›</button>`:''}
  <p style="margin:8px 0 0">${esc(r.text)}</p>${r.tags?.length?`<div class="rtags">${r.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${r.dishes.length?`<div class="meta">추천: ${r.dishes.map(esc).join(', ')}</div>`:''}
  ${pics?`<div class="pics">${pics}</div>`:''}
@@ -564,11 +587,11 @@ function vRank(){const tabs=['선정','인기','별점','핫플'];let L=S.shops.
  if(S.rankTab==='핫플')L.sort((a,b)=>(b.wait+score(b).n)-(a.wait+score(a).n));
  return `${S.rankTab==='선정'?`<div class="plaque" style="margin-top:4px"><div class="j">2027 올해의 가게</div><div class="wm">대중평 선정</div><div style="font-size:14px">리뷰 수, 별점, 재방문을 합쳐 매년 뽑아요</div></div>`:''}
  <h2>대중평 랭킹</h2><div class="seg">${tabs.map(t=>`<button class="${S.rankTab===t?'on':''}" data-rank="${t}">${{선정:'선정 가게',인기:'인기순',별점:'별점순',핫플:'지금 핫플'}[t]}</button>`).join('')}</div>
- <div class="list" style="margin-top:10px">${L.map((s,i)=>{const c=score(s);return `<button class="rank" data-go="${esc(s.id)}"><span class="n">${i+1}</span><div class="ph">${pic(s.cat,i+3)}</div><div><b>${esc(s.name)}</b><div class="row"><span class="stars">${starStr(c.st)}</span><span class="meta">${c.st.toFixed(1)} · 리뷰 ${c.n}</span></div><div class="meta">${esc(s.area)} · ${esc(s.cat)} · ${spendL(s.cat)} ${won(c.spend)}</div></div></button>`}).join('')}</div>`}
+ ${L.length?'':`<div class="panel emptyp" style="margin-top:10px"><b>${S.rankTab==='선정'?'첫 대중평 선정은 리뷰가 쌓이면 발표해요':'아직 순위를 매길 만큼 리뷰가 없어요'}</b><p class="meta">리뷰 수, 별점, 재방문을 합쳐서 뽑아요. 광고로는 들어갈 수 없어요.</p></div>`}<div class="list" style="margin-top:10px">${L.map((s,i)=>{const c=score(s);return `<button class="rank" data-go="${esc(s.id)}"><span class="n">${i+1}</span><div class="ph">${pic(s.cat,i+3)}</div><div><b>${esc(s.name)}</b><div class="row"><span class="stars">${starStr(c.st)}</span><span class="meta">${c.st.toFixed(1)} · 리뷰 ${c.n}</span></div><div class="meta">${esc(s.area)} · ${esc(s.cat)} · ${spendL(s.cat)} ${won(c.spend)}</div></div></button>`}).join('')}</div>`}
 
 function vDeals(){const tabs=['공동구매','공짜로 먹기'];
- const body=S.dealTab==='공동구매'?`<div class="list">${S.shops.flatMap(s=>s.deals.map(d=>`<div class="shop" style="cursor:default"><div class="ph">${pic(s.cat,d.sold)}</div><div><b>${esc(d.title)}</b><div class="meta">${esc(s.name)} · ${esc(s.area)}</div><div><span class="price">${won(d.price)}</span><span class="orig">${won(d.orig)}</span> <span class="badge b-deal">${Math.round((1-d.price/d.orig)*100)}%</span></div><div class="row" style="justify-content:space-between"><span class="meta">${d.sold.toLocaleString()}명 구매</span><button class="btn" data-buy="${esc(d.id)}">구매</button></div></div></div>`)).join('')}</div>`
- :`<p class="meta">가게가 내놓은 무료 체험에 응모하고, 당첨되면 먹고 리뷰를 남기는 제도예요. Lv3 이상 응모 가능.</p><div class="list">${S.shops.filter(s=>s.free).map(s=>{const ap=S.me.applied.includes(s.id);return `<div class="shop" style="cursor:default"><div class="ph">${pic(s.cat,11)}</div><div><b>${esc(s.name)}</b><div class="meta">${esc(s.dishes[0].n)} 2인분 무료 · 5명 모집</div><div class="meta">응모 ${(s.views/9|0)}명 · 12월 27일 발표</div><button class="btn ${ap?'g':''}" style="margin-top:6px" data-apply="${esc(s.id)}" ${ap?'disabled':''}>${ap?'응모 완료':'응모하기'}</button></div></div>`}).join('')}</div>`;
+ const body=S.dealTab==='공동구매'?(S.shops.some(s=>s.deals.length)?'':`<div class="panel emptyp"><b>아직 열린 공동구매가 없어요</b><p class="meta">사장님이라면 가게를 등록하고 첫 공동구매를 열어 보세요. 열리면 여기에 바로 보여요.</p><button class="btn" data-newshop>가게 등록하기</button></div>`)+`<div class="list">${S.shops.flatMap(s=>s.deals.map(d=>`<div class="shop" style="cursor:default"><div class="ph">${pic(s.cat,d.sold)}</div><div><b>${esc(d.title)}</b><div class="meta">${esc(s.name)} · ${esc(s.area)}</div><div><span class="price">${won(d.price)}</span><span class="orig">${won(d.orig)}</span> <span class="badge b-deal">${Math.round((1-d.price/d.orig)*100)}%</span></div><div class="row" style="justify-content:space-between"><span class="meta">${d.sold.toLocaleString()}명 구매</span><button class="btn" data-buy="${esc(d.id)}">구매</button></div></div></div>`)).join('')}</div>`
+ :`<p class="meta">가게가 내놓은 무료 체험에 응모하고, 당첨되면 먹고 리뷰를 남기는 제도예요. Lv3 이상 응모 가능.</p>${S.shops.some(s=>s.free)?'':'<div class="panel emptyp"><b>지금 모집 중인 체험단이 없어요</b><p class="meta">새 체험단이 열리면 여기에서 응모할 수 있어요.</p></div>'}<div class="list">${S.shops.filter(s=>s.free).map(s=>{const ap=S.me.applied.includes(s.id);return `<div class="shop" style="cursor:default"><div class="ph">${pic(s.cat,11)}</div><div><b>${esc(s.name)}</b><div class="meta">${esc(s.dishes[0].n)} 2인분 무료 · 5명 모집</div><div class="meta">응모 ${(s.views/9|0)}명 · 12월 27일 발표</div><button class="btn ${ap?'g':''}" style="margin-top:6px" data-apply="${esc(s.id)}" ${ap?'disabled':''}>${ap?'응모 완료':'응모하기'}</button></div></div>`}).join('')}</div>`;
  return `<h2>할인 · 쿠폰</h2><div class="seg">${tabs.map(t=>`<button class="${S.dealTab===t?'on':''}" data-dtab="${t}">${t}</button>`).join('')}</div><div style="margin-top:10px">${body}</div>`}
 
 function vFeed(){const R=S.reviews.slice().sort((a,b)=>(S.me.follow.includes(b.user)-S.me.follow.includes(a.user))||b.likes-a.likes).slice(0,24);
