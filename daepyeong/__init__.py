@@ -154,6 +154,10 @@ def create_app(db_path=None):
     def favicon():
         return send_from_directory(BASE / 'static', 'favicon-32.png')
 
+    @dp.route('/intro')
+    def intro():
+        return render_template('dp_intro.html')
+
     @dp.route('/robots.txt')
     def robots():
         return Response(f'User-agent: *\nDisallow: /admin\nDisallow: /api/\nSitemap: {request.url_root}sitemap.xml\n', mimetype='text/plain')
@@ -161,7 +165,7 @@ def create_app(db_path=None):
     @dp.route('/sitemap.xml')
     def sitemap():
         return Response(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                        f'<url><loc>{request.url_root}</loc></url></urlset>', mimetype='application/xml')
+                        f'<url><loc>{request.url_root}</loc></url><url><loc>{request.url_root}intro</loc></url></urlset>', mimetype='application/xml')
 
     # ── 회원 ─────────────────────────────────────────
     @dp.route('/join', methods=['GET', 'POST'])

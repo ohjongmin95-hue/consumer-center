@@ -596,7 +596,7 @@ const VIEWS={home:vHome,rank:vRank,deals:vDeals,feed:vFeed,me:vMe};
 const TABS=[['home','홈','home'],['rank','랭킹','rank'],['deals','할인','deal'],['feed','노트','feed'],['me','내 정보','me']];
 function render(){ $('#area').innerHTML=['<option value="*">전국</option>',...AREAS.map(a=>`<option ${!S.all&&S.area===a?'selected':''}>${a}</option>`)].join('');if(S.all)$('#area').value='*';
  $('#tabs').innerHTML=TABS.map(([k,l,i])=>`<button class="${S.tab===k&&!S.shopId?'on':''}" data-tab="${k}">${ic(i)}${l}</button>`).join('');
- $('#view').innerHTML=(S.loading?'<p class="empty">가게 목록을 불러오는 중이에요…</p>':'')+(S.slow?'<p class="empty">연결이 늦어요. 잠시 뒤 새로고침해 주세요.</p>':'')+(MODE==='db'&&!UID?'<p class="note-s" style="text-align:center">로그인하면 리뷰, 찜, 쿠폰을 쓸 수 있어요.</p>':'')+(S.loading?'':(S.shopId?vShop():VIEWS[S.tab]()));save()}
+ $('#view').innerHTML=(S.loading?'<p class="empty">가게 목록을 불러오는 중이에요…</p>':'')+(S.slow?'<p class="empty">연결이 늦어요. 잠시 뒤 새로고침해 주세요.</p>':'')+(MODE==='db'&&!UID?`<p class="note-s" style="text-align:center">로그인하면 리뷰, 찜, 쿠폰을 쓸 수 있어요.${window.DP_BASE!==undefined?` · <a href="${esc(window.DP_BASE)}/intro" style="font-weight:700;color:inherit">대중평 소개 ›</a>`:''}</p>`:'')+(S.loading?'':(S.shopId?vShop():VIEWS[S.tab]()));save()}
 
 /* sheets */
 function sheet(h){$('#sheetIn').innerHTML=h;$('#sheet').hidden=false;$('#sheetIn').querySelector('input,textarea,select,button')?.focus()}

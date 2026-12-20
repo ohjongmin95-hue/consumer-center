@@ -232,3 +232,11 @@ def test_owner_cannot_review_own_shop_and_report_review(dp):
     r = put(cl, 'set', 'reviews', 'self1', {'shop': 'my1', 'text': '최고예요'})
     assert r.status_code == 403
     assert put(cl, 'set', 'reports', 'p1', {'shop': 's1', 'review': 'r0', 'kind': '리뷰 신고', 'text': '광고 같아요'}).status_code == 200
+
+
+def test_intro_page(dp):
+    cl = dp.test_client()
+    html = cl.get('/intro').get_data(as_text=True)
+    assert '진짜 리뷰' in html and 'intro/home.jpg' in html
+    assert cl.get('/static/intro/reviews.jpg').status_code == 200
+    assert b'/intro' in cl.get('/sitemap.xml').data
