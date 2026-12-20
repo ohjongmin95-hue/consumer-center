@@ -421,7 +421,10 @@ def create_app(db_path=None):
                         return err('이미 있는 가게예요.', 409)
                     if not str(data.get('name', '')).strip():
                         return err('가게 이름을 넣어 주세요.')
-                    new = {**data, 'owner': uid}
+                    # 손님이 다녀온 가게를 등록할 수도 있으니, '내 가게'라고 한 경우만 주인으로 둔다
+                    mine = bool(data.pop('mine', False))
+                    data.pop('owner', None)
+                    new = {**data, 'owner': uid if mine else '', 'by': uid}
                 else:
                     if not row:
                         return err('없는 가게예요.', 404)
