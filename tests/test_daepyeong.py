@@ -1,4 +1,4 @@
-"""대중품평 (daepyeong/): 예시 데이터·회원·리뷰 쓰기 권한·가게 주인 권한·사진·운영자·주소 나누기."""
+"""대중평 (daepyeong/): 예시 데이터·회원·리뷰 쓰기 권한·가게 주인 권한·사진·운영자·주소 나누기."""
 import io
 import re
 import sys
@@ -36,7 +36,7 @@ def put(cl, op, col, id, data):
 def test_home_has_boot_and_sample_data(dp):
     cl = dp.test_client()
     html = cl.get('/').get_data(as_text=True)
-    assert '대중품평' in html and '<!--DP_BOOT-->' not in html and '%%B%%' not in html
+    assert '대중평' in html and '<!--DP_BOOT-->' not in html and '%%B%%' not in html
     assert '/static/dp.js' in html and 'window.DP_USER=null' in html
     st = cl.get('/api/state').get_json()
     assert len(st['shops']) == 26 and len(st['reviews']) == 115 and st['uid'] is None

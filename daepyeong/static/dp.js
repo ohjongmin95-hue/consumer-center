@@ -1,4 +1,4 @@
-// 대중품평: 화면(index.html)과 서버(daepyeong/__init__.py)를 잇는 부분.
+// 대중평: 화면(index.html)과 서버(daepyeong/__init__.py)를 잇는 부분.
 // 화면은 db/user/assets 세 가지 모양으로 데이터를 다루므로, 서버 API를 그 모양으로 감싸서 넘긴다.
 // 서버 쪽 /api/state 를 20초마다 다시 받아 다른 사람이 쓴 리뷰도 보이게 한다.
 (function () {

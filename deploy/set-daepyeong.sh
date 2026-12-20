@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 대중품평(맛집 별점 리뷰)을 켭니다. (운영자 2026-12-20)
+# 대중평(맛집 별점 리뷰)을 켭니다. (운영자 2026-12-20)
 # 사용법: sudo bash /opt/soboru/app/deploy/set-daepyeong.sh
 # 운영자 비밀번호는 처음 한 번 만들어 화면에 보여 줘요. 다시 실행해도 비밀번호·DB는 그대로예요.
 # 도메인 연결은 set-daepyeong-domain.sh. 연결 전에는 consumerjebo.co.kr/daepyeong 에서 임시로 열려요.
@@ -27,7 +27,7 @@ for i in 1 2 3 4 5 6 7 8 9 10; do
   [[ $CODE == 200 ]] && break; sleep 1
 done
 if [[ $CODE != 200 ]]; then
-  echo "대중품평이 아직 안 열려요(응답 $CODE). 아래 기록을 보내 주세요."
+  echo "대중평이 아직 안 열려요(응답 $CODE). 아래 기록을 보내 주세요."
   journalctl -u soboru -n 30 --no-pager | grep -i -A3 'daepyeong\|error\|Traceback' | tail -20
   exit 1
 fi

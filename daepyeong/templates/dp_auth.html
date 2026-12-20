@@ -1,5 +1,5 @@
 {% extends 'dp_base.html' %}
-{% block title %}{{ {'join':'회원가입','login':'로그인','admin':'운영자 로그인'}[mode] }} - 대중품평{% endblock %}
+{% block title %}{{ {'join':'회원가입','login':'로그인','admin':'운영자 로그인'}[mode] }} - 대중평{% endblock %}
 {% block body %}
 <div class="card">
 {% if mode == 'join' %}
@@ -32,5 +32,5 @@
 </form>
 {% endif %}
 </div>
-<p class="alt"><a href="{{ url_for('home') }}">← 대중품평으로</a></p>
+<p class="alt"><a href="{{ url_for('home') }}">← 대중평으로</a></p>
 {% endblock %}

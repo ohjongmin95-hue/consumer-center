@@ -1,4 +1,4 @@
-"""대중품평: 대중이 매긴 별점, 우리 동네 진짜 맛집 (운영자 2026-12-20).
+"""대중평: 대중이 매긴 별점, 우리 동네 진짜 맛집 (운영자 2026-12-20).
 
 따종디엔핑(大众点评)식 생활 가게 리뷰(맛집·카페·뷰티·운동·숙소 등). 화면은 한 장짜리 앱(page/index.html)이고, 데이터는 이 서버의 JSON API로 주고받는다.
 - 손님: /  (검색·랭킹·공동구매·체험단·리뷰 피드·내 정보 모두 한 화면 안에서)
@@ -143,7 +143,7 @@ def create_app(db_path=None):
     @dp.route('/manifest.webmanifest')
     def manifest():
         b = request.script_root
-        m = {'name': '대중품평', 'short_name': '대평', 'description': '대중이 매긴 별점, 동네 가게 진짜 리뷰',
+        m = {'name': '대중평', 'short_name': '대평', 'description': '대중이 매긴 별점, 동네 가게 진짜 리뷰',
              'start_url': b + '/', 'scope': b + '/', 'display': 'standalone', 'lang': 'ko',
              'background_color': '#FFD21F', 'theme_color': '#FFD21F',
              'icons': [{'src': f'{b}/static/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
@@ -442,14 +442,14 @@ def create_app(db_path=None):
 
 
 def mount(main_wsgi):
-    """소보루 서버 앞에서 주소를 보고 나눔: DAEPYEONG_HOST로 오면 대중품평, DAEPYEONG_PREVIEW=1이면 /daepyeong 아래도 대중품평."""
+    """소보루 서버 앞에서 주소를 보고 나눔: DAEPYEONG_HOST로 오면 대중평, DAEPYEONG_PREVIEW=1이면 /daepyeong 아래도 대중평."""
     hosts = {h.strip().lower() for x in os.getenv('DAEPYEONG_HOST', '').split(',') if x.strip() for h in (x, 'www.' + x.strip())}
     preview = os.getenv('DAEPYEONG_PREVIEW') == '1'
     if not hosts and not preview:
         return main_wsgi
     try:
         dp = create_app()
-    except Exception as e:  # 대중품평이 못 떠도 다른 사이트는 그대로
+    except Exception as e:  # 대중평이 못 떠도 다른 사이트는 그대로
         import sys
         print(f'[daepyeong] 시작 실패, 꺼 둠: {e!r}', file=sys.stderr, flush=True)
         return main_wsgi
