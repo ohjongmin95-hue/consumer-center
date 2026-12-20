@@ -1,0 +1,48 @@
+{% extends 'dp_base.html' %}
+{% block title %}{{ '이용약관' if kind == 'terms' else '개인정보처리방침' }} · 대중평{% endblock %}
+{% block width %}720px{% endblock %}
+{% block head %}<style>
+.doc h1{font-size:24px;margin:0 0 4px}
+.doc h2{font-size:17px;margin:28px 0 8px}
+.doc p,.doc li{font-size:15px;line-height:1.7;color:#3b322d}
+.doc ul{padding-left:20px;margin:6px 0}
+.doc table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.doc th,.doc td{border:1px solid #ebe4dc;padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{background:#faf7f2}
+.tabs2{display:flex;gap:8px;margin-bottom:16px}
+.tabs2 a{padding:8px 14px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:700;background:#fff;border:1px solid #ebe4dc}
+.tabs2 a.on{background:#1d1714;color:#fff;border-color:#1d1714}
+</style>{% endblock %}
+{% block body %}
+<nav class="tabs2"><a href="{{ url_for('terms') }}" class="{{ 'on' if kind == 'terms' }}">이용약관</a><a href="{{ url_for('privacy') }}" class="{{ 'on' if kind == 'privacy' }}">개인정보처리방침</a></nav>
+<div class="card doc">
+{% if kind == 'terms' %}
+<h1>대중평 이용약관</h1><p class="sub">시행일 {{ effective }}</p>
+<h2>제1조 목적</h2><p>이 약관은 대중평(이하 '서비스')이 제공하는 가게 정보·리뷰 서비스의 이용 조건과 절차, 회원과 서비스의 권리·의무를 정합니다.</p>
+<h2>제2조 회원가입과 계정</h2><ul><li>만 14세 이상이면 닉네임과 비밀번호, 또는 카카오·네이버·구글 계정으로 가입할 수 있어요.</li><li>계정은 본인만 써야 하며, 다른 사람의 계정을 쓰거나 넘겨서는 안 돼요.</li></ul>
+<h2>제3조 리뷰 작성 원칙</h2><ul><li>리뷰는 직접 이용한 경험만 써 주세요. 대가를 받은 리뷰(체험단·협찬)는 반드시 표시해야 해요.</li><li>가게 주인은 자기 가게에 리뷰를 쓸 수 없어요.</li><li>욕설, 개인정보 노출, 허위 사실, 광고성 글, 남의 사진 도용은 금지예요.</li></ul>
+<h2>제4조 게시물 관리</h2><p>원칙을 어긴 리뷰나 신고가 접수된 리뷰는 운영자가 확인한 뒤 숨기거나 삭제할 수 있어요. 반복해서 어기면 이용을 제한할 수 있어요.</p>
+<h2>제5조 게시물의 권리</h2><p>리뷰와 사진의 권리는 작성자에게 있어요. 회원은 서비스 안에서 리뷰를 보여 주고 검색되게 하는 데 필요한 범위에서 사용을 허락해요. 탈퇴하거나 삭제를 요청하면 지워요.</p>
+<h2>제6조 별점과 순위</h2><p>별점과 순위는 회원 리뷰로만 정해지며, 광고비나 제휴로 바꾸지 않아요.</p>
+<h2>제7조 책임의 한계</h2><p>리뷰는 회원 개인의 의견이에요. 서비스는 가게와 회원 사이의 거래에 직접 관여하지 않으며, 법이 정한 범위를 넘어 책임지지 않아요.</p>
+<h2>제8조 약관 변경</h2><p>약관을 바꿀 때는 시행 7일 전(회원에게 불리하면 30일 전)부터 서비스에 알려요.</p>
+<h2>문의</h2><p>{{ contact }}</p>
+{% else %}
+<h1>개인정보처리방침</h1><p class="sub">시행일 {{ effective }}</p>
+<h2>1. 모으는 정보와 목적</h2>
+<table><tr><th>구분</th><th>항목</th><th>목적</th></tr>
+<tr><td>닉네임 가입</td><td>닉네임, 비밀번호(암호화 저장)</td><td>회원 식별, 로그인</td></tr>
+<tr><td>소셜 로그인</td><td>카카오·네이버·구글이 주는 회원 고유번호, 닉네임</td><td>회원 식별, 로그인</td></tr>
+<tr><td>리뷰 작성</td><td>리뷰 글, 별점, 사진, (선택) 영수증 사진</td><td>리뷰 게시, 방문 인증</td></tr>
+<tr><td>자동 수집</td><td>접속 기록, 쿠키(로그인 유지)</td><td>보안, 로그인 유지</td></tr></table>
+<p>이메일, 전화번호, 주민등록번호는 받지 않아요.</p>
+<h2>2. 보관 기간</h2><p>탈퇴할 때까지 보관하고, 탈퇴하면 바로 지워요. 단, 법령이 보관을 요구하는 정보는 그 기간 동안 보관해요.</p>
+<h2>3. 영수증 사진</h2><p>방문 인증용 영수증은 운영자만 보고 다른 회원에게 공개하지 않아요.</p>
+<h2>4. 제3자 제공·위탁</h2><p>개인정보를 다른 곳에 팔거나 넘기지 않아요. 소셜 로그인은 회원이 고른 카카오·네이버·구글을 통해서만 이뤄져요.</p>
+<h2>5. 회원의 권리</h2><p>언제든 내 정보 열람, 수정, 삭제, 탈퇴를 요청할 수 있어요.</p>
+<h2>6. 안전 조치</h2><p>비밀번호는 복원할 수 없는 방식으로 암호화하고, 모든 접속은 HTTPS로 암호화해요.</p>
+<h2>7. 개인정보 보호 책임자·문의</h2><p>{{ contact }}</p>
+{% endif %}
+</div>
+<p class="alt"><a href="{{ url_for('home') }}">대중평으로 돌아가기</a></p>
+{% endblock %}

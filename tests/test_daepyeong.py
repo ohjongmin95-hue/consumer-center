@@ -286,3 +286,12 @@ def test_social_login_creates_member_and_logs_in(dp, monkeypatch):
         s.clear(); s['dp_oauth'] = {'p': 'kakao', 'state': 'x', 'next': '/'}
     cl.get('/auth/kakao/callback?code=c&state=x')
     assert cl.get('/api/state').get_json()['uid'] == first
+
+
+def test_terms_and_privacy_pages(dp):
+    cl = dp.test_client()
+    t = cl.get('/terms')
+    assert t.status_code == 200 and '이용약관' in t.get_data(as_text=True)
+    p = cl.get('/privacy')
+    assert p.status_code == 200 and '개인정보' in p.get_data(as_text=True)
+    assert '/privacy' in cl.get('/join').get_data(as_text=True)

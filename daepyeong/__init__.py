@@ -200,6 +200,19 @@ def create_app(db_path=None):
     def intro():
         return render_template('dp_intro.html')
 
+    def legal(kind):
+        contact = os.environ.get('DAEPYEONG_CONTACT') or '서비스 안의 문의 또는 운영자에게 연락해 주세요.'
+        return render_template('dp_legal.html', kind=kind, contact=contact,
+                               effective=os.environ.get('DAEPYEONG_TERMS_DATE', '2026년 12월 21일'))
+
+    @dp.route('/terms')
+    def terms():
+        return legal('terms')
+
+    @dp.route('/privacy')
+    def privacy():
+        return legal('privacy')
+
     @dp.route('/robots.txt')
     def robots():
         return Response(f'User-agent: *\nDisallow: /admin\nDisallow: /api/\nSitemap: {request.url_root}sitemap.xml\n', mimetype='text/plain')
