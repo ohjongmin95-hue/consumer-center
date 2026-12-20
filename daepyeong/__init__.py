@@ -95,7 +95,7 @@ def create_app(db_path=None):
         finally:
             db.close()
 
-    SAMPLE_VER = '2026-12-20b'
+    SAMPLE_VER = '2026-12-20c'
 
     def seed(db):
         data = json.loads((BASE / 'sample.json').read_text(encoding='utf-8'))
