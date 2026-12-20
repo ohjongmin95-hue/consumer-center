@@ -39,8 +39,8 @@ def test_home_has_boot_and_sample_data(dp):
     assert '대중평' in html and '<!--DP_BOOT-->' not in html and '%%B%%' not in html
     assert '/static/dp.js' in html and 'window.DP_USER=null' in html
     st = cl.get('/api/state').get_json()
-    assert len(st['shops']) == 26 and len(st['reviews']) == 115 and st['uid'] is None
-    assert {s['data']['cat'] for s in st['shops']} >= {'뷰티', '운동', '숙소', '병원', '웨딩'}  # 맛집만이 아니라 생활 가게 전체
+    assert len(st['shops']) == 6 and len(st['reviews']) == 12 and st['uid'] is None
+    assert {s['data']['cat'] for s in st['shops']} >= {'뷰티', '운동', '카페', '놀거리'}  # 맛집만이 아니라 생활 가게 전체
     assert cl.get('/static/dp.js').status_code == 200
     assert cl.get('/manifest.webmanifest').get_json()['short_name'] == '대평'
 
@@ -145,12 +145,12 @@ def test_admin(dp):
     t = token(cl, '/admin/login')
     cl.post('/admin/login', data={'_csrf': t, 'pw': 'pw'})
     html = cl.get('/admin').get_data(as_text=True)
-    assert '예시 데이터 141' in html
+    assert '예시 데이터 18' in html
     cl.post('/admin', data={'_csrf': t, 'act': 'clear_sample'})
     st = cl.get('/api/state').get_json()
     assert st['shops'] == [] and st['reviews'] == []
     cl.post('/admin', data={'_csrf': t, 'act': 'seed'})
-    assert len(cl.get('/api/state').get_json()['shops']) == 26
+    assert len(cl.get('/api/state').get_json()['shops']) == 6
     cl.post('/admin', data={'_csrf': t, 'act': 'del', 'col': 'shops', 'id': 's1', 'tab': 'shops'})
     st = cl.get('/api/state').get_json()
     assert 's1' not in {s['id'] for s in st['shops']} and all(r['data']['shop'] != 's1' for r in st['reviews'])
@@ -240,3 +240,18 @@ def test_intro_page(dp):
     assert '진짜 리뷰' in html and 'intro/home.jpg' in html
     assert cl.get('/static/intro/reviews.jpg').status_code == 200
     assert b'/intro' in cl.get('/sitemap.xml').data
+
+
+def test_old_sample_data_is_replaced_but_real_data_kept(tmp_path, monkeypatch):
+    import json, sqlite3
+    db = tmp_path / 'old.sqlite3'
+    daepyeong.create_app(str(db))
+    con = sqlite3.connect(db)
+    with con:
+        con.execute("DELETE FROM docs WHERE col='meta'")
+        con.execute("INSERT INTO docs(col,id,data,uid) VALUES('shops','old1',?, 'sample')", (json.dumps({'name': '옛 예시'}),))
+        con.execute("INSERT INTO docs(col,id,data,uid) VALUES('shops','real1',?, 'u1')", (json.dumps({'name': '진짜 가게'}),))
+    con.close()
+    cl = daepyeong.create_app(str(db)).test_client()
+    ids = {s['id'] for s in cl.get('/api/state').get_json()['shops']}
+    assert 'old1' not in ids and 'real1' in ids and len(ids) == 7

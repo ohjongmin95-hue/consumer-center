@@ -6,7 +6,8 @@
 - API: /api/state  /api/doc  /api/upload  /api/names  /img/<파일>
 - 운영자: /admin  (제보·리뷰·가게 관리, 예시 데이터 넣기/지우기)
 데이터는 문서(docs) 표 하나에 모음: shops / reviews / reports / profiles. 화면이 쓰는 모양 그대로 JSON으로 둔다.
-처음 켤 때 가게가 하나도 없으면 예시 가게 12곳·리뷰 54개(sample.json)를 넣는다. 운영자 화면에서 지울 수 있다.
+처음 켤 때 가게가 하나도 없으면 예시 가게 6곳·리뷰 12개(sample.json)를 넣는다. 예시 데이터 판(SAMPLE_VER)이 바뀌면
+예시(uid='sample')만 새 판으로 바꾼다. 실제 사용자 데이터는 건드리지 않는다. 운영자 화면에서 지울 수 있다.
 
 소보루 서버(app.py) 안에서 따로 돈다: DAEPYEONG_HOST 주소로 오면 이 앱, DAEPYEONG_PREVIEW=1이면 /daepyeong 아래에서도 열림.
 DB는 따로 (DAEPYEONG_DB). 사진은 DB 옆 daepyeong-img 폴더.
@@ -63,9 +64,13 @@ def create_app(db_path=None):
         finally:
             db.close()
 
+    SAMPLE_VER = '2026-12-20b'
+
     def seed(db):
         data = json.loads((BASE / 'sample.json').read_text(encoding='utf-8'))
         t = now()
+        db.execute("INSERT OR REPLACE INTO docs(col,id,data,uid,created,updated) VALUES('meta','sample_ver',?,'',?,?)",
+                   (json.dumps(SAMPLE_VER), t, t))
         for sid, s in data['shops'].items():
             db.execute('INSERT OR IGNORE INTO docs(col,id,data,uid,created,updated) VALUES(?,?,?,?,?,?)',
                        ('shops', sid, json.dumps({**s, 'sample': 1}, ensure_ascii=False), 'sample', t, t))
@@ -77,8 +82,14 @@ def create_app(db_path=None):
         DB.parent.mkdir(parents=True, exist_ok=True)
         with conn() as db:
             db.executescript(SCHEMA)
-            if os.getenv('DAEPYEONG_SEED', '1') == '1' and not db.execute("SELECT 1 FROM docs WHERE col='shops'").fetchone():
-                seed(db)
+            if os.getenv('DAEPYEONG_SEED', '1') == '1':
+                if not db.execute("SELECT 1 FROM docs WHERE col='shops'").fetchone():
+                    seed(db)
+                elif db.execute("SELECT 1 FROM docs WHERE uid='sample'").fetchone():
+                    row = db.execute("SELECT data FROM docs WHERE col='meta' AND id='sample_ver'").fetchone()
+                    if not row or json.loads(row['data']) != SAMPLE_VER:
+                        db.execute("DELETE FROM docs WHERE uid='sample'")
+                        seed(db)
     init()
     dp.conn = conn
 

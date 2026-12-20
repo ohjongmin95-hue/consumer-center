@@ -1,1 +1,522 @@
-{"shops":{"s1":{"name":"을지로 원조 노가리","cat":"술집","area":"을지로","price":15000,"addr":"서울 중구 을지로13길 19","hours":"16:00–24:00","sj":true,"wait":18,"views":800,"dist":"0.2","dishes":[{"n":"노가리","price":15000,"rec":60},{"n":"골뱅이무침","price":12000,"rec":43},{"n":"생맥주","price":12000,"rec":26}],"deals":[{"id":"s1d1","title":"노가리 2인 세트","price":24000,"orig":30000,"sold":120},{"id":"s1d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":300}],"free":true},"s2":{"name":"성수 할매 순대국","cat":"한식","area":"성수동","price":10000,"addr":"서울 성동구 성수이로 88","hours":"07:00–21:00","sj":true,"wait":6,"views":937,"dist":"0.9","dishes":[{"n":"순대국","price":10000,"rec":61},{"n":"머리고기","price":8000,"rec":44},{"n":"깍두기","price":8000,"rec":27}],"deals":[{"id":"s2d1","title":"순대국 2인 세트","price":16000,"orig":20000,"sold":161},{"id":"s2d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":313}],"free":false},"s3":{"name":"망원 돌쇠 숯불갈비","cat":"고기","area":"망원동","price":28000,"addr":"서울 마포구 망원로 51","hours":"12:00–23:00","sj":false,"wait":11,"views":1074,"dist":"1.6","dishes":[{"n":"돼지갈비","price":28000,"rec":62},{"n":"된장찌개","price":22500,"rec":45},{"n":"냉면","price":22500,"rec":28}],"deals":[{"id":"s3d1","title":"돼지갈비 2인 세트","price":44800,"orig":56000,"sold":202},{"id":"s3d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":326}],"free":false},"s4":{"name":"연남 장군 짬뽕","cat":"중식","area":"연남동","price":13000,"addr":"서울 마포구 동교로 233","hours":"11:00–21:30","sj":true,"wait":24,"views":1211,"dist":"2.3","dishes":[{"n":"차돌짬뽕","price":13000,"rec":63},{"n":"탕수육","price":10500,"rec":46},{"n":"볶음밥","price":10500,"rec":29}],"deals":[{"id":"s4d1","title":"차돌짬뽕 2인 세트","price":20800,"orig":26000,"sold":243},{"id":"s4d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":339}],"free":true},"s5":{"name":"해운대 시골 밀면","cat":"한식","area":"해운대","price":11000,"addr":"부산 해운대구 구남로 30","hours":"10:30–20:30","sj":false,"wait":0,"views":1348,"dist":"3.0","dishes":[{"n":"물밀면","price":11000,"rec":64},{"n":"비빔밀면","price":9000,"rec":47},{"n":"만두","price":9000,"rec":30}],"deals":[{"id":"s5d1","title":"물밀면 2인 세트","price":17600,"orig":22000,"sold":284},{"id":"s5d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":352}],"free":false},"s6":{"name":"성수 골목 스시","cat":"일식","area":"성수동","price":45000,"addr":"서울 성동구 연무장길 12","hours":"12:00–22:00","sj":false,"wait":3,"views":1485,"dist":"0.7","dishes":[{"n":"오마카세 런치","price":45000,"rec":65},{"n":"연어초밥","price":36000,"rec":48},{"n":"미소장국","price":36000,"rec":31}],"deals":[{"id":"s6d1","title":"오마카세 런치 2인 세트","price":72000,"orig":90000,"sold":325},{"id":"s6d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":365}],"free":false},"s7":{"name":"을지로 옛날 떡볶이","cat":"분식","area":"을지로","price":7000,"addr":"서울 중구 을지로 157","hours":"11:00–20:00","sj":false,"wait":9,"views":1622,"dist":"1.4","dishes":[{"n":"국물떡볶이","price":7000,"rec":66},{"n":"순대","price":5500,"rec":49},{"n":"김말이","price":5500,"rec":32}],"deals":[{"id":"s7d1","title":"국물떡볶이 2인 세트","price":11200,"orig":14000,"sold":366},{"id":"s7d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":378}],"free":true},"s8":{"name":"연남 명동 파스타","cat":"양식","area":"연남동","price":22000,"addr":"서울 마포구 연남로 5","hours":"11:30–22:00","sj":false,"wait":2,"views":1759,"dist":"2.1","dishes":[{"n":"봉골레","price":22000,"rec":67},{"n":"라구 파스타","price":17500,"rec":50},{"n":"티라미수","price":17500,"rec":33}],"deals":[{"id":"s8d1","title":"봉골레 2인 세트","price":35200,"orig":44000,"sold":407},{"id":"s8d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":391}],"free":false},"s9":{"name":"망원 왕 카페","cat":"카페","area":"망원동","price":6500,"addr":"서울 마포구 포은로 70","hours":"10:00–22:00","sj":false,"wait":0,"views":1896,"dist":"2.8","dishes":[{"n":"아인슈페너","price":6500,"rec":68},{"n":"크로플","price":5000,"rec":51},{"n":"말차라떼","price":5000,"rec":34}],"deals":[{"id":"s9d1","title":"아인슈페너 2인 세트","price":10400,"orig":13000,"sold":448},{"id":"s9d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":404}],"free":false},"s10":{"name":"성수 볼링 펍","cat":"놀거리","area":"성수동","price":18000,"addr":"서울 성동구 성수일로 77","hours":"14:00–02:00","sj":false,"wait":0,"views":2033,"dist":"0.5","dishes":[{"n":"볼링 1게임","price":18000,"rec":69},{"n":"감자튀김","price":14500,"rec":52},{"n":"하이볼","price":14500,"rec":35}],"deals":[{"id":"s10d1","title":"볼링 1게임 할인권","price":28800,"orig":36000,"sold":489},{"id":"s10d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":417}],"free":true},"s11":{"name":"을지로 삼대째 평양냉면","cat":"한식","area":"을지로","price":16000,"addr":"서울 중구 창경궁로 62","hours":"11:00–21:00","sj":true,"wait":14,"views":2170,"dist":"1.2","dishes":[{"n":"물냉면","price":16000,"rec":70},{"n":"수육","price":13000,"rec":53},{"n":"녹두전","price":13000,"rec":36}],"deals":[{"id":"s11d1","title":"물냉면 2인 세트","price":25600,"orig":32000,"sold":530},{"id":"s11d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":430}],"free":false},"s12":{"name":"해운대 원조 돼지국밥","cat":"한식","area":"해운대","price":10000,"addr":"부산 해운대구 중동1로 9","hours":"00:00–24:00","sj":true,"wait":5,"views":2307,"dist":"1.9","dishes":[{"n":"돼지국밥","price":10000,"rec":71},{"n":"수육백반","price":8000,"rec":54},{"n":"부추무침","price":8000,"rec":37}],"deals":[{"id":"s12d1","title":"돼지국밥 2인 세트","price":16000,"orig":20000,"sold":571},{"id":"s12d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":443}],"free":false},"s13":{"name":"성수 골목 미용실","cat":"뷰티","area":"성수동","price":25000,"addr":"서울 성동구 서울숲2길 18","hours":"10:00–20:00","sj":true,"wait":2,"views":2444,"dist":"2.6","dishes":[{"n":"남자 커트","price":25000,"rec":72},{"n":"디지털 펌","price":20000,"rec":55},{"n":"두피 케어","price":20000,"rec":38}],"deals":[{"id":"s13d1","title":"남자 커트 할인권","price":40000,"orig":50000,"sold":612},{"id":"s13d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":456}],"free":true},"s14":{"name":"연남 손톱집","cat":"뷰티","area":"연남동","price":45000,"addr":"서울 마포구 성미산로 161","hours":"11:00–21:00","sj":false,"wait":0,"views":2581,"dist":"0.3","dishes":[{"n":"젤 네일","price":45000,"rec":73},{"n":"패디큐어","price":36000,"rec":56},{"n":"손 케어","price":36000,"rec":39}],"deals":[{"id":"s14d1","title":"젤 네일 할인권","price":72000,"orig":90000,"sold":653},{"id":"s14d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":469}],"free":false},"s15":{"name":"망원 동네 헬스","cat":"운동","area":"망원동","price":70000,"addr":"서울 마포구 월드컵로 120","hours":"06:00–24:00","sj":false,"wait":0,"views":2718,"dist":"1.0","dishes":[{"n":"1개월 이용권","price":70000,"rec":74},{"n":"PT 10회","price":56000,"rec":57},{"n":"일일권","price":56000,"rec":40}],"deals":[{"id":"s15d1","title":"1개월 이용권 할인권","price":112000,"orig":140000,"sold":694},{"id":"s15d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":482}],"free":false},"s16":{"name":"을지로 필라테스 숨","cat":"운동","area":"을지로","price":60000,"addr":"서울 중구 을지로 100","hours":"07:00–22:00","sj":true,"wait":0,"views":2855,"dist":"1.7","dishes":[{"n":"그룹 8회","price":60000,"rec":75},{"n":"개인 레슨","price":48000,"rec":58},{"n":"체험 수업","price":48000,"rec":41}],"deals":[{"id":"s16d1","title":"그룹 8회 할인권","price":96000,"orig":120000,"sold":735},{"id":"s16d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":495}],"free":true},"s17":{"name":"해운대 바다뷰 스테이","cat":"숙소","area":"해운대","price":120000,"addr":"부산 해운대구 해운대해변로 197","hours":"체크인 15:00 · 체크아웃 11:00","sj":true,"wait":0,"views":2992,"dist":"2.4","dishes":[{"n":"오션뷰 더블","price":120000,"rec":76},{"n":"패밀리룸","price":96000,"rec":59},{"n":"조식","price":96000,"rec":42}],"deals":[{"id":"s17d1","title":"오션뷰 더블 할인권","price":192000,"orig":240000,"sold":776},{"id":"s17d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":508}],"free":false},"s18":{"name":"성수 코인노래방","cat":"놀거리","area":"성수동","price":5000,"addr":"서울 성동구 아차산로 92","hours":"12:00–05:00","sj":false,"wait":4,"views":3129,"dist":"3.1","dishes":[{"n":"30분","price":5000,"rec":77},{"n":"1시간","price":4000,"rec":60},{"n":"무제한","price":4000,"rec":43}],"deals":[{"id":"s18d1","title":"30분 할인권","price":8000,"orig":10000,"sold":817},{"id":"s18d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":521}],"free":false},"s19":{"name":"해운대 해변열차","cat":"여행","area":"해운대","price":13000,"addr":"부산 해운대구 달맞이길62번길 13","hours":"09:30–21:00","sj":true,"wait":12,"views":3266,"dist":"0.8","dishes":[{"n":"해변열차","price":13000,"rec":78},{"n":"스카이캡슐","price":10500,"rec":61},{"n":"야경 코스","price":10500,"rec":44}],"deals":[{"id":"s19d1","title":"해변열차 할인권","price":20800,"orig":26000,"sold":858},{"id":"s19d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":534}],"free":true},"s20":{"name":"망원 키즈카페 놀자","cat":"키즈","area":"망원동","price":15000,"addr":"서울 마포구 망원로 77","hours":"10:00–19:00","sj":false,"wait":3,"views":3403,"dist":"1.5","dishes":[{"n":"2시간 이용","price":15000,"rec":79},{"n":"생일파티","price":12000,"rec":62},{"n":"보호자 음료","price":12000,"rec":45}],"deals":[{"id":"s20d1","title":"2시간 이용 할인권","price":24000,"orig":30000,"sold":899},{"id":"s20d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":547}],"free":false},"s21":{"name":"연남 댕댕 미용","cat":"반려","area":"연남동","price":40000,"addr":"서울 마포구 연남로 33","hours":"10:00–19:00","sj":false,"wait":1,"views":3540,"dist":"2.2","dishes":[{"n":"소형견 목욕","price":40000,"rec":80},{"n":"전체 미용","price":32000,"rec":63},{"n":"발톱 정리","price":32000,"rec":46}],"deals":[{"id":"s21d1","title":"소형견 목욕 할인권","price":64000,"orig":80000,"sold":940},{"id":"s21d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":560}],"free":false},"s22":{"name":"을지로 늦게까지 약국","cat":"병원","area":"을지로","price":8000,"addr":"서울 중구 을지로 120","hours":"09:00–24:00","sj":false,"wait":0,"views":3677,"dist":"2.9","dishes":[{"n":"상비약","price":8000,"rec":81},{"n":"복약 상담","price":6500,"rec":64},{"n":"처방 조제","price":6500,"rec":47}],"deals":[{"id":"s22d1","title":"상비약 할인권","price":12800,"orig":16000,"sold":981},{"id":"s22d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":573}],"free":true},"s23":{"name":"성수 수선·세탁","cat":"생활","area":"성수동","price":8000,"addr":"서울 성동구 성수일로 40","hours":"09:00–20:00","sj":false,"wait":0,"views":3814,"dist":"0.6","dishes":[{"n":"운동화 세탁","price":8000,"rec":82},{"n":"바지 기장","price":6500,"rec":65},{"n":"패딩 세탁","price":6500,"rec":48}],"deals":[{"id":"s23d1","title":"운동화 세탁 할인권","price":12800,"orig":16000,"sold":1022},{"id":"s23d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":586}],"free":false},"s24":{"name":"망원 코딩 놀이터","cat":"교육","area":"망원동","price":250000,"addr":"서울 마포구 포은로 22","hours":"14:00–21:00","sj":false,"wait":0,"views":3951,"dist":"1.3","dishes":[{"n":"초등 코딩","price":250000,"rec":83},{"n":"방학 특강","price":200000,"rec":66},{"n":"무료 상담","price":200000,"rec":49}],"deals":[{"id":"s24d1","title":"초등 코딩 할인권","price":400000,"orig":500000,"sold":1063},{"id":"s24d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":599}],"free":false},"s25":{"name":"연남 빈티지 상점","cat":"쇼핑","area":"연남동","price":30000,"addr":"서울 마포구 동교로 251","hours":"12:00–21:00","sj":false,"wait":0,"views":4088,"dist":"2.0","dishes":[{"n":"빈티지 셔츠","price":30000,"rec":84},{"n":"데님","price":24000,"rec":67},{"n":"가죽 가방","price":24000,"rec":50}],"deals":[{"id":"s25d1","title":"빈티지 셔츠 할인권","price":48000,"orig":60000,"sold":1104},{"id":"s25d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":612}],"free":true},"s26":{"name":"성수 스드메 하우스","cat":"웨딩","area":"성수동","price":2500000,"addr":"서울 성동구 성수이로 120","hours":"10:00–19:00 (예약제)","sj":false,"wait":0,"views":4225,"dist":"2.7","dishes":[{"n":"스튜디오 촬영","price":2500000,"rec":85},{"n":"드레스","price":2000000,"rec":68},{"n":"메이크업","price":2000000,"rec":51}],"deals":[{"id":"s26d1","title":"스튜디오 촬영 할인권","price":4000000,"orig":5000000,"sold":1145},{"id":"s26d2","title":"10,000원 금액권","price":8900,"orig":10000,"sold":625}],"free":false}},"reviews":{"r0":{"shop":"s1","lv":7,"stars":5,"taste":5,"mood":5,"service":5,"spend":14000,"text":"줄이 길어도 기다릴 만했어요. 국물이 진하고 양이 많아요.","dishes":["노가리"],"tags":["안주가 맛있어요","분위기 좋아요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":3,"date":"2026-12-19","reply":"찾아주셔서 감사합니다! 다음에 오시면 사이다 서비스 드릴게요.","uid":"sample","nick":"먹보곰","col":"#e2572c","ts":1797638400000},"r1":{"shop":"s1","lv":5,"stars":4,"taste":5,"mood":3,"service":4,"spend":15000,"text":"사장님이 친절하시고 반찬 리필이 자유로워요. 재방문 의사 있음.","dishes":["골뱅이무침"],"tags":["분위기 좋아요","친절해요"],"verified":false,"sponsored":false,"pics":2,"photos":[],"likes":8,"date":"2026-12-18","reply":"","uid":"sample","nick":"을지로토박이","col":"#3b7dd8","ts":1797552000000},"r2":{"shop":"s1","lv":6,"stars":5,"taste":5,"mood":4,"service":5,"spend":17000,"text":"분위기는 허름한데 맛은 확실함. 현금 결제하면 서비스 주세요.","dishes":["생맥주"],"tags":["가성비 좋아요","분위기 좋아요"],"verified":true,"sponsored":true,"pics":1,"photos":[],"likes":13,"date":"2026-12-17","reply":"","uid":"sample","nick":"국밥충","col":"#7b4bb7","ts":1797465600000},"r3":{"shop":"s2","lv":5,"stars":4,"taste":4,"mood":4,"service":4,"spend":9000,"text":"분위기는 허름한데 맛은 확실함. 현금 결제하면 서비스 주세요.","dishes":["순대국"],"tags":["양이 많아요","가성비 좋아요"],"verified":false,"sponsored":false,"pics":1,"photos":[],"likes":10,"date":"2026-12-18","reply":"찾아주셔서 감사합니다! 다음에 오시면 사이다 서비스 드릴게요.","uid":"sample","nick":"을지로토박이","col":"#3b7dd8","ts":1797552000000},"r4":{"shop":"s2","lv":6,"stars":5,"taste":5,"mood":4,"service":5,"spend":10000,"text":"기대보다는 평범했어요. 그래도 가격 생각하면 괜찮아요.","dishes":["머리고기"],"tags":["가성비 좋아요","웨이팅 있어요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":15,"date":"2026-12-17","reply":"","uid":"sample","nick":"국밥충","col":"#7b4bb7","ts":1797465600000},"r5":{"shop":"s2","lv":4,"stars":3,"taste":3,"mood":2,"service":3,"spend":11000,"text":"회식으로 갔는데 다들 만족했어요. 예약하고 가세요.","dishes":["깍두기"],"tags":["친절해요","맛있어요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":20,"date":"2026-12-16","reply":"","uid":"sample","nick":"면요정","col":"#2e9d6a","ts":1797379200000},"r6":{"shop":"s2","lv":3,"stars":4,"taste":5,"mood":4,"service":4,"spend":12000,"text":"혼밥하기 좋아요. 바 좌석이 있어서 눈치 안 보여요.","dishes":["순대국"],"tags":["깨끗해요","친절해요"],"verified":false,"sponsored":false,"pics":2,"photos":[],"likes":25,"date":"2026-12-15","reply":"","uid":"sample","nick":"배고픈직장인","col":"#c98a1b","ts":1797292800000},"r7":{"shop":"s3","lv":6,"stars":5,"taste":5,"mood":5,"service":5,"spend":25000,"text":"회식으로 갔는데 다들 만족했어요. 예약하고 가세요.","dishes":["돼지갈비"],"tags":["가성비 좋아요","친절해요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":17,"date":"2026-12-17","reply":"","uid":"sample","nick":"국밥충","col":"#7b4bb7","ts":1797465600000},"r8":{"shop":"s3","lv":4,"stars":3,"taste":4,"mood":2,"service":3,"spend":28000,"text":"혼밥하기 좋아요. 바 좌석이 있어서 눈치 안 보여요.","dishes":["된장찌개"],"tags":["친절해요","혼밥 좋아요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":22,"date":"2026-12-16","reply":"","uid":"sample","nick":"면요정","col":"#2e9d6a","ts":1797379200000},"r9":{"shop":"s3","lv":3,"stars":4,"taste":4,"mood":3,"service":4,"spend":31000,"text":"줄이 길어도 기다릴 만했어요. 국물이 진하고 양이 많아요.","dishes":["냉면"],"tags":["깨끗해요","양이 많아요"],"verified":false,"sponsored":false,"pics":1,"photos":[],"likes":27,"date":"2026-12-15","reply":"","uid":"sample","nick":"배고픈직장인","col":"#c98a1b","ts":1797292800000},"r10":{"shop":"s3","lv":2,"stars":5,"taste":5,"mood":5,"service":5,"spend":34000,"text":"사장님이 친절하시고 반찬 리필이 자유로워요. 재방문 의사 있음.","dishes":["돼지갈비"],"tags":["웨이팅 있어요","깨끗해요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":32,"date":"2026-12-14","reply":"","uid":"sample","nick":"혼밥러","col":"#f06292","ts":1797206400000},"r11":{"shop":"s3","lv":7,"stars":5,"taste":5,"mood":4,"service":5,"spend":36000,"text":"분위기는 허름한데 맛은 확실함. 현금 결제하면 서비스 주세요.","dishes":["된장찌개"],"tags":["혼밥 좋아요","재방문 의사"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":37,"date":"2026-12-13","reply":"","uid":"sample","nick":"먹보곰","col":"#e2572c","ts":1797120000000},"r12":{"shop":"s4","lv":4,"stars":3,"taste":3,"mood":3,"service":3,"spend":12000,"text":"줄이 길어도 기다릴 만했어요. 국물이 진하고 양이 많아요.","dishes":["차돌짬뽕"],"tags":["친절해요","깨끗해요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":24,"date":"2026-12-16","reply":"찾아주셔서 감사합니다! 다음에 오시면 사이다 서비스 드릴게요.","uid":"sample","nick":"면요정","col":"#2e9d6a","ts":1797379200000},"r13":{"shop":"s4","lv":3,"stars":4,"taste":5,"mood":3,"service":4,"spend":13000,"text":"사장님이 친절하시고 반찬 리필이 자유로워요. 재방문 의사 있음.","dishes":["탕수육"],"tags":["깨끗해요","재방문 의사"],"verified":false,"sponsored":false,"pics":2,"photos":[],"likes":29,"date":"2026-12-15","reply":"","uid":"sample","nick":"배고픈직장인","col":"#c98a1b","ts":1797292800000},"r14":{"shop":"s4","lv":2,"stars":5,"taste":5,"mood":4,"service":5,"spend":14000,"text":"분위기는 허름한데 맛은 확실함. 현금 결제하면 서비스 주세요.","dishes":["볶음밥"],"tags":["웨이팅 있어요","가성비 좋아요"],"verified":true,"sponsored":true,"pics":1,"photos":[],"likes":34,"date":"2026-12-14","reply":"","uid":"sample","nick":"혼밥러","col":"#f06292","ts":1797206400000},"r15":{"shop":"s4","lv":7,"stars":5,"taste":5,"mood":5,"service":5,"spend":16000,"text":"기대보다는 평범했어요. 그래도 가격 생각하면 괜찮아요.","dishes":["차돌짬뽕"],"tags":["혼밥 좋아요","웨이팅 있어요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":39,"date":"2026-12-13","reply":"","uid":"sample","nick":"먹보곰","col":"#e2572c","ts":1797120000000},"r16":{"shop":"s4","lv":5,"stars":4,"taste":4,"mood":3,"service":4,"spend":17000,"text":"회식으로 갔는데 다들 만족했어요. 예약하고 가세요.","dishes":["탕수육"],"tags":["재방문 의사","맛있어요"],"verified":false,"sponsored":false,"pics":1,"photos":[],"likes":4,"date":"2026-12-12","reply":"","uid":"sample","nick":"을지로토박이","col":"#3b7dd8","ts":1797033600000},"r17":{"shop":"s4","lv":6,"stars":5,"taste":5,"mood":4,"service":5,"spend":18000,"text":"혼밥하기 좋아요. 바 좌석이 있어서 눈치 안 보여요.","dishes":["볶음밥"],"tags":["맛있어요","친절해요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":9,"date":"2026-12-11","reply":"","uid":"sample","nick":"국밥충","col":"#7b4bb7","ts":1796947200000},"r18":{"shop":"s5","lv":3,"stars":4,"taste":4,"mood":4,"service":4,"spend":10000,"text":"분위기는 허름한데 맛은 확실함. 현금 결제하면 서비스 주세요.","dishes":["물밀면"],"tags":["깨끗해요","웨이팅 있어요"],"verified":false,"sponsored":false,"pics":1,"photos":[],"likes":31,"date":"2026-12-15","reply":"","uid":"sample","nick":"배고픈직장인","col":"#c98a1b","ts":1797292800000},"r19":{"shop":"s5","lv":2,"stars":5,"taste":5,"mood":4,"service":5,"spend":11000,"text":"기대보다는 평범했어요. 그래도 가격 생각하면 괜찮아요.","dishes":["비빔밀면"],"tags":["웨이팅 있어요","맛있어요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":36,"date":"2026-12-14","reply":"","uid":"sample","nick":"혼밥러","col":"#f06292","ts":1797206400000},"r20":{"shop":"s5","lv":7,"stars":5,"taste":5,"mood":4,"service":5,"spend":12000,"text":"회식으로 갔는데 다들 만족했어요. 예약하고 가세요.","dishes":["만두"],"tags":["혼밥 좋아요","친절해요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":41,"date":"2026-12-13","reply":"","uid":"sample","nick":"먹보곰","col":"#e2572c","ts":1797120000000},"r21":{"shop":"s6","lv":2,"stars":5,"taste":5,"mood":5,"service":5,"spend":41000,"text":"회식으로 갔는데 다들 만족했어요. 예약하고 가세요.","dishes":["오마카세 런치"],"tags":["웨이팅 있어요","혼밥 좋아요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":38,"date":"2026-12-14","reply":"","uid":"sample","nick":"혼밥러","col":"#f06292","ts":1797206400000},"r22":{"shop":"s6","lv":7,"stars":5,"taste":5,"mood":4,"service":5,"spend":45000,"text":"혼밥하기 좋아요. 바 좌석이 있어서 눈치 안 보여요.","dishes":["연어초밥"],"tags":["혼밥 좋아요","양이 많아요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":3,"date":"2026-12-13","reply":"","uid":"sample","nick":"먹보곰","col":"#e2572c","ts":1797120000000},"r23":{"shop":"s6","lv":5,"stars":4,"taste":4,"mood":3,"service":4,"spend":50000,"text":"줄이 길어도 기다릴 만했어요. 국물이 진하고 양이 많아요.","dishes":["미소장국"],"tags":["재방문 의사","깨끗해요"],"verified":false,"sponsored":false,"pics":1,"photos":[],"likes":8,"date":"2026-12-12","reply":"","uid":"sample","nick":"을지로토박이","col":"#3b7dd8","ts":1797033600000},"r24":{"shop":"s6","lv":6,"stars":5,"taste":5,"mood":5,"service":5,"spend":54000,"text":"사장님이 친절하시고 반찬 리필이 자유로워요. 재방문 의사 있음.","dishes":["오마카세 런치"],"tags":["맛있어요","재방문 의사"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":13,"date":"2026-12-11","reply":"","uid":"sample","nick":"국밥충","col":"#7b4bb7","ts":1796947200000},"r25":{"shop":"s7","lv":7,"stars":5,"taste":5,"mood":5,"service":5,"spend":6000,"text":"줄이 길어도 기다릴 만했어요. 국물이 진하고 양이 많아요.","dishes":["국물떡볶이"],"tags":["혼밥 좋아요","재방문 의사"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":5,"date":"2026-12-13","reply":"","uid":"sample","nick":"먹보곰","col":"#e2572c","ts":1797120000000},"r26":{"shop":"s7","lv":5,"stars":4,"taste":5,"mood":3,"service":4,"spend":7000,"text":"사장님이 친절하시고 반찬 리필이 자유로워요. 재방문 의사 있음.","dishes":["순대"],"tags":["재방문 의사","가성비 좋아요"],"verified":false,"sponsored":false,"pics":2,"photos":[],"likes":10,"date":"2026-12-12","reply":"","uid":"sample","nick":"을지로토박이","col":"#3b7dd8","ts":1797033600000},"r27":{"shop":"s7","lv":6,"stars":5,"taste":5,"mood":4,"service":5,"spend":8000,"text":"분위기는 허름한데 맛은 확실함. 현금 결제하면 서비스 주세요.","dishes":["김말이"],"tags":["맛있어요","웨이팅 있어요"],"verified":true,"sponsored":true,"pics":1,"photos":[],"likes":15,"date":"2026-12-11","reply":"","uid":"sample","nick":"국밥충","col":"#7b4bb7","ts":1796947200000},"r28":{"shop":"s7","lv":4,"stars":3,"taste":4,"mood":3,"service":3,"spend":8000,"text":"기대보다는 평범했어요. 그래도 가격 생각하면 괜찮아요.","dishes":["국물떡볶이"],"tags":["양이 많아요","맛있어요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":20,"date":"2026-12-10","reply":"","uid":"sample","nick":"면요정","col":"#2e9d6a","ts":1796860800000},"r29":{"shop":"s7","lv":3,"stars":4,"taste":4,"mood":3,"service":4,"spend":9000,"text":"회식으로 갔는데 다들 만족했어요. 예약하고 가세요.","dishes":["순대"],"tags":["가성비 좋아요","친절해요"],"verified":false,"sponsored":false,"pics":1,"photos":[],"likes":25,"date":"2026-12-09","reply":"","uid":"sample","nick":"배고픈직장인","col":"#c98a1b","ts":1796774400000},"r30":{"shop":"s8","lv":5,"stars":4,"taste":4,"mood":4,"service":4,"spend":20000,"text":"분위기는 허름한데 맛은 확실함. 현금 결제하면 서비스 주세요.","dishes":["봉골레"],"tags":["재방문 의사","맛있어요"],"verified":false,"sponsored":false,"pics":1,"photos":[],"likes":12,"date":"2026-12-12","reply":"","uid":"sample","nick":"을지로토박이","col":"#3b7dd8","ts":1797033600000},"r31":{"shop":"s8","lv":6,"stars":5,"taste":5,"mood":4,"service":5,"spend":22000,"text":"기대보다는 평범했어요. 그래도 가격 생각하면 괜찮아요.","dishes":["라구 파스타"],"tags":["맛있어요","친절해요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":17,"date":"2026-12-11","reply":"","uid":"sample","nick":"국밥충","col":"#7b4bb7","ts":1796947200000},"r32":{"shop":"s8","lv":4,"stars":3,"taste":3,"mood":2,"service":3,"spend":24000,"text":"회식으로 갔는데 다들 만족했어요. 예약하고 가세요.","dishes":["티라미수"],"tags":["양이 많아요","혼밥 좋아요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":22,"date":"2026-12-10","reply":"","uid":"sample","nick":"면요정","col":"#2e9d6a","ts":1796860800000},"r33":{"shop":"s8","lv":3,"stars":4,"taste":5,"mood":4,"service":4,"spend":26000,"text":"혼밥하기 좋아요. 바 좌석이 있어서 눈치 안 보여요.","dishes":["봉골레"],"tags":["가성비 좋아요","양이 많아요"],"verified":false,"sponsored":false,"pics":2,"photos":[],"likes":27,"date":"2026-12-09","reply":"","uid":"sample","nick":"배고픈직장인","col":"#c98a1b","ts":1796774400000},"r34":{"shop":"s8","lv":2,"stars":5,"taste":5,"mood":4,"service":5,"spend":29000,"text":"줄이 길어도 기다릴 만했어요. 국물이 진하고 양이 많아요.","dishes":["라구 파스타"],"tags":["친절해요","깨끗해요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":32,"date":"2026-12-08","reply":"","uid":"sample","nick":"혼밥러","col":"#f06292","ts":1796688000000},"r35":{"shop":"s8","lv":7,"stars":5,"taste":5,"mood":4,"service":5,"spend":31000,"text":"사장님이 친절하시고 반찬 리필이 자유로워요. 재방문 의사 있음.","dishes":["티라미수"],"tags":["깨끗해요","재방문 의사"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":37,"date":"2026-12-07","reply":"","uid":"sample","nick":"먹보곰","col":"#e2572c","ts":1796601600000},"r36":{"shop":"s9","lv":6,"stars":5,"taste":5,"mood":5,"service":5,"spend":6000,"text":"회식으로 갔는데 다들 만족했어요. 예약하고 가세요.","dishes":["아인슈페너"],"tags":["공부하기 좋아요","사진 잘 나와요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":19,"date":"2026-12-11","reply":"","uid":"sample","nick":"국밥충","col":"#7b4bb7","ts":1796947200000},"r37":{"shop":"s9","lv":4,"stars":3,"taste":4,"mood":2,"service":3,"spend":7000,"text":"혼밥하기 좋아요. 바 좌석이 있어서 눈치 안 보여요.","dishes":["크로플"],"tags":["사진 잘 나와요","커피가 맛있어요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":24,"date":"2026-12-10","reply":"","uid":"sample","nick":"면요정","col":"#2e9d6a","ts":1796860800000},"r38":{"shop":"s9","lv":3,"stars":4,"taste":4,"mood":3,"service":4,"spend":7000,"text":"줄이 길어도 기다릴 만했어요. 국물이 진하고 양이 많아요.","dishes":["말차라떼"],"tags":["조용해요","사진 잘 나와요"],"verified":false,"sponsored":false,"pics":1,"photos":[],"likes":29,"date":"2026-12-09","reply":"","uid":"sample","nick":"배고픈직장인","col":"#c98a1b","ts":1796774400000},"r39":{"shop":"s10","lv":4,"stars":3,"taste":3,"mood":3,"service":3,"spend":16000,"text":"친구들이랑 시간 가는 줄 몰랐어요. 가격도 착해요.","dishes":["볼링 1게임"],"tags":["친절해요","재미있어요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":26,"date":"2026-12-10","reply":"","uid":"sample","nick":"면요정","col":"#2e9d6a","ts":1796860800000},"r40":{"shop":"s10","lv":3,"stars":4,"taste":5,"mood":3,"service":4,"spend":18000,"text":"주말 저녁엔 대기가 있어요. 평일에 가세요.","dishes":["감자튀김"],"tags":["재미있어요","단체로 좋아요"],"verified":false,"sponsored":false,"pics":2,"photos":[],"likes":31,"date":"2026-12-09","reply":"","uid":"sample","nick":"배고픈직장인","col":"#c98a1b","ts":1796774400000},"r41":{"shop":"s10","lv":2,"stars":5,"taste":5,"mood":4,"service":5,"spend":20000,"text":"기계가 조금 오래됐지만 재밌었어요.","dishes":["하이볼"],"tags":["시설 좋아요"],"verified":true,"sponsored":true,"pics":1,"photos":[],"likes":36,"date":"2026-12-08","reply":"","uid":"sample","nick":"혼밥러","col":"#f06292","ts":1796688000000},"r42":{"shop":"s10","lv":7,"stars":5,"taste":5,"mood":5,"service":5,"spend":22000,"text":"친구들이랑 시간 가는 줄 몰랐어요. 가격도 착해요.","dishes":["볼링 1게임"],"tags":["가성비 좋아요","친절해요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":41,"date":"2026-12-07","reply":"","uid":"sample","nick":"먹보곰","col":"#e2572c","ts":1796601600000},"r43":{"shop":"s11","lv":3,"stars":4,"taste":4,"mood":4,"service":4,"spend":14000,"text":"분위기는 허름한데 맛은 확실함. 현금 결제하면 서비스 주세요.","dishes":["물냉면"],"tags":["가성비 좋아요","친절해요"],"verified":false,"sponsored":false,"pics":1,"photos":[],"likes":33,"date":"2026-12-09","reply":"찾아주셔서 감사합니다! 다음에 오시면 사이다 서비스 드릴게요.","uid":"sample","nick":"배고픈직장인","col":"#c98a1b","ts":1796774400000},"r44":{"shop":"s11","lv":2,"stars":5,"taste":5,"mood":4,"service":5,"spend":16000,"text":"기대보다는 평범했어요. 그래도 가격 생각하면 괜찮아요.","dishes":["수육"],"tags":["친절해요","혼밥 좋아요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":38,"date":"2026-12-08","reply":"","uid":"sample","nick":"혼밥러","col":"#f06292","ts":1796688000000},"r45":{"shop":"s11","lv":7,"stars":5,"taste":5,"mood":4,"service":5,"spend":18000,"text":"회식으로 갔는데 다들 만족했어요. 예약하고 가세요.","dishes":["녹두전"],"tags":["깨끗해요","양이 많아요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":3,"date":"2026-12-07","reply":"","uid":"sample","nick":"먹보곰","col":"#e2572c","ts":1796601600000},"r46":{"shop":"s11","lv":5,"stars":4,"taste":5,"mood":4,"service":4,"spend":19000,"text":"혼밥하기 좋아요. 바 좌석이 있어서 눈치 안 보여요.","dishes":["물냉면"],"tags":["웨이팅 있어요","깨끗해요"],"verified":false,"sponsored":false,"pics":2,"photos":[],"likes":8,"date":"2026-12-06","reply":"","uid":"sample","nick":"을지로토박이","col":"#3b7dd8","ts":1796515200000},"r47":{"shop":"s11","lv":6,"stars":5,"taste":5,"mood":4,"service":5,"spend":21000,"text":"줄이 길어도 기다릴 만했어요. 국물이 진하고 양이 많아요.","dishes":["수육"],"tags":["혼밥 좋아요","재방문 의사"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":13,"date":"2026-12-05","reply":"","uid":"sample","nick":"국밥충","col":"#7b4bb7","ts":1796428800000},"r48":{"shop":"s12","lv":2,"stars":5,"taste":5,"mood":5,"service":5,"spend":9000,"text":"회식으로 갔는데 다들 만족했어요. 예약하고 가세요.","dishes":["돼지국밥"],"tags":["친절해요","깨끗해요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":40,"date":"2026-12-08","reply":"찾아주셔서 감사합니다! 다음에 오시면 사이다 서비스 드릴게요.","uid":"sample","nick":"혼밥러","col":"#f06292","ts":1796688000000},"r49":{"shop":"s12","lv":7,"stars":5,"taste":5,"mood":4,"service":5,"spend":10000,"text":"혼밥하기 좋아요. 바 좌석이 있어서 눈치 안 보여요.","dishes":["수육백반"],"tags":["깨끗해요","재방문 의사"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":5,"date":"2026-12-07","reply":"","uid":"sample","nick":"먹보곰","col":"#e2572c","ts":1796601600000},"r50":{"shop":"s12","lv":5,"stars":4,"taste":4,"mood":3,"service":4,"spend":11000,"text":"줄이 길어도 기다릴 만했어요. 국물이 진하고 양이 많아요.","dishes":["부추무침"],"tags":["웨이팅 있어요","가성비 좋아요"],"verified":false,"sponsored":false,"pics":1,"photos":[],"likes":10,"date":"2026-12-06","reply":"","uid":"sample","nick":"을지로토박이","col":"#3b7dd8","ts":1796515200000},"r51":{"shop":"s12","lv":6,"stars":5,"taste":5,"mood":5,"service":5,"spend":12000,"text":"사장님이 친절하시고 반찬 리필이 자유로워요. 재방문 의사 있음.","dishes":["돼지국밥"],"tags":["혼밥 좋아요","웨이팅 있어요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":15,"date":"2026-12-05","reply":"","uid":"sample","nick":"국밥충","col":"#7b4bb7","ts":1796428800000},"r52":{"shop":"s12","lv":4,"stars":3,"taste":3,"mood":2,"service":3,"spend":13000,"text":"분위기는 허름한데 맛은 확실함. 현금 결제하면 서비스 주세요.","dishes":["수육백반"],"tags":["재방문 의사","맛있어요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":20,"date":"2026-12-04","reply":"","uid":"sample","nick":"면요정","col":"#2e9d6a","ts":1796342400000},"r53":{"shop":"s12","lv":3,"stars":4,"taste":5,"mood":3,"service":4,"spend":14000,"text":"기대보다는 평범했어요. 그래도 가격 생각하면 괜찮아요.","dishes":["부추무침"],"tags":["맛있어요","친절해요"],"verified":false,"sponsored":false,"pics":2,"photos":[],"likes":25,"date":"2026-12-03","reply":"","uid":"sample","nick":"배고픈직장인","col":"#c98a1b","ts":1796256000000},"r54":{"shop":"s13","lv":7,"stars":5,"taste":5,"mood":5,"service":5,"spend":23000,"text":"원하는 스타일 사진 보여 드렸더니 거의 똑같이 해 주셨어요.","dishes":["남자 커트"],"tags":["실력 좋아요","원하는 대로 해줘요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":7,"date":"2026-12-07","reply":"찾아주셔서 감사합니다! 다음에 오시면 사이다 서비스 드릴게요.","uid":"sample","nick":"먹보곰","col":"#e2572c","ts":1796601600000},"r55":{"shop":"s13","lv":5,"stars":4,"taste":5,"mood":3,"service":4,"spend":25000,"text":"상담을 길게 해 주셔서 믿음이 갔어요. 가격도 미리 다 알려 주세요.","dishes":["디지털 펌"],"tags":["원하는 대로 해줘요","깨끗해요"],"verified":false,"sponsored":false,"pics":2,"photos":[],"likes":12,"date":"2026-12-06","reply":"","uid":"sample","nick":"을지로토박이","col":"#3b7dd8","ts":1796515200000},"r56":{"shop":"s13","lv":6,"stars":5,"taste":5,"mood":4,"service":5,"spend":28000,"text":"예약 시간 딱 맞춰 시작해서 좋았어요. 다만 주차는 어려워요.","dishes":["두피 케어"],"tags":["친절해요","원하는 대로 해줘요"],"verified":true,"sponsored":true,"pics":1,"photos":[],"likes":17,"date":"2026-12-05","reply":"","uid":"sample","nick":"국밥충","col":"#7b4bb7","ts":1796428800000},"r57":{"shop":"s14","lv":5,"stars":4,"taste":4,"mood":4,"service":4,"spend":41000,"text":"원하는 스타일 사진 보여 드렸더니 거의 똑같이 해 주셨어요.","dishes":["젤 네일"],"tags":["원하는 대로 해줘요","친절해요"],"verified":false,"sponsored":false,"pics":1,"photos":[],"likes":14,"date":"2026-12-06","reply":"","uid":"sample","nick":"을지로토박이","col":"#3b7dd8","ts":1796515200000},"r58":{"shop":"s14","lv":6,"stars":5,"taste":5,"mood":4,"service":5,"spend":45000,"text":"상담을 길게 해 주셔서 믿음이 갔어요. 가격도 미리 다 알려 주세요.","dishes":["패디큐어"],"tags":["친절해요","예약이 쉬워요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":19,"date":"2026-12-05","reply":"","uid":"sample","nick":"국밥충","col":"#7b4bb7","ts":1796428800000},"r59":{"shop":"s14","lv":4,"stars":3,"taste":3,"mood":2,"service":3,"spend":50000,"text":"예약 시간 딱 맞춰 시작해서 좋았어요. 다만 주차는 어려워요.","dishes":["손 케어"],"tags":["가격이 착해요","친절해요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":24,"date":"2026-12-04","reply":"","uid":"sample","nick":"면요정","col":"#2e9d6a","ts":1796342400000},"r60":{"shop":"s14","lv":3,"stars":4,"taste":5,"mood":4,"service":4,"spend":54000,"text":"원하는 스타일 사진 보여 드렸더니 거의 똑같이 해 주셨어요.","dishes":["젤 네일"],"tags":["깨끗해요","예약이 쉬워요"],"verified":false,"sponsored":false,"pics":2,"photos":[],"likes":29,"date":"2026-12-03","reply":"","uid":"sample","nick":"배고픈직장인","col":"#c98a1b","ts":1796256000000},"r61":{"shop":"s15","lv":6,"stars":5,"taste":5,"mood":5,"service":5,"spend":63000,"text":"기구가 많고 새것이라 좋아요. 저녁 7시는 조금 붐벼요.","dishes":["1개월 이용권"],"tags":["강사님이 좋아요","깨끗해요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":21,"date":"2026-12-05","reply":"","uid":"sample","nick":"국밥충","col":"#7b4bb7","ts":1796428800000},"r62":{"shop":"s15","lv":4,"stars":3,"taste":4,"mood":2,"service":3,"spend":70000,"text":"강사님이 자세를 하나하나 잡아 주세요. 체험 수업 먼저 들어 보세요.","dishes":["PT 10회"],"tags":["깨끗해요","시설이 좋아요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":26,"date":"2026-12-04","reply":"","uid":"sample","nick":"면요정","col":"#2e9d6a","ts":1796342400000},"r63":{"shop":"s15","lv":3,"stars":4,"taste":4,"mood":3,"service":4,"spend":77000,"text":"샤워실이 깨끗하고 수건을 줘서 편해요.","dishes":["일일권"],"tags":["붐비지 않아요","깨끗해요"],"verified":false,"sponsored":false,"pics":1,"photos":[],"likes":31,"date":"2026-12-03","reply":"","uid":"sample","nick":"배고픈직장인","col":"#c98a1b","ts":1796256000000},"r64":{"shop":"s15","lv":2,"stars":5,"taste":5,"mood":5,"service":5,"spend":84000,"text":"기구가 많고 새것이라 좋아요. 저녁 7시는 조금 붐벼요.","dishes":["1개월 이용권"],"tags":["가성비 좋아요","시설이 좋아요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":36,"date":"2026-12-02","reply":"","uid":"sample","nick":"혼밥러","col":"#f06292","ts":1796169600000},"r65":{"shop":"s15","lv":7,"stars":5,"taste":5,"mood":4,"service":5,"spend":91000,"text":"강사님이 자세를 하나하나 잡아 주세요. 체험 수업 먼저 들어 보세요.","dishes":["PT 10회"],"tags":["시설이 좋아요","깨끗해요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":41,"date":"2026-12-19","reply":"","uid":"sample","nick":"먹보곰","col":"#e2572c","ts":1797638400000},"r66":{"shop":"s16","lv":4,"stars":3,"taste":3,"mood":3,"service":3,"spend":54000,"text":"기구가 많고 새것이라 좋아요. 저녁 7시는 조금 붐벼요.","dishes":["그룹 8회"],"tags":["깨끗해요","붐비지 않아요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":28,"date":"2026-12-04","reply":"찾아주셔서 감사합니다! 다음에 오시면 사이다 서비스 드릴게요.","uid":"sample","nick":"면요정","col":"#2e9d6a","ts":1796342400000},"r67":{"shop":"s16","lv":3,"stars":4,"taste":5,"mood":3,"service":4,"spend":60000,"text":"강사님이 자세를 하나하나 잡아 주세요. 체험 수업 먼저 들어 보세요.","dishes":["개인 레슨"],"tags":["붐비지 않아요","기구가 많아요"],"verified":false,"sponsored":false,"pics":2,"photos":[],"likes":33,"date":"2026-12-03","reply":"","uid":"sample","nick":"배고픈직장인","col":"#c98a1b","ts":1796256000000},"r68":{"shop":"s16","lv":2,"stars":5,"taste":5,"mood":4,"service":5,"spend":66000,"text":"샤워실이 깨끗하고 수건을 줘서 편해요.","dishes":["체험 수업"],"tags":["가성비 좋아요","붐비지 않아요"],"verified":true,"sponsored":true,"pics":1,"photos":[],"likes":38,"date":"2026-12-02","reply":"","uid":"sample","nick":"혼밥러","col":"#f06292","ts":1796169600000},"r69":{"shop":"s16","lv":7,"stars":5,"taste":5,"mood":5,"service":5,"spend":72000,"text":"기구가 많고 새것이라 좋아요. 저녁 7시는 조금 붐벼요.","dishes":["그룹 8회"],"tags":["시설이 좋아요","기구가 많아요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":3,"date":"2026-12-19","reply":"","uid":"sample","nick":"먹보곰","col":"#e2572c","ts":1797638400000},"r70":{"shop":"s16","lv":5,"stars":4,"taste":4,"mood":3,"service":4,"spend":78000,"text":"강사님이 자세를 하나하나 잡아 주세요. 체험 수업 먼저 들어 보세요.","dishes":["개인 레슨"],"tags":["기구가 많아요","붐비지 않아요"],"verified":false,"sponsored":false,"pics":1,"photos":[],"likes":8,"date":"2026-12-18","reply":"","uid":"sample","nick":"을지로토박이","col":"#3b7dd8","ts":1797552000000},"r71":{"shop":"s16","lv":6,"stars":5,"taste":5,"mood":4,"service":5,"spend":84000,"text":"샤워실이 깨끗하고 수건을 줘서 편해요.","dishes":["체험 수업"],"tags":["강사님이 좋아요","기구가 많아요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":13,"date":"2026-12-17","reply":"","uid":"sample","nick":"국밥충","col":"#7b4bb7","ts":1797465600000},"r72":{"shop":"s17","lv":3,"stars":4,"taste":4,"mood":4,"service":4,"spend":108000,"text":"창문 열면 바다가 바로 보여요. 방도 깨끗했어요.","dishes":["오션뷰 더블"],"tags":["친절해요","가성비 좋아요"],"verified":false,"sponsored":false,"pics":1,"photos":[],"likes":35,"date":"2026-12-03","reply":"찾아주셔서 감사합니다! 다음에 오시면 사이다 서비스 드릴게요.","uid":"sample","nick":"배고픈직장인","col":"#c98a1b","ts":1796256000000},"r73":{"shop":"s17","lv":2,"stars":5,"taste":5,"mood":4,"service":5,"spend":120000,"text":"체크인이 빨랐고 직원분들이 친절했어요.","dishes":["패밀리룸"],"tags":["가성비 좋아요","위치가 좋아요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":40,"date":"2026-12-02","reply":"","uid":"sample","nick":"혼밥러","col":"#f06292","ts":1796169600000},"r74":{"shop":"s17","lv":7,"stars":5,"taste":5,"mood":4,"service":5,"spend":132000,"text":"방음이 조금 아쉬웠지만 위치는 최고예요.","dishes":["조식"],"tags":["깨끗해요","가성비 좋아요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":5,"date":"2026-12-19","reply":"","uid":"sample","nick":"먹보곰","col":"#e2572c","ts":1797638400000},"r75":{"shop":"s18","lv":2,"stars":5,"taste":5,"mood":5,"service":5,"spend":5000,"text":"친구들이랑 시간 가는 줄 몰랐어요. 가격도 착해요.","dishes":["30분"],"tags":["가성비 좋아요","단체로 좋아요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":42,"date":"2026-12-02","reply":"","uid":"sample","nick":"혼밥러","col":"#f06292","ts":1796169600000},"r76":{"shop":"s18","lv":7,"stars":5,"taste":5,"mood":4,"service":5,"spend":5000,"text":"주말 저녁엔 대기가 있어요. 평일에 가세요.","dishes":["1시간"],"tags":["단체로 좋아요","시설 좋아요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":7,"date":"2026-12-19","reply":"","uid":"sample","nick":"먹보곰","col":"#e2572c","ts":1797638400000},"r77":{"shop":"s18","lv":5,"stars":4,"taste":4,"mood":3,"service":4,"spend":6000,"text":"기계가 조금 오래됐지만 재밌었어요.","dishes":["무제한"],"tags":["친절해요"],"verified":false,"sponsored":false,"pics":1,"photos":[],"likes":12,"date":"2026-12-18","reply":"","uid":"sample","nick":"을지로토박이","col":"#3b7dd8","ts":1797552000000},"r78":{"shop":"s18","lv":6,"stars":5,"taste":5,"mood":5,"service":5,"spend":6000,"text":"친구들이랑 시간 가는 줄 몰랐어요. 가격도 착해요.","dishes":["30분"],"tags":["재미있어요","가성비 좋아요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":17,"date":"2026-12-17","reply":"","uid":"sample","nick":"국밥충","col":"#7b4bb7","ts":1797465600000},"r79":{"shop":"s19","lv":7,"stars":5,"taste":5,"mood":5,"service":5,"spend":12000,"text":"야경 시간 맞춰 가면 정말 예뻐요. 예매하고 가세요.","dishes":["해변열차"],"tags":["주차 편해요","기다림 길어요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":9,"date":"2026-12-19","reply":"찾아주셔서 감사합니다! 다음에 오시면 사이다 서비스 드릴게요.","uid":"sample","nick":"먹보곰","col":"#e2572c","ts":1797638400000},"r80":{"shop":"s19","lv":5,"stars":4,"taste":5,"mood":3,"service":4,"spend":13000,"text":"아이들이 제일 좋아했어요. 줄은 30분 정도 섰어요.","dishes":["스카이캡슐"],"tags":["기다림 길어요","아이랑 가기 좋아요"],"verified":false,"sponsored":false,"pics":2,"photos":[],"likes":14,"date":"2026-12-18","reply":"","uid":"sample","nick":"을지로토박이","col":"#3b7dd8","ts":1797552000000},"r81":{"shop":"s19","lv":6,"stars":5,"taste":5,"mood":4,"service":5,"spend":14000,"text":"사진 찍기 좋은 곳이 많아요.","dishes":["야경 코스"],"tags":["볼거리가 많아요"],"verified":true,"sponsored":true,"pics":1,"photos":[],"likes":19,"date":"2026-12-17","reply":"","uid":"sample","nick":"국밥충","col":"#7b4bb7","ts":1797465600000},"r82":{"shop":"s19","lv":4,"stars":3,"taste":4,"mood":3,"service":3,"spend":16000,"text":"야경 시간 맞춰 가면 정말 예뻐요. 예매하고 가세요.","dishes":["해변열차"],"tags":["사진 맛집","주차 편해요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":24,"date":"2026-12-16","reply":"","uid":"sample","nick":"면요정","col":"#2e9d6a","ts":1797379200000},"r83":{"shop":"s19","lv":3,"stars":4,"taste":4,"mood":3,"service":4,"spend":17000,"text":"아이들이 제일 좋아했어요. 줄은 30분 정도 섰어요.","dishes":["스카이캡슐"],"tags":["아이랑 가기 좋아요","사진 맛집"],"verified":false,"sponsored":false,"pics":1,"photos":[],"likes":29,"date":"2026-12-15","reply":"","uid":"sample","nick":"배고픈직장인","col":"#c98a1b","ts":1797292800000},"r84":{"shop":"s20","lv":5,"stars":4,"taste":4,"mood":4,"service":4,"spend":14000,"text":"아이가 두 시간 내내 신나게 놀았어요. 보호자 자리도 편해요.","dishes":["2시간 이용"],"tags":["친절해요","아이가 좋아해요"],"verified":false,"sponsored":false,"pics":1,"photos":[],"likes":16,"date":"2026-12-18","reply":"","uid":"sample","nick":"을지로토박이","col":"#3b7dd8","ts":1797552000000},"r85":{"shop":"s20","lv":6,"stars":5,"taste":5,"mood":4,"service":5,"spend":15000,"text":"장난감 소독을 자주 해서 안심이 돼요.","dishes":["생일파티"],"tags":["아이가 좋아해요","보호자 공간 좋아요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":21,"date":"2026-12-17","reply":"","uid":"sample","nick":"국밥충","col":"#7b4bb7","ts":1797465600000},"r86":{"shop":"s20","lv":4,"stars":3,"taste":3,"mood":2,"service":3,"spend":17000,"text":"주말엔 사람이 많아요. 평일 오전 추천해요.","dishes":["보호자 음료"],"tags":["안전해요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":26,"date":"2026-12-16","reply":"","uid":"sample","nick":"면요정","col":"#2e9d6a","ts":1797379200000},"r87":{"shop":"s20","lv":3,"stars":4,"taste":5,"mood":4,"service":4,"spend":18000,"text":"아이가 두 시간 내내 신나게 놀았어요. 보호자 자리도 편해요.","dishes":["2시간 이용"],"tags":["깨끗해요","친절해요"],"verified":false,"sponsored":false,"pics":2,"photos":[],"likes":31,"date":"2026-12-15","reply":"","uid":"sample","nick":"배고픈직장인","col":"#c98a1b","ts":1797292800000},"r88":{"shop":"s20","lv":2,"stars":5,"taste":5,"mood":4,"service":5,"spend":20000,"text":"장난감 소독을 자주 해서 안심이 돼요.","dishes":["생일파티"],"tags":["보호자 공간 좋아요","깨끗해요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":36,"date":"2026-12-14","reply":"","uid":"sample","nick":"혼밥러","col":"#f06292","ts":1797206400000},"r89":{"shop":"s20","lv":7,"stars":5,"taste":5,"mood":4,"service":5,"spend":21000,"text":"주말엔 사람이 많아요. 평일 오전 추천해요.","dishes":["보호자 음료"],"tags":["친절해요","아이가 좋아해요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":41,"date":"2026-12-13","reply":"","uid":"sample","nick":"먹보곰","col":"#e2572c","ts":1797120000000},"r90":{"shop":"s21","lv":6,"stars":5,"taste":5,"mood":5,"service":5,"spend":36000,"text":"겁 많은 우리 아이도 편하게 미용 받았어요.","dishes":["소형견 목욕"],"tags":["꼼꼼해요","아이가 편해해요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":23,"date":"2026-12-17","reply":"","uid":"sample","nick":"국밥충","col":"#7b4bb7","ts":1797465600000},"r91":{"shop":"s21","lv":4,"stars":3,"taste":4,"mood":2,"service":3,"spend":40000,"text":"끝나고 사진이랑 상태를 꼼꼼하게 알려 주세요.","dishes":["전체 미용"],"tags":["아이가 편해해요","가격이 착해요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":28,"date":"2026-12-16","reply":"","uid":"sample","nick":"면요정","col":"#2e9d6a","ts":1797379200000},"r92":{"shop":"s21","lv":3,"stars":4,"taste":4,"mood":3,"service":4,"spend":44000,"text":"가격이 착하고 예약이 쉬워요.","dishes":["발톱 정리"],"tags":["친절해요"],"verified":false,"sponsored":false,"pics":1,"photos":[],"likes":33,"date":"2026-12-15","reply":"","uid":"sample","nick":"배고픈직장인","col":"#c98a1b","ts":1797292800000},"r93":{"shop":"s22","lv":4,"stars":3,"taste":3,"mood":3,"service":3,"spend":7000,"text":"밤늦게까지 열어서 급할 때 정말 고마웠어요.","dishes":["상비약"],"tags":["친절해요","대기가 짧아요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":30,"date":"2026-12-16","reply":"","uid":"sample","nick":"면요정","col":"#2e9d6a","ts":1797379200000},"r94":{"shop":"s22","lv":3,"stars":4,"taste":5,"mood":3,"service":4,"spend":8000,"text":"약사님이 복용법을 자세히 설명해 주세요.","dishes":["복약 상담"],"tags":["대기가 짧아요","친절해요"],"verified":false,"sponsored":false,"pics":2,"photos":[],"likes":35,"date":"2026-12-15","reply":"","uid":"sample","nick":"배고픈직장인","col":"#c98a1b","ts":1797292800000},"r95":{"shop":"s22","lv":2,"stars":5,"taste":5,"mood":4,"service":5,"spend":9000,"text":"대기 없이 바로 받았어요.","dishes":["처방 조제"],"tags":["깨끗해요","설명을 잘해줘요"],"verified":true,"sponsored":true,"pics":1,"photos":[],"likes":40,"date":"2026-12-14","reply":"","uid":"sample","nick":"혼밥러","col":"#f06292","ts":1797206400000},"r96":{"shop":"s22","lv":7,"stars":5,"taste":5,"mood":5,"service":5,"spend":10000,"text":"밤늦게까지 열어서 급할 때 정말 고마웠어요.","dishes":["상비약"],"tags":["설명을 잘해줘요","깨끗해요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":5,"date":"2026-12-13","reply":"","uid":"sample","nick":"먹보곰","col":"#e2572c","ts":1797120000000},"r97":{"shop":"s23","lv":3,"stars":4,"taste":4,"mood":4,"service":4,"spend":7000,"text":"운동화가 새것처럼 돌아왔어요.","dishes":["운동화 세탁"],"tags":["가격이 착해요","친절해요"],"verified":false,"sponsored":false,"pics":1,"photos":[],"likes":37,"date":"2026-12-15","reply":"","uid":"sample","nick":"배고픈직장인","col":"#c98a1b","ts":1797292800000},"r98":{"shop":"s23","lv":2,"stars":5,"taste":5,"mood":4,"service":5,"spend":8000,"text":"수선 맡긴 바지 기장이 딱 맞아요. 이틀 걸렸어요.","dishes":["바지 기장"],"tags":["친절해요","가격이 착해요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":42,"date":"2026-12-14","reply":"","uid":"sample","nick":"혼밥러","col":"#f06292","ts":1797206400000},"r99":{"shop":"s23","lv":7,"stars":5,"taste":5,"mood":4,"service":5,"spend":9000,"text":"가격이 착하고 사장님이 꼼꼼해요.","dishes":["패딩 세탁"],"tags":["꼼꼼해요","빨라요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":7,"date":"2026-12-13","reply":"","uid":"sample","nick":"먹보곰","col":"#e2572c","ts":1797120000000},"r100":{"shop":"s23","lv":5,"stars":4,"taste":5,"mood":4,"service":4,"spend":10000,"text":"운동화가 새것처럼 돌아왔어요.","dishes":["운동화 세탁"],"tags":["빨라요","꼼꼼해요"],"verified":false,"sponsored":false,"pics":2,"photos":[],"likes":12,"date":"2026-12-12","reply":"","uid":"sample","nick":"을지로토박이","col":"#3b7dd8","ts":1797033600000},"r101":{"shop":"s23","lv":6,"stars":5,"taste":5,"mood":4,"service":5,"spend":10000,"text":"수선 맡긴 바지 기장이 딱 맞아요. 이틀 걸렸어요.","dishes":["바지 기장"],"tags":["가격이 착해요","친절해요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":17,"date":"2026-12-11","reply":"","uid":"sample","nick":"국밥충","col":"#7b4bb7","ts":1796947200000},"r102":{"shop":"s24","lv":2,"stars":5,"taste":5,"mood":5,"service":5,"spend":225000,"text":"아이가 수업 가는 날만 기다려요.","dishes":["초등 코딩"],"tags":["아이가 좋아해요","수업이 알차요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":4,"date":"2026-12-14","reply":"","uid":"sample","nick":"혼밥러","col":"#f06292","ts":1797206400000},"r103":{"shop":"s24","lv":7,"stars":5,"taste":5,"mood":4,"service":5,"spend":250000,"text":"상담을 꼼꼼히 해 주시고 수업 후기도 보내 주세요.","dishes":["방학 특강"],"tags":["수업이 알차요","아이가 좋아해요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":9,"date":"2026-12-13","reply":"","uid":"sample","nick":"먹보곰","col":"#e2572c","ts":1797120000000},"r104":{"shop":"s24","lv":5,"stars":4,"taste":4,"mood":3,"service":4,"spend":275000,"text":"교실이 넓고 컴퓨터가 좋아요.","dishes":["무료 상담"],"tags":["상담이 꼼꼼해요","시설이 좋아요"],"verified":false,"sponsored":false,"pics":1,"photos":[],"likes":14,"date":"2026-12-12","reply":"","uid":"sample","nick":"을지로토박이","col":"#3b7dd8","ts":1797033600000},"r105":{"shop":"s24","lv":6,"stars":5,"taste":5,"mood":5,"service":5,"spend":300000,"text":"아이가 수업 가는 날만 기다려요.","dishes":["초등 코딩"],"tags":["시설이 좋아요","상담이 꼼꼼해요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":19,"date":"2026-12-11","reply":"","uid":"sample","nick":"국밥충","col":"#7b4bb7","ts":1796947200000},"r106":{"shop":"s24","lv":4,"stars":3,"taste":3,"mood":2,"service":3,"spend":325000,"text":"상담을 꼼꼼히 해 주시고 수업 후기도 보내 주세요.","dishes":["방학 특강"],"tags":["아이가 좋아해요","수업이 알차요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":24,"date":"2026-12-10","reply":"","uid":"sample","nick":"면요정","col":"#2e9d6a","ts":1796860800000},"r107":{"shop":"s24","lv":3,"stars":4,"taste":5,"mood":3,"service":4,"spend":350000,"text":"교실이 넓고 컴퓨터가 좋아요.","dishes":["무료 상담"],"tags":["수업이 알차요","아이가 좋아해요"],"verified":false,"sponsored":false,"pics":2,"photos":[],"likes":29,"date":"2026-12-09","reply":"","uid":"sample","nick":"배고픈직장인","col":"#c98a1b","ts":1796774400000},"r108":{"shop":"s25","lv":7,"stars":5,"taste":5,"mood":5,"service":5,"spend":27000,"text":"구경할 게 많아서 한 시간 넘게 있었어요.","dishes":["빈티지 셔츠"],"tags":["물건이 좋아요","가격이 착해요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":11,"date":"2026-12-13","reply":"","uid":"sample","nick":"먹보곰","col":"#e2572c","ts":1797120000000},"r109":{"shop":"s25","lv":5,"stars":4,"taste":5,"mood":3,"service":4,"spend":30000,"text":"상태 좋은 빈티지가 많고 가격도 괜찮아요.","dishes":["데님"],"tags":["가격이 착해요","물건이 좋아요"],"verified":false,"sponsored":false,"pics":2,"photos":[],"likes":16,"date":"2026-12-12","reply":"","uid":"sample","nick":"을지로토박이","col":"#3b7dd8","ts":1797033600000},"r110":{"shop":"s25","lv":6,"stars":5,"taste":5,"mood":4,"service":5,"spend":33000,"text":"사장님이 사이즈를 잘 봐 주세요.","dishes":["가죽 가방"],"tags":["친절해요","구경할 게 많아요"],"verified":true,"sponsored":true,"pics":1,"photos":[],"likes":21,"date":"2026-12-11","reply":"","uid":"sample","nick":"국밥충","col":"#7b4bb7","ts":1796947200000},"r111":{"shop":"s26","lv":5,"stars":4,"taste":4,"mood":4,"service":4,"spend":2250000,"text":"견적을 항목별로 투명하게 알려 주셔서 좋았어요.","dishes":["스튜디오 촬영"],"tags":["진행이 매끄러워요","상담이 꼼꼼해요"],"verified":false,"sponsored":false,"pics":1,"photos":[],"likes":18,"date":"2026-12-12","reply":"","uid":"sample","nick":"을지로토박이","col":"#3b7dd8","ts":1797033600000},"r112":{"shop":"s26","lv":6,"stars":5,"taste":5,"mood":4,"service":5,"spend":2500000,"text":"촬영 결과물이 기대 이상이었어요.","dishes":["드레스"],"tags":["상담이 꼼꼼해요","진행이 매끄러워요"],"verified":true,"sponsored":false,"pics":2,"photos":[],"likes":23,"date":"2026-12-11","reply":"","uid":"sample","nick":"국밥충","col":"#7b4bb7","ts":1796947200000},"r113":{"shop":"s26","lv":4,"stars":3,"taste":3,"mood":2,"service":3,"spend":2750000,"text":"진행이 매끄럽고 추가 요금 강요가 없었어요.","dishes":["메이크업"],"tags":["가격이 투명해요","결과물이 좋아요"],"verified":true,"sponsored":false,"pics":1,"photos":[],"likes":28,"date":"2026-12-10","reply":"","uid":"sample","nick":"면요정","col":"#2e9d6a","ts":1796860800000},"r114":{"shop":"s26","lv":3,"stars":4,"taste":5,"mood":4,"service":4,"spend":3000000,"text":"견적을 항목별로 투명하게 알려 주셔서 좋았어요.","dishes":["스튜디오 촬영"],"tags":["결과물이 좋아요","가격이 투명해요"],"verified":false,"sponsored":false,"pics":2,"photos":[],"likes":33,"date":"2026-12-09","reply":"","uid":"sample","nick":"배고픈직장인","col":"#c98a1b","ts":1796774400000}}}
+{
+ "shops": {
+  "s2": {
+   "name": "성수 할매 순대국",
+   "cat": "한식",
+   "area": "성수동",
+   "price": 10000,
+   "addr": "서울 성동구 성수이로 88",
+   "hours": "07:00–21:00",
+   "sj": false,
+   "wait": 0,
+   "views": 0,
+   "dist": "0.9",
+   "dishes": [
+    {
+     "n": "순대국",
+     "price": 10000,
+     "rec": 2
+    },
+    {
+     "n": "머리고기",
+     "price": 8000,
+     "rec": 2
+    },
+    {
+     "n": "깍두기",
+     "price": 8000,
+     "rec": 2
+    }
+   ],
+   "deals": []
+  },
+  "s4": {
+   "name": "연남 장군 짬뽕",
+   "cat": "중식",
+   "area": "연남동",
+   "price": 13000,
+   "addr": "서울 마포구 동교로 233",
+   "hours": "11:00–21:30",
+   "sj": false,
+   "wait": 0,
+   "views": 0,
+   "dist": "2.3",
+   "dishes": [
+    {
+     "n": "차돌짬뽕",
+     "price": 13000,
+     "rec": 2
+    },
+    {
+     "n": "탕수육",
+     "price": 10500,
+     "rec": 2
+    },
+    {
+     "n": "볶음밥",
+     "price": 10500,
+     "rec": 2
+    }
+   ],
+   "deals": []
+  },
+  "s9": {
+   "name": "망원 왕 카페",
+   "cat": "카페",
+   "area": "망원동",
+   "price": 6500,
+   "addr": "서울 마포구 포은로 70",
+   "hours": "10:00–22:00",
+   "sj": false,
+   "wait": 0,
+   "views": 0,
+   "dist": "2.8",
+   "dishes": [
+    {
+     "n": "아인슈페너",
+     "price": 6500,
+     "rec": 2
+    },
+    {
+     "n": "크로플",
+     "price": 5000,
+     "rec": 2
+    },
+    {
+     "n": "말차라떼",
+     "price": 5000,
+     "rec": 2
+    }
+   ],
+   "deals": []
+  },
+  "s13": {
+   "name": "성수 골목 미용실",
+   "cat": "뷰티",
+   "area": "성수동",
+   "price": 25000,
+   "addr": "서울 성동구 서울숲2길 18",
+   "hours": "10:00–20:00",
+   "sj": false,
+   "wait": 0,
+   "views": 0,
+   "dist": "2.6",
+   "dishes": [
+    {
+     "n": "남자 커트",
+     "price": 25000,
+     "rec": 2
+    },
+    {
+     "n": "디지털 펌",
+     "price": 20000,
+     "rec": 2
+    },
+    {
+     "n": "두피 케어",
+     "price": 20000,
+     "rec": 2
+    }
+   ],
+   "deals": []
+  },
+  "s15": {
+   "name": "망원 동네 헬스",
+   "cat": "운동",
+   "area": "망원동",
+   "price": 70000,
+   "addr": "서울 마포구 월드컵로 120",
+   "hours": "06:00–24:00",
+   "sj": false,
+   "wait": 0,
+   "views": 0,
+   "dist": "1.0",
+   "dishes": [
+    {
+     "n": "1개월 이용권",
+     "price": 70000,
+     "rec": 2
+    },
+    {
+     "n": "PT 10회",
+     "price": 56000,
+     "rec": 2
+    },
+    {
+     "n": "일일권",
+     "price": 56000,
+     "rec": 2
+    }
+   ],
+   "deals": []
+  },
+  "s10": {
+   "name": "성수 볼링 펍",
+   "cat": "놀거리",
+   "area": "성수동",
+   "price": 18000,
+   "addr": "서울 성동구 성수일로 77",
+   "hours": "14:00–02:00",
+   "sj": false,
+   "wait": 0,
+   "views": 0,
+   "dist": "0.5",
+   "dishes": [
+    {
+     "n": "볼링 1게임",
+     "price": 18000,
+     "rec": 2
+    },
+    {
+     "n": "감자튀김",
+     "price": 14500,
+     "rec": 2
+    },
+    {
+     "n": "하이볼",
+     "price": 14500,
+     "rec": 2
+    }
+   ],
+   "deals": []
+  }
+ },
+ "reviews": {
+  "r3": {
+   "shop": "s2",
+   "lv": 5,
+   "stars": 4,
+   "taste": 4,
+   "mood": 4,
+   "service": 4,
+   "spend": 9000,
+   "text": "분위기는 허름한데 맛은 확실함. 현금 결제하면 서비스 주세요.",
+   "dishes": [
+    "순대국"
+   ],
+   "tags": [
+    "양이 많아요",
+    "가성비 좋아요"
+   ],
+   "verified": false,
+   "sponsored": false,
+   "pics": 1,
+   "photos": [],
+   "likes": 1,
+   "date": "2026-12-18",
+   "reply": "찾아주셔서 감사합니다! 다음에 오시면 사이다 서비스 드릴게요.",
+   "uid": "sample",
+   "nick": "을지로토박이",
+   "col": "#3b7dd8",
+   "ts": 1797552000000
+  },
+  "r4": {
+   "shop": "s2",
+   "lv": 6,
+   "stars": 5,
+   "taste": 5,
+   "mood": 4,
+   "service": 5,
+   "spend": 10000,
+   "text": "기대보다는 평범했어요. 그래도 가격 생각하면 괜찮아요.",
+   "dishes": [
+    "머리고기"
+   ],
+   "tags": [
+    "가성비 좋아요",
+    "웨이팅 있어요"
+   ],
+   "verified": false,
+   "sponsored": false,
+   "pics": 1,
+   "photos": [],
+   "likes": 1,
+   "date": "2026-12-17",
+   "reply": "",
+   "uid": "sample",
+   "nick": "국밥충",
+   "col": "#7b4bb7",
+   "ts": 1797465600000
+  },
+  "r12": {
+   "shop": "s4",
+   "lv": 4,
+   "stars": 3,
+   "taste": 3,
+   "mood": 3,
+   "service": 3,
+   "spend": 12000,
+   "text": "줄이 길어도 기다릴 만했어요. 국물이 진하고 양이 많아요.",
+   "dishes": [
+    "차돌짬뽕"
+   ],
+   "tags": [
+    "친절해요",
+    "깨끗해요"
+   ],
+   "verified": false,
+   "sponsored": false,
+   "pics": 1,
+   "photos": [],
+   "likes": 1,
+   "date": "2026-12-16",
+   "reply": "찾아주셔서 감사합니다! 다음에 오시면 사이다 서비스 드릴게요.",
+   "uid": "sample",
+   "nick": "면요정",
+   "col": "#2e9d6a",
+   "ts": 1797379200000
+  },
+  "r13": {
+   "shop": "s4",
+   "lv": 3,
+   "stars": 4,
+   "taste": 5,
+   "mood": 3,
+   "service": 4,
+   "spend": 13000,
+   "text": "사장님이 친절하시고 반찬 리필이 자유로워요. 재방문 의사 있음.",
+   "dishes": [
+    "탕수육"
+   ],
+   "tags": [
+    "깨끗해요",
+    "재방문 의사"
+   ],
+   "verified": false,
+   "sponsored": false,
+   "pics": 1,
+   "photos": [],
+   "likes": 1,
+   "date": "2026-12-15",
+   "reply": "",
+   "uid": "sample",
+   "nick": "배고픈직장인",
+   "col": "#c98a1b",
+   "ts": 1797292800000
+  },
+  "r36": {
+   "shop": "s9",
+   "lv": 6,
+   "stars": 5,
+   "taste": 5,
+   "mood": 5,
+   "service": 5,
+   "spend": 6000,
+   "text": "회식으로 갔는데 다들 만족했어요. 예약하고 가세요.",
+   "dishes": [
+    "아인슈페너"
+   ],
+   "tags": [
+    "공부하기 좋아요",
+    "사진 잘 나와요"
+   ],
+   "verified": false,
+   "sponsored": false,
+   "pics": 1,
+   "photos": [],
+   "likes": 1,
+   "date": "2026-12-11",
+   "reply": "",
+   "uid": "sample",
+   "nick": "국밥충",
+   "col": "#7b4bb7",
+   "ts": 1796947200000
+  },
+  "r37": {
+   "shop": "s9",
+   "lv": 4,
+   "stars": 3,
+   "taste": 4,
+   "mood": 2,
+   "service": 3,
+   "spend": 7000,
+   "text": "혼밥하기 좋아요. 바 좌석이 있어서 눈치 안 보여요.",
+   "dishes": [
+    "크로플"
+   ],
+   "tags": [
+    "사진 잘 나와요",
+    "커피가 맛있어요"
+   ],
+   "verified": false,
+   "sponsored": false,
+   "pics": 1,
+   "photos": [],
+   "likes": 1,
+   "date": "2026-12-10",
+   "reply": "",
+   "uid": "sample",
+   "nick": "면요정",
+   "col": "#2e9d6a",
+   "ts": 1796860800000
+  },
+  "r39": {
+   "shop": "s10",
+   "lv": 4,
+   "stars": 3,
+   "taste": 3,
+   "mood": 3,
+   "service": 3,
+   "spend": 16000,
+   "text": "친구들이랑 시간 가는 줄 몰랐어요. 가격도 착해요.",
+   "dishes": [
+    "볼링 1게임"
+   ],
+   "tags": [
+    "친절해요",
+    "재미있어요"
+   ],
+   "verified": false,
+   "sponsored": false,
+   "pics": 1,
+   "photos": [],
+   "likes": 1,
+   "date": "2026-12-10",
+   "reply": "",
+   "uid": "sample",
+   "nick": "면요정",
+   "col": "#2e9d6a",
+   "ts": 1796860800000
+  },
+  "r40": {
+   "shop": "s10",
+   "lv": 3,
+   "stars": 4,
+   "taste": 5,
+   "mood": 3,
+   "service": 4,
+   "spend": 18000,
+   "text": "주말 저녁엔 대기가 있어요. 평일에 가세요.",
+   "dishes": [
+    "감자튀김"
+   ],
+   "tags": [
+    "재미있어요",
+    "단체로 좋아요"
+   ],
+   "verified": false,
+   "sponsored": false,
+   "pics": 1,
+   "photos": [],
+   "likes": 1,
+   "date": "2026-12-09",
+   "reply": "",
+   "uid": "sample",
+   "nick": "배고픈직장인",
+   "col": "#c98a1b",
+   "ts": 1796774400000
+  },
+  "r54": {
+   "shop": "s13",
+   "lv": 7,
+   "stars": 5,
+   "taste": 5,
+   "mood": 5,
+   "service": 5,
+   "spend": 23000,
+   "text": "원하는 스타일 사진 보여 드렸더니 거의 똑같이 해 주셨어요.",
+   "dishes": [
+    "남자 커트"
+   ],
+   "tags": [
+    "실력 좋아요",
+    "원하는 대로 해줘요"
+   ],
+   "verified": false,
+   "sponsored": false,
+   "pics": 1,
+   "photos": [],
+   "likes": 1,
+   "date": "2026-12-07",
+   "reply": "찾아주셔서 감사합니다! 다음에 오시면 사이다 서비스 드릴게요.",
+   "uid": "sample",
+   "nick": "먹보곰",
+   "col": "#e2572c",
+   "ts": 1796601600000
+  },
+  "r55": {
+   "shop": "s13",
+   "lv": 5,
+   "stars": 4,
+   "taste": 5,
+   "mood": 3,
+   "service": 4,
+   "spend": 25000,
+   "text": "상담을 길게 해 주셔서 믿음이 갔어요. 가격도 미리 다 알려 주세요.",
+   "dishes": [
+    "디지털 펌"
+   ],
+   "tags": [
+    "원하는 대로 해줘요",
+    "깨끗해요"
+   ],
+   "verified": false,
+   "sponsored": false,
+   "pics": 1,
+   "photos": [],
+   "likes": 1,
+   "date": "2026-12-06",
+   "reply": "",
+   "uid": "sample",
+   "nick": "을지로토박이",
+   "col": "#3b7dd8",
+   "ts": 1796515200000
+  },
+  "r61": {
+   "shop": "s15",
+   "lv": 6,
+   "stars": 5,
+   "taste": 5,
+   "mood": 5,
+   "service": 5,
+   "spend": 63000,
+   "text": "기구가 많고 새것이라 좋아요. 저녁 7시는 조금 붐벼요.",
+   "dishes": [
+    "1개월 이용권"
+   ],
+   "tags": [
+    "강사님이 좋아요",
+    "깨끗해요"
+   ],
+   "verified": false,
+   "sponsored": false,
+   "pics": 1,
+   "photos": [],
+   "likes": 1,
+   "date": "2026-12-05",
+   "reply": "",
+   "uid": "sample",
+   "nick": "국밥충",
+   "col": "#7b4bb7",
+   "ts": 1796428800000
+  },
+  "r62": {
+   "shop": "s15",
+   "lv": 4,
+   "stars": 3,
+   "taste": 4,
+   "mood": 2,
+   "service": 3,
+   "spend": 70000,
+   "text": "강사님이 자세를 하나하나 잡아 주세요. 체험 수업 먼저 들어 보세요.",
+   "dishes": [
+    "PT 10회"
+   ],
+   "tags": [
+    "깨끗해요",
+    "시설이 좋아요"
+   ],
+   "verified": false,
+   "sponsored": false,
+   "pics": 1,
+   "photos": [],
+   "likes": 1,
+   "date": "2026-12-04",
+   "reply": "",
+   "uid": "sample",
+   "nick": "면요정",
+   "col": "#2e9d6a",
+   "ts": 1796342400000
+  }
+ }
+}
