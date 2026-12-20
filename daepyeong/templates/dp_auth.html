@@ -4,18 +4,22 @@
 <div class="card">
 {% if mode == 'join' %}
 <h1>회원가입</h1>
-<p class="sub">닉네임과 비밀번호만 있으면 돼요. 리뷰에는 닉네임이 보여요.</p>
+<p class="sub">카카오·네이버·구글로 바로 시작하거나, 닉네임과 비밀번호로 가입할 수 있어요. 리뷰에는 닉네임만 보여요.</p>
+{% if social_list() %}<div class="soc">{% for p, name in social_list() %}<a class="sbtn {{ p }}" href="{{ url_for('social_start', p=p, next=nxt) }}">{{ name }}로 {{ '시작하기' if mode == 'join' else '로그인' }}</a>{% endfor %}<p class="sub" style="font-size:12px;text-align:center;margin:4px 0 0">계속하면 <a href="{{ url_for('terms') }}">이용약관</a>과 <a href="{{ url_for('privacy') }}">개인정보처리방침</a>에 동의하는 것으로 봐요.</p></div>
+<p class="or"><span>또는 닉네임으로</span></p>{% endif %}
 <form method="post">
 <input type="hidden" name="_csrf" value="{{ csrf() }}"><input type="hidden" name="next" value="{{ nxt }}">
 <label for="nick">닉네임</label><input type="text" id="nick" name="nick" required minlength="2" maxlength="12" autocomplete="username" placeholder="한글·영어·숫자 2~12자" value="{{ request.form.get('nick','') }}">
 <label for="pw">비밀번호</label><input type="password" id="pw" name="pw" required minlength="6" autocomplete="new-password" placeholder="6자 이상">
 <label for="pw2">비밀번호 확인</label><input type="password" id="pw2" name="pw2" required minlength="6" autocomplete="new-password">
-<label class="chk"><input type="checkbox" name="agree" value="1" required> <span>만 14세 이상이고, 닉네임·비밀번호(암호화) 저장과 리뷰 공개에 동의해요.</span></label>
+<label class="chk"><input type="checkbox" name="agree" value="1" required> <span>만 14세 이상이고, <a href="{{ url_for('terms') }}" target="_blank">이용약관</a>과 <a href="{{ url_for('privacy') }}" target="_blank">개인정보처리방침</a>에 동의해요.</span></label>
 <button class="btn">가입하고 시작하기</button>
 </form>
 <p class="alt">이미 회원이에요 · <a href="{{ url_for('login', next=nxt) }}">로그인</a></p>
 {% elif mode == 'login' %}
 <h1>로그인</h1>
+{% if social_list() %}<div class="soc">{% for p, name in social_list() %}<a class="sbtn {{ p }}" href="{{ url_for('social_start', p=p, next=nxt) }}">{{ name }}로 {{ '시작하기' if mode == 'join' else '로그인' }}</a>{% endfor %}<p class="sub" style="font-size:12px;text-align:center;margin:4px 0 0">계속하면 <a href="{{ url_for('terms') }}">이용약관</a>과 <a href="{{ url_for('privacy') }}">개인정보처리방침</a>에 동의하는 것으로 봐요.</p></div>
+<p class="or"><span>또는 닉네임으로</span></p>{% endif %}
 <form method="post">
 <input type="hidden" name="_csrf" value="{{ csrf() }}"><input type="hidden" name="next" value="{{ nxt }}">
 <label for="nick">닉네임</label><input type="text" id="nick" name="nick" required autocomplete="username" value="{{ request.form.get('nick','') }}">
@@ -33,4 +37,5 @@
 {% endif %}
 </div>
 <p class="alt"><a href="{{ url_for('home') }}">← 대중평으로</a></p>
+<style>.soc{display:grid;gap:8px;margin:16px 0 4px}.sbtn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none}.sbtn.kakao{background:#FEE500;color:#191919}.sbtn.naver{background:#03C75A;color:#fff}.sbtn.google{background:#fff;color:#1f1f1f;border:1.5px solid #dadce0}.or{display:flex;align-items:center;gap:10px;color:#9a8e83;font-size:13px;margin:16px 0 4px}.or:before,.or:after{content:"";flex:1;height:1px;background:#eee5dc}</style>
 {% endblock %}
