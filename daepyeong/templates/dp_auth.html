@@ -1,0 +1,36 @@
+{% extends 'dp_base.html' %}
+{% block title %}{{ {'join':'회원가입','login':'로그인','admin':'운영자 로그인'}[mode] }} - 대중품평{% endblock %}
+{% block body %}
+<div class="card">
+{% if mode == 'join' %}
+<h1>회원가입</h1>
+<p class="sub">닉네임과 비밀번호만 있으면 돼요. 리뷰에는 닉네임이 보여요.</p>
+<form method="post">
+<input type="hidden" name="_csrf" value="{{ csrf() }}"><input type="hidden" name="next" value="{{ nxt }}">
+<label for="nick">닉네임</label><input type="text" id="nick" name="nick" required minlength="2" maxlength="12" autocomplete="username" placeholder="한글·영어·숫자 2~12자" value="{{ request.form.get('nick','') }}">
+<label for="pw">비밀번호</label><input type="password" id="pw" name="pw" required minlength="6" autocomplete="new-password" placeholder="6자 이상">
+<label for="pw2">비밀번호 확인</label><input type="password" id="pw2" name="pw2" required minlength="6" autocomplete="new-password">
+<label class="chk"><input type="checkbox" name="agree" value="1" required> <span>만 14세 이상이고, 닉네임·비밀번호(암호화) 저장과 리뷰 공개에 동의해요.</span></label>
+<button class="btn">가입하고 시작하기</button>
+</form>
+<p class="alt">이미 회원이에요 · <a href="{{ url_for('login', next=nxt) }}">로그인</a></p>
+{% elif mode == 'login' %}
+<h1>로그인</h1>
+<form method="post">
+<input type="hidden" name="_csrf" value="{{ csrf() }}"><input type="hidden" name="next" value="{{ nxt }}">
+<label for="nick">닉네임</label><input type="text" id="nick" name="nick" required autocomplete="username" value="{{ request.form.get('nick','') }}">
+<label for="pw">비밀번호</label><input type="password" id="pw" name="pw" required autocomplete="current-password">
+<button class="btn">로그인</button>
+</form>
+<p class="alt">처음이에요 · <a href="{{ url_for('join', next=nxt) }}">회원가입</a></p>
+{% else %}
+<h1>운영자 로그인</h1>
+<form method="post">
+<input type="hidden" name="_csrf" value="{{ csrf() }}">
+<label for="pw">운영자 비밀번호</label><input type="password" id="pw" name="pw" required autocomplete="current-password">
+<button class="btn">들어가기</button>
+</form>
+{% endif %}
+</div>
+<p class="alt"><a href="{{ url_for('home') }}">← 대중품평으로</a></p>
+{% endblock %}

@@ -1,0 +1,1746 @@
+{
+ "shops": {
+  "s12": {
+   "name": "해운대 원조 돼지국밥",
+   "cat": "한식",
+   "area": "해운대",
+   "price": 10000,
+   "addr": "부산 해운대구 중동1로 9",
+   "hours": "00:00–24:00",
+   "sj": true,
+   "wait": 5,
+   "views": 2307,
+   "dist": "1.9",
+   "dishes": [
+    {
+     "n": "돼지국밥",
+     "price": 10000,
+     "rec": 71
+    },
+    {
+     "n": "수육백반",
+     "price": 8000,
+     "rec": 54
+    },
+    {
+     "n": "부추무침",
+     "price": 8000,
+     "rec": 37
+    }
+   ],
+   "deals": [
+    {
+     "id": "s12d1",
+     "title": "돼지국밥 2인 세트",
+     "price": 16000,
+     "orig": 20000,
+     "sold": 571
+    },
+    {
+     "id": "s12d2",
+     "title": "10,000원 금액권",
+     "price": 8900,
+     "orig": 10000,
+     "sold": 443
+    }
+   ],
+   "free": false
+  },
+  "s1": {
+   "name": "을지로 원조 노가리",
+   "cat": "술집",
+   "area": "을지로",
+   "price": 15000,
+   "addr": "서울 중구 을지로13길 19",
+   "hours": "16:00–24:00",
+   "sj": true,
+   "wait": 18,
+   "views": 800,
+   "dist": "0.2",
+   "dishes": [
+    {
+     "n": "노가리",
+     "price": 15000,
+     "rec": 60
+    },
+    {
+     "n": "골뱅이무침",
+     "price": 12000,
+     "rec": 43
+    },
+    {
+     "n": "생맥주",
+     "price": 12000,
+     "rec": 26
+    }
+   ],
+   "deals": [
+    {
+     "id": "s1d1",
+     "title": "노가리 2인 세트",
+     "price": 24000,
+     "orig": 30000,
+     "sold": 120
+    },
+    {
+     "id": "s1d2",
+     "title": "10,000원 금액권",
+     "price": 8900,
+     "orig": 10000,
+     "sold": 300
+    }
+   ],
+   "free": true
+  },
+  "s2": {
+   "name": "성수 할매 순대국",
+   "cat": "한식",
+   "area": "성수동",
+   "price": 10000,
+   "addr": "서울 성동구 성수이로 88",
+   "hours": "07:00–21:00",
+   "sj": true,
+   "wait": 6,
+   "views": 937,
+   "dist": "0.9",
+   "dishes": [
+    {
+     "n": "순대국",
+     "price": 10000,
+     "rec": 61
+    },
+    {
+     "n": "머리고기",
+     "price": 8000,
+     "rec": 44
+    },
+    {
+     "n": "깍두기",
+     "price": 8000,
+     "rec": 27
+    }
+   ],
+   "deals": [
+    {
+     "id": "s2d1",
+     "title": "순대국 2인 세트",
+     "price": 16000,
+     "orig": 20000,
+     "sold": 161
+    },
+    {
+     "id": "s2d2",
+     "title": "10,000원 금액권",
+     "price": 8900,
+     "orig": 10000,
+     "sold": 313
+    }
+   ],
+   "free": false
+  },
+  "s6": {
+   "name": "성수 골목 스시",
+   "cat": "일식",
+   "area": "성수동",
+   "price": 45000,
+   "addr": "서울 성동구 연무장길 12",
+   "hours": "12:00–22:00",
+   "sj": false,
+   "wait": 3,
+   "views": 1485,
+   "dist": "0.7",
+   "dishes": [
+    {
+     "n": "오마카세 런치",
+     "price": 45000,
+     "rec": 65
+    },
+    {
+     "n": "연어초밥",
+     "price": 36000,
+     "rec": 48
+    },
+    {
+     "n": "미소장국",
+     "price": 36000,
+     "rec": 31
+    }
+   ],
+   "deals": [
+    {
+     "id": "s6d1",
+     "title": "오마카세 런치 2인 세트",
+     "price": 72000,
+     "orig": 90000,
+     "sold": 325
+    },
+    {
+     "id": "s6d2",
+     "title": "10,000원 금액권",
+     "price": 8900,
+     "orig": 10000,
+     "sold": 365
+    }
+   ],
+   "free": false
+  },
+  "s10": {
+   "name": "성수 볼링 펍",
+   "cat": "놀거리",
+   "area": "성수동",
+   "price": 18000,
+   "addr": "서울 성동구 성수일로 77",
+   "hours": "14:00–02:00",
+   "sj": false,
+   "wait": 0,
+   "views": 2033,
+   "dist": "0.5",
+   "dishes": [
+    {
+     "n": "볼링 1게임",
+     "price": 18000,
+     "rec": 69
+    },
+    {
+     "n": "감자튀김",
+     "price": 14500,
+     "rec": 52
+    },
+    {
+     "n": "하이볼",
+     "price": 14500,
+     "rec": 35
+    }
+   ],
+   "deals": [
+    {
+     "id": "s10d1",
+     "title": "볼링 1게임 2인 세트",
+     "price": 28800,
+     "orig": 36000,
+     "sold": 489
+    },
+    {
+     "id": "s10d2",
+     "title": "10,000원 금액권",
+     "price": 8900,
+     "orig": 10000,
+     "sold": 417
+    }
+   ],
+   "free": true
+  },
+  "s4": {
+   "name": "연남 장군 짬뽕",
+   "cat": "중식",
+   "area": "연남동",
+   "price": 13000,
+   "addr": "서울 마포구 동교로 233",
+   "hours": "11:00–21:30",
+   "sj": true,
+   "wait": 24,
+   "views": 1211,
+   "dist": "2.3",
+   "dishes": [
+    {
+     "n": "차돌짬뽕",
+     "price": 13000,
+     "rec": 63
+    },
+    {
+     "n": "탕수육",
+     "price": 10500,
+     "rec": 46
+    },
+    {
+     "n": "볶음밥",
+     "price": 10500,
+     "rec": 29
+    }
+   ],
+   "deals": [
+    {
+     "id": "s4d1",
+     "title": "차돌짬뽕 2인 세트",
+     "price": 20800,
+     "orig": 26000,
+     "sold": 243
+    },
+    {
+     "id": "s4d2",
+     "title": "10,000원 금액권",
+     "price": 8900,
+     "orig": 10000,
+     "sold": 339
+    }
+   ],
+   "free": true
+  },
+  "s7": {
+   "name": "을지로 옛날 떡볶이",
+   "cat": "분식",
+   "area": "을지로",
+   "price": 7000,
+   "addr": "서울 중구 을지로 157",
+   "hours": "11:00–20:00",
+   "sj": false,
+   "wait": 9,
+   "views": 1622,
+   "dist": "1.4",
+   "dishes": [
+    {
+     "n": "국물떡볶이",
+     "price": 7000,
+     "rec": 66
+    },
+    {
+     "n": "순대",
+     "price": 5500,
+     "rec": 49
+    },
+    {
+     "n": "김말이",
+     "price": 5500,
+     "rec": 32
+    }
+   ],
+   "deals": [
+    {
+     "id": "s7d1",
+     "title": "국물떡볶이 2인 세트",
+     "price": 11200,
+     "orig": 14000,
+     "sold": 366
+    },
+    {
+     "id": "s7d2",
+     "title": "10,000원 금액권",
+     "price": 8900,
+     "orig": 10000,
+     "sold": 378
+    }
+   ],
+   "free": true
+  },
+  "s11": {
+   "name": "을지로 삼대째 평양냉면",
+   "cat": "한식",
+   "area": "을지로",
+   "price": 16000,
+   "addr": "서울 중구 창경궁로 62",
+   "hours": "11:00–21:00",
+   "sj": true,
+   "wait": 14,
+   "views": 2170,
+   "dist": "1.2",
+   "dishes": [
+    {
+     "n": "물냉면",
+     "price": 16000,
+     "rec": 70
+    },
+    {
+     "n": "수육",
+     "price": 13000,
+     "rec": 53
+    },
+    {
+     "n": "녹두전",
+     "price": 13000,
+     "rec": 36
+    }
+   ],
+   "deals": [
+    {
+     "id": "s11d1",
+     "title": "물냉면 2인 세트",
+     "price": 25600,
+     "orig": 32000,
+     "sold": 530
+    },
+    {
+     "id": "s11d2",
+     "title": "10,000원 금액권",
+     "price": 8900,
+     "orig": 10000,
+     "sold": 430
+    }
+   ],
+   "free": false
+  },
+  "s9": {
+   "name": "망원 왕 카페",
+   "cat": "카페",
+   "area": "망원동",
+   "price": 6500,
+   "addr": "서울 마포구 포은로 70",
+   "hours": "10:00–22:00",
+   "sj": false,
+   "wait": 0,
+   "views": 1896,
+   "dist": "2.8",
+   "dishes": [
+    {
+     "n": "아인슈페너",
+     "price": 6500,
+     "rec": 68
+    },
+    {
+     "n": "크로플",
+     "price": 5000,
+     "rec": 51
+    },
+    {
+     "n": "말차라떼",
+     "price": 5000,
+     "rec": 34
+    }
+   ],
+   "deals": [
+    {
+     "id": "s9d1",
+     "title": "아인슈페너 2인 세트",
+     "price": 10400,
+     "orig": 13000,
+     "sold": 448
+    },
+    {
+     "id": "s9d2",
+     "title": "10,000원 금액권",
+     "price": 8900,
+     "orig": 10000,
+     "sold": 404
+    }
+   ],
+   "free": false
+  },
+  "s5": {
+   "name": "해운대 시골 밀면",
+   "cat": "한식",
+   "area": "해운대",
+   "price": 11000,
+   "addr": "부산 해운대구 구남로 30",
+   "hours": "10:30–20:30",
+   "sj": false,
+   "wait": 0,
+   "views": 1348,
+   "dist": "3.0",
+   "dishes": [
+    {
+     "n": "물밀면",
+     "price": 11000,
+     "rec": 64
+    },
+    {
+     "n": "비빔밀면",
+     "price": 9000,
+     "rec": 47
+    },
+    {
+     "n": "만두",
+     "price": 9000,
+     "rec": 30
+    }
+   ],
+   "deals": [
+    {
+     "id": "s5d1",
+     "title": "물밀면 2인 세트",
+     "price": 17600,
+     "orig": 22000,
+     "sold": 284
+    },
+    {
+     "id": "s5d2",
+     "title": "10,000원 금액권",
+     "price": 8900,
+     "orig": 10000,
+     "sold": 352
+    }
+   ],
+   "free": false
+  },
+  "s3": {
+   "name": "망원 돌쇠 숯불갈비",
+   "cat": "고기",
+   "area": "망원동",
+   "price": 28000,
+   "addr": "서울 마포구 망원로 51",
+   "hours": "12:00–23:00",
+   "sj": false,
+   "wait": 11,
+   "views": 1074,
+   "dist": "1.6",
+   "dishes": [
+    {
+     "n": "돼지갈비",
+     "price": 28000,
+     "rec": 62
+    },
+    {
+     "n": "된장찌개",
+     "price": 22500,
+     "rec": 45
+    },
+    {
+     "n": "냉면",
+     "price": 22500,
+     "rec": 28
+    }
+   ],
+   "deals": [
+    {
+     "id": "s3d1",
+     "title": "돼지갈비 2인 세트",
+     "price": 44800,
+     "orig": 56000,
+     "sold": 202
+    },
+    {
+     "id": "s3d2",
+     "title": "10,000원 금액권",
+     "price": 8900,
+     "orig": 10000,
+     "sold": 326
+    }
+   ],
+   "free": false
+  },
+  "s8": {
+   "name": "연남 명동 파스타",
+   "cat": "양식",
+   "area": "연남동",
+   "price": 22000,
+   "addr": "서울 마포구 연남로 5",
+   "hours": "11:30–22:00",
+   "sj": false,
+   "wait": 2,
+   "views": 1759,
+   "dist": "2.1",
+   "dishes": [
+    {
+     "n": "봉골레",
+     "price": 22000,
+     "rec": 67
+    },
+    {
+     "n": "라구 파스타",
+     "price": 17500,
+     "rec": 50
+    },
+    {
+     "n": "티라미수",
+     "price": 17500,
+     "rec": 33
+    }
+   ],
+   "deals": [
+    {
+     "id": "s8d1",
+     "title": "봉골레 2인 세트",
+     "price": 35200,
+     "orig": 44000,
+     "sold": 407
+    },
+    {
+     "id": "s8d2",
+     "title": "10,000원 금액권",
+     "price": 8900,
+     "orig": 10000,
+     "sold": 391
+    }
+   ],
+   "free": false
+  }
+ },
+ "reviews": {
+  "r26": {
+   "shop": "s7",
+   "lv": 5,
+   "stars": 4,
+   "taste": 5,
+   "mood": 3,
+   "service": 4,
+   "spend": 7000,
+   "text": "사장님이 친절하시고 반찬 리필이 자유로워요. 재방문 의사 있음.",
+   "dishes": [
+    "순대"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 10,
+   "date": "2026-12-12",
+   "reply": "",
+   "uid": "sample",
+   "nick": "을지로토박이",
+   "col": "#3b7dd8",
+   "ts": 1797033600000
+  },
+  "r48": {
+   "shop": "s12",
+   "lv": 2,
+   "stars": 5,
+   "taste": 5,
+   "mood": 5,
+   "service": 5,
+   "spend": 9000,
+   "text": "회식으로 갔는데 다들 만족했어요. 예약하고 가세요.",
+   "dishes": [
+    "돼지국밥"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 40,
+   "date": "2026-12-08",
+   "reply": "찾아주셔서 감사합니다! 다음에 오시면 사이다 서비스 드릴게요.",
+   "uid": "sample",
+   "nick": "혼밥러",
+   "col": "#f06292",
+   "ts": 1796688000000
+  },
+  "r15": {
+   "shop": "s4",
+   "lv": 7,
+   "stars": 5,
+   "taste": 5,
+   "mood": 5,
+   "service": 5,
+   "spend": 16000,
+   "text": "기대보다는 평범했어요. 그래도 가격 생각하면 괜찮아요.",
+   "dishes": [
+    "차돌짬뽕"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 39,
+   "date": "2026-12-13",
+   "reply": "",
+   "uid": "sample",
+   "nick": "먹보곰",
+   "col": "#e2572c",
+   "ts": 1797120000000
+  },
+  "r8": {
+   "shop": "s3",
+   "lv": 4,
+   "stars": 3,
+   "taste": 4,
+   "mood": 2,
+   "service": 3,
+   "spend": 28000,
+   "text": "혼밥하기 좋아요. 바 좌석이 있어서 눈치 안 보여요.",
+   "dishes": [
+    "된장찌개"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 22,
+   "date": "2026-12-16",
+   "reply": "",
+   "uid": "sample",
+   "nick": "면요정",
+   "col": "#2e9d6a",
+   "ts": 1797379200000
+  },
+  "r16": {
+   "shop": "s4",
+   "lv": 5,
+   "stars": 4,
+   "taste": 4,
+   "mood": 3,
+   "service": 4,
+   "spend": 17000,
+   "text": "회식으로 갔는데 다들 만족했어요. 예약하고 가세요.",
+   "dishes": [
+    "탕수육"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 4,
+   "date": "2026-12-12",
+   "reply": "",
+   "uid": "sample",
+   "nick": "을지로토박이",
+   "col": "#3b7dd8",
+   "ts": 1797033600000
+  },
+  "r23": {
+   "shop": "s6",
+   "lv": 5,
+   "stars": 4,
+   "taste": 4,
+   "mood": 3,
+   "service": 4,
+   "spend": 50000,
+   "text": "줄이 길어도 기다릴 만했어요. 국물이 진하고 양이 많아요.",
+   "dishes": [
+    "미소장국"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 8,
+   "date": "2026-12-12",
+   "reply": "",
+   "uid": "sample",
+   "nick": "을지로토박이",
+   "col": "#3b7dd8",
+   "ts": 1797033600000
+  },
+  "r3": {
+   "shop": "s2",
+   "lv": 5,
+   "stars": 4,
+   "taste": 4,
+   "mood": 4,
+   "service": 4,
+   "spend": 9000,
+   "text": "분위기는 허름한데 맛은 확실함. 현금 결제하면 서비스 주세요.",
+   "dishes": [
+    "순대국"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 10,
+   "date": "2026-12-18",
+   "reply": "찾아주셔서 감사합니다! 다음에 오시면 사이다 서비스 드릴게요.",
+   "uid": "sample",
+   "nick": "을지로토박이",
+   "col": "#3b7dd8",
+   "ts": 1797552000000
+  },
+  "r10": {
+   "shop": "s3",
+   "lv": 2,
+   "stars": 5,
+   "taste": 5,
+   "mood": 5,
+   "service": 5,
+   "spend": 34000,
+   "text": "사장님이 친절하시고 반찬 리필이 자유로워요. 재방문 의사 있음.",
+   "dishes": [
+    "돼지갈비"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 32,
+   "date": "2026-12-14",
+   "reply": "",
+   "uid": "sample",
+   "nick": "혼밥러",
+   "col": "#f06292",
+   "ts": 1797206400000
+  },
+  "r52": {
+   "shop": "s12",
+   "lv": 4,
+   "stars": 3,
+   "taste": 3,
+   "mood": 2,
+   "service": 3,
+   "spend": 13000,
+   "text": "분위기는 허름한데 맛은 확실함. 현금 결제하면 서비스 주세요.",
+   "dishes": [
+    "수육백반"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 20,
+   "date": "2026-12-04",
+   "reply": "",
+   "uid": "sample",
+   "nick": "면요정",
+   "col": "#2e9d6a",
+   "ts": 1796342400000
+  },
+  "r1": {
+   "shop": "s1",
+   "lv": 5,
+   "stars": 4,
+   "taste": 5,
+   "mood": 3,
+   "service": 4,
+   "spend": 15000,
+   "text": "사장님이 친절하시고 반찬 리필이 자유로워요. 재방문 의사 있음.",
+   "dishes": [
+    "골뱅이무침"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 8,
+   "date": "2026-12-18",
+   "reply": "",
+   "uid": "sample",
+   "nick": "을지로토박이",
+   "col": "#3b7dd8",
+   "ts": 1797552000000
+  },
+  "r19": {
+   "shop": "s5",
+   "lv": 2,
+   "stars": 5,
+   "taste": 5,
+   "mood": 4,
+   "service": 5,
+   "spend": 11000,
+   "text": "기대보다는 평범했어요. 그래도 가격 생각하면 괜찮아요.",
+   "dishes": [
+    "비빔밀면"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 36,
+   "date": "2026-12-14",
+   "reply": "",
+   "uid": "sample",
+   "nick": "혼밥러",
+   "col": "#f06292",
+   "ts": 1797206400000
+  },
+  "r41": {
+   "shop": "s10",
+   "lv": 2,
+   "stars": 5,
+   "taste": 5,
+   "mood": 4,
+   "service": 5,
+   "spend": 20000,
+   "text": "분위기는 허름한데 맛은 확실함. 현금 결제하면 서비스 주세요.",
+   "dishes": [
+    "하이볼"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 36,
+   "date": "2026-12-08",
+   "reply": "",
+   "uid": "sample",
+   "nick": "혼밥러",
+   "col": "#f06292",
+   "ts": 1796688000000
+  },
+  "r20": {
+   "shop": "s5",
+   "lv": 7,
+   "stars": 5,
+   "taste": 5,
+   "mood": 4,
+   "service": 5,
+   "spend": 12000,
+   "text": "회식으로 갔는데 다들 만족했어요. 예약하고 가세요.",
+   "dishes": [
+    "만두"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 41,
+   "date": "2026-12-13",
+   "reply": "",
+   "uid": "sample",
+   "nick": "먹보곰",
+   "col": "#e2572c",
+   "ts": 1797120000000
+  },
+  "r7": {
+   "shop": "s3",
+   "lv": 6,
+   "stars": 5,
+   "taste": 5,
+   "mood": 5,
+   "service": 5,
+   "spend": 25000,
+   "text": "회식으로 갔는데 다들 만족했어요. 예약하고 가세요.",
+   "dishes": [
+    "돼지갈비"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 17,
+   "date": "2026-12-17",
+   "reply": "",
+   "uid": "sample",
+   "nick": "국밥충",
+   "col": "#7b4bb7",
+   "ts": 1797465600000
+  },
+  "r32": {
+   "shop": "s8",
+   "lv": 4,
+   "stars": 3,
+   "taste": 3,
+   "mood": 2,
+   "service": 3,
+   "spend": 24000,
+   "text": "회식으로 갔는데 다들 만족했어요. 예약하고 가세요.",
+   "dishes": [
+    "티라미수"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 22,
+   "date": "2026-12-10",
+   "reply": "",
+   "uid": "sample",
+   "nick": "면요정",
+   "col": "#2e9d6a",
+   "ts": 1796860800000
+  },
+  "r12": {
+   "shop": "s4",
+   "lv": 4,
+   "stars": 3,
+   "taste": 3,
+   "mood": 3,
+   "service": 3,
+   "spend": 12000,
+   "text": "줄이 길어도 기다릴 만했어요. 국물이 진하고 양이 많아요.",
+   "dishes": [
+    "차돌짬뽕"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 24,
+   "date": "2026-12-16",
+   "reply": "찾아주셔서 감사합니다! 다음에 오시면 사이다 서비스 드릴게요.",
+   "uid": "sample",
+   "nick": "면요정",
+   "col": "#2e9d6a",
+   "ts": 1797379200000
+  },
+  "r47": {
+   "shop": "s11",
+   "lv": 6,
+   "stars": 5,
+   "taste": 5,
+   "mood": 4,
+   "service": 5,
+   "spend": 21000,
+   "text": "줄이 길어도 기다릴 만했어요. 국물이 진하고 양이 많아요.",
+   "dishes": [
+    "수육"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 13,
+   "date": "2026-12-05",
+   "reply": "",
+   "uid": "sample",
+   "nick": "국밥충",
+   "col": "#7b4bb7",
+   "ts": 1796428800000
+  },
+  "r25": {
+   "shop": "s7",
+   "lv": 7,
+   "stars": 5,
+   "taste": 5,
+   "mood": 5,
+   "service": 5,
+   "spend": 6000,
+   "text": "줄이 길어도 기다릴 만했어요. 국물이 진하고 양이 많아요.",
+   "dishes": [
+    "국물떡볶이"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 5,
+   "date": "2026-12-13",
+   "reply": "",
+   "uid": "sample",
+   "nick": "먹보곰",
+   "col": "#e2572c",
+   "ts": 1797120000000
+  },
+  "r30": {
+   "shop": "s8",
+   "lv": 5,
+   "stars": 4,
+   "taste": 4,
+   "mood": 4,
+   "service": 4,
+   "spend": 20000,
+   "text": "분위기는 허름한데 맛은 확실함. 현금 결제하면 서비스 주세요.",
+   "dishes": [
+    "봉골레"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 12,
+   "date": "2026-12-12",
+   "reply": "",
+   "uid": "sample",
+   "nick": "을지로토박이",
+   "col": "#3b7dd8",
+   "ts": 1797033600000
+  },
+  "r28": {
+   "shop": "s7",
+   "lv": 4,
+   "stars": 3,
+   "taste": 4,
+   "mood": 3,
+   "service": 3,
+   "spend": 8000,
+   "text": "기대보다는 평범했어요. 그래도 가격 생각하면 괜찮아요.",
+   "dishes": [
+    "국물떡볶이"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 20,
+   "date": "2026-12-10",
+   "reply": "",
+   "uid": "sample",
+   "nick": "면요정",
+   "col": "#2e9d6a",
+   "ts": 1796860800000
+  },
+  "r4": {
+   "shop": "s2",
+   "lv": 6,
+   "stars": 5,
+   "taste": 5,
+   "mood": 4,
+   "service": 5,
+   "spend": 10000,
+   "text": "기대보다는 평범했어요. 그래도 가격 생각하면 괜찮아요.",
+   "dishes": [
+    "머리고기"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 15,
+   "date": "2026-12-17",
+   "reply": "",
+   "uid": "sample",
+   "nick": "국밥충",
+   "col": "#7b4bb7",
+   "ts": 1797465600000
+  },
+  "r51": {
+   "shop": "s12",
+   "lv": 6,
+   "stars": 5,
+   "taste": 5,
+   "mood": 5,
+   "service": 5,
+   "spend": 12000,
+   "text": "사장님이 친절하시고 반찬 리필이 자유로워요. 재방문 의사 있음.",
+   "dishes": [
+    "돼지국밥"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 15,
+   "date": "2026-12-05",
+   "reply": "",
+   "uid": "sample",
+   "nick": "국밥충",
+   "col": "#7b4bb7",
+   "ts": 1796428800000
+  },
+  "r40": {
+   "shop": "s10",
+   "lv": 3,
+   "stars": 4,
+   "taste": 5,
+   "mood": 3,
+   "service": 4,
+   "spend": 18000,
+   "text": "사장님이 친절하시고 반찬 리필이 자유로워요. 재방문 의사 있음.",
+   "dishes": [
+    "감자튀김"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 31,
+   "date": "2026-12-09",
+   "reply": "",
+   "uid": "sample",
+   "nick": "배고픈직장인",
+   "col": "#c98a1b",
+   "ts": 1796774400000
+  },
+  "r34": {
+   "shop": "s8",
+   "lv": 2,
+   "stars": 5,
+   "taste": 5,
+   "mood": 4,
+   "service": 5,
+   "spend": 29000,
+   "text": "줄이 길어도 기다릴 만했어요. 국물이 진하고 양이 많아요.",
+   "dishes": [
+    "라구 파스타"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 32,
+   "date": "2026-12-08",
+   "reply": "",
+   "uid": "sample",
+   "nick": "혼밥러",
+   "col": "#f06292",
+   "ts": 1796688000000
+  },
+  "r44": {
+   "shop": "s11",
+   "lv": 2,
+   "stars": 5,
+   "taste": 5,
+   "mood": 4,
+   "service": 5,
+   "spend": 16000,
+   "text": "기대보다는 평범했어요. 그래도 가격 생각하면 괜찮아요.",
+   "dishes": [
+    "수육"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 38,
+   "date": "2026-12-08",
+   "reply": "",
+   "uid": "sample",
+   "nick": "혼밥러",
+   "col": "#f06292",
+   "ts": 1796688000000
+  },
+  "r49": {
+   "shop": "s12",
+   "lv": 7,
+   "stars": 5,
+   "taste": 5,
+   "mood": 4,
+   "service": 5,
+   "spend": 10000,
+   "text": "혼밥하기 좋아요. 바 좌석이 있어서 눈치 안 보여요.",
+   "dishes": [
+    "수육백반"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 5,
+   "date": "2026-12-07",
+   "reply": "",
+   "uid": "sample",
+   "nick": "먹보곰",
+   "col": "#e2572c",
+   "ts": 1796601600000
+  },
+  "r46": {
+   "shop": "s11",
+   "lv": 5,
+   "stars": 4,
+   "taste": 5,
+   "mood": 4,
+   "service": 4,
+   "spend": 19000,
+   "text": "혼밥하기 좋아요. 바 좌석이 있어서 눈치 안 보여요.",
+   "dishes": [
+    "물냉면"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 8,
+   "date": "2026-12-06",
+   "reply": "",
+   "uid": "sample",
+   "nick": "을지로토박이",
+   "col": "#3b7dd8",
+   "ts": 1796515200000
+  },
+  "r45": {
+   "shop": "s11",
+   "lv": 7,
+   "stars": 5,
+   "taste": 5,
+   "mood": 4,
+   "service": 5,
+   "spend": 18000,
+   "text": "회식으로 갔는데 다들 만족했어요. 예약하고 가세요.",
+   "dishes": [
+    "녹두전"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 3,
+   "date": "2026-12-07",
+   "reply": "",
+   "uid": "sample",
+   "nick": "먹보곰",
+   "col": "#e2572c",
+   "ts": 1796601600000
+  },
+  "r18": {
+   "shop": "s5",
+   "lv": 3,
+   "stars": 4,
+   "taste": 4,
+   "mood": 4,
+   "service": 4,
+   "spend": 10000,
+   "text": "분위기는 허름한데 맛은 확실함. 현금 결제하면 서비스 주세요.",
+   "dishes": [
+    "물밀면"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 31,
+   "date": "2026-12-15",
+   "reply": "",
+   "uid": "sample",
+   "nick": "배고픈직장인",
+   "col": "#c98a1b",
+   "ts": 1797292800000
+  },
+  "r11": {
+   "shop": "s3",
+   "lv": 7,
+   "stars": 5,
+   "taste": 5,
+   "mood": 4,
+   "service": 5,
+   "spend": 36000,
+   "text": "분위기는 허름한데 맛은 확실함. 현금 결제하면 서비스 주세요.",
+   "dishes": [
+    "된장찌개"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 37,
+   "date": "2026-12-13",
+   "reply": "",
+   "uid": "sample",
+   "nick": "먹보곰",
+   "col": "#e2572c",
+   "ts": 1797120000000
+  },
+  "r5": {
+   "shop": "s2",
+   "lv": 4,
+   "stars": 3,
+   "taste": 3,
+   "mood": 2,
+   "service": 3,
+   "spend": 11000,
+   "text": "회식으로 갔는데 다들 만족했어요. 예약하고 가세요.",
+   "dishes": [
+    "깍두기"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 20,
+   "date": "2026-12-16",
+   "reply": "",
+   "uid": "sample",
+   "nick": "면요정",
+   "col": "#2e9d6a",
+   "ts": 1797379200000
+  },
+  "r38": {
+   "shop": "s9",
+   "lv": 3,
+   "stars": 4,
+   "taste": 4,
+   "mood": 3,
+   "service": 4,
+   "spend": 7000,
+   "text": "줄이 길어도 기다릴 만했어요. 국물이 진하고 양이 많아요.",
+   "dishes": [
+    "말차라떼"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 29,
+   "date": "2026-12-09",
+   "reply": "",
+   "uid": "sample",
+   "nick": "배고픈직장인",
+   "col": "#c98a1b",
+   "ts": 1796774400000
+  },
+  "r27": {
+   "shop": "s7",
+   "lv": 6,
+   "stars": 5,
+   "taste": 5,
+   "mood": 4,
+   "service": 5,
+   "spend": 8000,
+   "text": "분위기는 허름한데 맛은 확실함. 현금 결제하면 서비스 주세요.",
+   "dishes": [
+    "김말이"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 15,
+   "date": "2026-12-11",
+   "reply": "",
+   "uid": "sample",
+   "nick": "국밥충",
+   "col": "#7b4bb7",
+   "ts": 1796947200000
+  },
+  "r33": {
+   "shop": "s8",
+   "lv": 3,
+   "stars": 4,
+   "taste": 5,
+   "mood": 4,
+   "service": 4,
+   "spend": 26000,
+   "text": "혼밥하기 좋아요. 바 좌석이 있어서 눈치 안 보여요.",
+   "dishes": [
+    "봉골레"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 27,
+   "date": "2026-12-09",
+   "reply": "",
+   "uid": "sample",
+   "nick": "배고픈직장인",
+   "col": "#c98a1b",
+   "ts": 1796774400000
+  },
+  "r21": {
+   "shop": "s6",
+   "lv": 2,
+   "stars": 5,
+   "taste": 5,
+   "mood": 5,
+   "service": 5,
+   "spend": 41000,
+   "text": "회식으로 갔는데 다들 만족했어요. 예약하고 가세요.",
+   "dishes": [
+    "오마카세 런치"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 38,
+   "date": "2026-12-14",
+   "reply": "",
+   "uid": "sample",
+   "nick": "혼밥러",
+   "col": "#f06292",
+   "ts": 1797206400000
+  },
+  "r42": {
+   "shop": "s10",
+   "lv": 7,
+   "stars": 5,
+   "taste": 5,
+   "mood": 5,
+   "service": 5,
+   "spend": 22000,
+   "text": "기대보다는 평범했어요. 그래도 가격 생각하면 괜찮아요.",
+   "dishes": [
+    "볼링 1게임"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 41,
+   "date": "2026-12-07",
+   "reply": "",
+   "uid": "sample",
+   "nick": "먹보곰",
+   "col": "#e2572c",
+   "ts": 1796601600000
+  },
+  "r13": {
+   "shop": "s4",
+   "lv": 3,
+   "stars": 4,
+   "taste": 5,
+   "mood": 3,
+   "service": 4,
+   "spend": 13000,
+   "text": "사장님이 친절하시고 반찬 리필이 자유로워요. 재방문 의사 있음.",
+   "dishes": [
+    "탕수육"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 29,
+   "date": "2026-12-15",
+   "reply": "",
+   "uid": "sample",
+   "nick": "배고픈직장인",
+   "col": "#c98a1b",
+   "ts": 1797292800000
+  },
+  "r14": {
+   "shop": "s4",
+   "lv": 2,
+   "stars": 5,
+   "taste": 5,
+   "mood": 4,
+   "service": 5,
+   "spend": 14000,
+   "text": "분위기는 허름한데 맛은 확실함. 현금 결제하면 서비스 주세요.",
+   "dishes": [
+    "볶음밥"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 34,
+   "date": "2026-12-14",
+   "reply": "",
+   "uid": "sample",
+   "nick": "혼밥러",
+   "col": "#f06292",
+   "ts": 1797206400000
+  },
+  "r24": {
+   "shop": "s6",
+   "lv": 6,
+   "stars": 5,
+   "taste": 5,
+   "mood": 5,
+   "service": 5,
+   "spend": 54000,
+   "text": "사장님이 친절하시고 반찬 리필이 자유로워요. 재방문 의사 있음.",
+   "dishes": [
+    "오마카세 런치"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 13,
+   "date": "2026-12-11",
+   "reply": "",
+   "uid": "sample",
+   "nick": "국밥충",
+   "col": "#7b4bb7",
+   "ts": 1796947200000
+  },
+  "r35": {
+   "shop": "s8",
+   "lv": 7,
+   "stars": 5,
+   "taste": 5,
+   "mood": 4,
+   "service": 5,
+   "spend": 31000,
+   "text": "사장님이 친절하시고 반찬 리필이 자유로워요. 재방문 의사 있음.",
+   "dishes": [
+    "티라미수"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 37,
+   "date": "2026-12-07",
+   "reply": "",
+   "uid": "sample",
+   "nick": "먹보곰",
+   "col": "#e2572c",
+   "ts": 1796601600000
+  },
+  "r17": {
+   "shop": "s4",
+   "lv": 6,
+   "stars": 5,
+   "taste": 5,
+   "mood": 4,
+   "service": 5,
+   "spend": 18000,
+   "text": "혼밥하기 좋아요. 바 좌석이 있어서 눈치 안 보여요.",
+   "dishes": [
+    "볶음밥"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 9,
+   "date": "2026-12-11",
+   "reply": "",
+   "uid": "sample",
+   "nick": "국밥충",
+   "col": "#7b4bb7",
+   "ts": 1796947200000
+  },
+  "r36": {
+   "shop": "s9",
+   "lv": 6,
+   "stars": 5,
+   "taste": 5,
+   "mood": 5,
+   "service": 5,
+   "spend": 6000,
+   "text": "회식으로 갔는데 다들 만족했어요. 예약하고 가세요.",
+   "dishes": [
+    "아인슈페너"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 19,
+   "date": "2026-12-11",
+   "reply": "",
+   "uid": "sample",
+   "nick": "국밥충",
+   "col": "#7b4bb7",
+   "ts": 1796947200000
+  },
+  "r53": {
+   "shop": "s12",
+   "lv": 3,
+   "stars": 4,
+   "taste": 5,
+   "mood": 3,
+   "service": 4,
+   "spend": 14000,
+   "text": "기대보다는 평범했어요. 그래도 가격 생각하면 괜찮아요.",
+   "dishes": [
+    "부추무침"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 25,
+   "date": "2026-12-03",
+   "reply": "",
+   "uid": "sample",
+   "nick": "배고픈직장인",
+   "col": "#c98a1b",
+   "ts": 1796256000000
+  },
+  "r39": {
+   "shop": "s10",
+   "lv": 4,
+   "stars": 3,
+   "taste": 3,
+   "mood": 3,
+   "service": 3,
+   "spend": 16000,
+   "text": "줄이 길어도 기다릴 만했어요. 국물이 진하고 양이 많아요.",
+   "dishes": [
+    "볼링 1게임"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 26,
+   "date": "2026-12-10",
+   "reply": "",
+   "uid": "sample",
+   "nick": "면요정",
+   "col": "#2e9d6a",
+   "ts": 1796860800000
+  },
+  "r50": {
+   "shop": "s12",
+   "lv": 5,
+   "stars": 4,
+   "taste": 4,
+   "mood": 3,
+   "service": 4,
+   "spend": 11000,
+   "text": "줄이 길어도 기다릴 만했어요. 국물이 진하고 양이 많아요.",
+   "dishes": [
+    "부추무침"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 10,
+   "date": "2026-12-06",
+   "reply": "",
+   "uid": "sample",
+   "nick": "을지로토박이",
+   "col": "#3b7dd8",
+   "ts": 1796515200000
+  },
+  "r0": {
+   "shop": "s1",
+   "lv": 7,
+   "stars": 5,
+   "taste": 5,
+   "mood": 5,
+   "service": 5,
+   "spend": 14000,
+   "text": "줄이 길어도 기다릴 만했어요. 국물이 진하고 양이 많아요.",
+   "dishes": [
+    "노가리"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 3,
+   "date": "2026-12-19",
+   "reply": "찾아주셔서 감사합니다! 다음에 오시면 사이다 서비스 드릴게요.",
+   "uid": "sample",
+   "nick": "먹보곰",
+   "col": "#e2572c",
+   "ts": 1797638400000
+  },
+  "r31": {
+   "shop": "s8",
+   "lv": 6,
+   "stars": 5,
+   "taste": 5,
+   "mood": 4,
+   "service": 5,
+   "spend": 22000,
+   "text": "기대보다는 평범했어요. 그래도 가격 생각하면 괜찮아요.",
+   "dishes": [
+    "라구 파스타"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 17,
+   "date": "2026-12-11",
+   "reply": "",
+   "uid": "sample",
+   "nick": "국밥충",
+   "col": "#7b4bb7",
+   "ts": 1796947200000
+  },
+  "r29": {
+   "shop": "s7",
+   "lv": 3,
+   "stars": 4,
+   "taste": 4,
+   "mood": 3,
+   "service": 4,
+   "spend": 9000,
+   "text": "회식으로 갔는데 다들 만족했어요. 예약하고 가세요.",
+   "dishes": [
+    "순대"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 25,
+   "date": "2026-12-09",
+   "reply": "",
+   "uid": "sample",
+   "nick": "배고픈직장인",
+   "col": "#c98a1b",
+   "ts": 1796774400000
+  },
+  "r2": {
+   "shop": "s1",
+   "lv": 6,
+   "stars": 5,
+   "taste": 5,
+   "mood": 4,
+   "service": 5,
+   "spend": 17000,
+   "text": "분위기는 허름한데 맛은 확실함. 현금 결제하면 서비스 주세요.",
+   "dishes": [
+    "생맥주"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 13,
+   "date": "2026-12-17",
+   "reply": "",
+   "uid": "sample",
+   "nick": "국밥충",
+   "col": "#7b4bb7",
+   "ts": 1797465600000
+  },
+  "r43": {
+   "shop": "s11",
+   "lv": 3,
+   "stars": 4,
+   "taste": 4,
+   "mood": 4,
+   "service": 4,
+   "spend": 14000,
+   "text": "분위기는 허름한데 맛은 확실함. 현금 결제하면 서비스 주세요.",
+   "dishes": [
+    "물냉면"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 33,
+   "date": "2026-12-09",
+   "reply": "찾아주셔서 감사합니다! 다음에 오시면 사이다 서비스 드릴게요.",
+   "uid": "sample",
+   "nick": "배고픈직장인",
+   "col": "#c98a1b",
+   "ts": 1796774400000
+  },
+  "r9": {
+   "shop": "s3",
+   "lv": 3,
+   "stars": 4,
+   "taste": 4,
+   "mood": 3,
+   "service": 4,
+   "spend": 31000,
+   "text": "줄이 길어도 기다릴 만했어요. 국물이 진하고 양이 많아요.",
+   "dishes": [
+    "냉면"
+   ],
+   "pics": 1,
+   "photos": [],
+   "likes": 27,
+   "date": "2026-12-15",
+   "reply": "",
+   "uid": "sample",
+   "nick": "배고픈직장인",
+   "col": "#c98a1b",
+   "ts": 1797292800000
+  },
+  "r22": {
+   "shop": "s6",
+   "lv": 7,
+   "stars": 5,
+   "taste": 5,
+   "mood": 4,
+   "service": 5,
+   "spend": 45000,
+   "text": "혼밥하기 좋아요. 바 좌석이 있어서 눈치 안 보여요.",
+   "dishes": [
+    "연어초밥"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 3,
+   "date": "2026-12-13",
+   "reply": "",
+   "uid": "sample",
+   "nick": "먹보곰",
+   "col": "#e2572c",
+   "ts": 1797120000000
+  },
+  "r37": {
+   "shop": "s9",
+   "lv": 4,
+   "stars": 3,
+   "taste": 4,
+   "mood": 2,
+   "service": 3,
+   "spend": 7000,
+   "text": "혼밥하기 좋아요. 바 좌석이 있어서 눈치 안 보여요.",
+   "dishes": [
+    "크로플"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 24,
+   "date": "2026-12-10",
+   "reply": "",
+   "uid": "sample",
+   "nick": "면요정",
+   "col": "#2e9d6a",
+   "ts": 1796860800000
+  },
+  "r6": {
+   "shop": "s2",
+   "lv": 3,
+   "stars": 4,
+   "taste": 5,
+   "mood": 4,
+   "service": 4,
+   "spend": 12000,
+   "text": "혼밥하기 좋아요. 바 좌석이 있어서 눈치 안 보여요.",
+   "dishes": [
+    "순대국"
+   ],
+   "pics": 2,
+   "photos": [],
+   "likes": 25,
+   "date": "2026-12-15",
+   "reply": "",
+   "uid": "sample",
+   "nick": "배고픈직장인",
+   "col": "#c98a1b",
+   "ts": 1797292800000
+  }
+ }
+}

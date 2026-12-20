@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}대중품평{% endblock %}</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f2ed;color:#1d1714;font:16px/1.55 "Noto Sans KR",system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:{% block width %}420px{% endblock %};margin:0 auto;padding:28px 18px 60px}
+.logo{display:block;text-align:center;font:44px "Black Han Sans",sans-serif;color:#FFD21F;-webkit-text-stroke:2px #1d1714;paint-order:stroke fill;text-shadow:3px 3px 0 #1d1714;text-decoration:none;margin:10px 0 22px;letter-spacing:1px}
+.card{background:#fff;border:1px solid #ebe4dc;border-radius:16px;padding:20px}
+h1{font-size:20px;margin:0 0 14px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+input[type=text],input[type=password]{width:100%;font:inherit;padding:12px 14px;border:1px solid #d9d0c6;border-radius:10px;background:#fff}
+input:focus{outline:2px solid #FFD21F;border-color:#1d1714}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:14px;margin-top:14px}
+.btn{display:block;width:100%;margin-top:18px;font:inherit;font-weight:700;padding:13px;border-radius:12px;border:2px solid #1d1714;background:#FFD21F;color:#1d1714;cursor:pointer}
+.btn.s{display:inline-block;width:auto;margin:0;padding:6px 12px;font-size:13px;border-width:1px}
+.btn.g{background:#fff}
+.msg{background:#fff4c2;border:1px solid #f0d060;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.sub{color:#6f6259;font-size:14px}
+.alt{text-align:center;margin-top:16px;font-size:14px}
+</style>{% block head %}{% endblock %}</head><body><div class="wrap">
+<a class="logo" href="{{ url_for('home') }}">대중품평</a>
+{% for m in get_flashed_messages() %}<div class="msg" role="status">{{ m }}</div>{% endfor %}
+{% block body %}{% endblock %}
+</div></body></html>

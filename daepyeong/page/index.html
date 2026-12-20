@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대중품평 - 대중이 매긴 별점, 우리 동네 진짜 맛집</title>
+<meta name="description" content="대중품평은 동네 맛집을 찾고 별점 리뷰를 남기는 맛집 평가 서비스예요. 대중이 매긴 별점으로 진짜 맛집을 찾아보세요.">
+<meta property="og:title" content="대중품평">
+<meta property="og:description" content="대중이 매긴 별점, 우리 동네 진짜 맛집">
+<meta property="og:image" content="%%B%%/static/og.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFD21F">
+<link rel="icon" href="%%B%%/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="%%B%%/static/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="%%B%%/static/apple-touch-icon.png">
+<link rel="manifest" href="%%B%%/manifest.webmanifest">
+<!--DP_BOOT-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f2ed,#14110f);--card:light-dark(#fff,#211c19);--ink:light-dark(#1d1714,#f3ece6);--sub:light-dark(#6f6259,#b3a69c);--line:light-dark(#ebe4dc,#352d28);--red:#ffd21f;--redk:light-dark(#a86b00,#ffd21f);--yel:#ffd43b;--soft:light-dark(#fff6d1,#3a3016)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wm{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;letter-spacing:.02em}
+.j{font-family:"Jua","Noto Sans KR",sans-serif}
+#app{max-width:760px;margin:0 auto;min-height:100%;padding-bottom:84px;background:var(--bg)}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px}
+.top{display:flex;align-items:center;gap:10px}
+.logo{white-space:nowrap;text-decoration:none;display:flex;align-items:center;gap:8px;font-size:26px;line-height:1;color:var(--ink)}
+.logo svg{width:36px;height:36px;flex:none}.logo .wmk{width:150px;height:40px}
+.area{margin-left:auto;width:auto;max-width:9em;border:1px solid var(--line);border-radius:22px;padding:0 12px;height:40px;background:var(--card);font-size:15px}
+.search{display:flex;gap:8px;margin-top:10px}
+.search input{flex:1;height:44px;border-radius:12px;border:2px solid #1d1714;padding:0 14px;background:var(--card);font-size:16px}
+.search button{background:var(--red);color:#1d1714;border-radius:12px;padding:0 18px;font-weight:700}
+main{padding:14px 16px}
+h2{font:700 22px/1.2 "Noto Sans KR",sans-serif;margin:22px 0 10px}
+h3{margin:0;font-size:17px}
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;background:var(--card);border-radius:16px;padding:12px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;border-radius:12px;padding:6px 0}
+.cat svg{width:42px;height:42px}
+.cat.on{background:var(--soft);color:var(--redk);font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:0 14px;min-height:38px;font-size:14px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;gap:10px}
+.shop{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;background:var(--card);border-radius:16px;padding:10px;text-align:left;width:100%}
+.shop .ph{width:104px;height:104px;border-radius:12px;overflow:hidden}
+.ph svg{width:100%;height:100%;display:block}
+.meta{font-size:14px;color:var(--sub)}
+.stars{color:#f5a300;letter-spacing:1px;font-size:15px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:4px;vertical-align:2px}
+.b-sj{background:#2a1a12;color:#e9b949}
+.b-deal{background:var(--soft);color:var(--redk)}
+.b-q{background:#fff4c2;color:#6b4e00}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.deals{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.deal{flex:none;width:220px;scroll-snap-align:start;background:var(--card);border-radius:16px;overflow:hidden;text-align:left;padding:0}
+.deal .ph{height:110px}
+.deal div.t{padding:10px 12px}
+.price{color:var(--redk);font-weight:700;font-size:18px}
+.orig{text-decoration:line-through;color:var(--sub);font-size:13px;margin-left:6px}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0)}
+nav.tabs div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:760px}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--sub);padding:6px 0;min-height:60px}
+nav.tabs button svg{width:24px;height:24px}
+nav.tabs button.on{color:var(--redk);font-weight:700}
+.hero{position:relative;height:210px;border-radius:0 0 20px 20px;overflow:hidden;margin:-14px -16px 0}
+.hero svg{width:100%;height:100%}
+.back{position:absolute;left:12px;top:12px;background:#000a;color:#fff;border-radius:22px;padding:0 14px}
+.panel{background:var(--card);border-radius:16px;padding:14px;margin-top:10px}
+.big{font:700 34px/1 "Noto Sans KR",sans-serif}
+.sub3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.sub3 div{background:var(--bg);border-radius:10px;padding:8px;text-align:center;font-size:13px;color:var(--sub)}
+.sub3 b{display:block;color:var(--ink);font-size:18px}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.act{background:var(--card);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;padding:10px 0;gap:4px}
+.act svg{width:26px;height:26px;color:var(--redk)}
+.act.on{background:var(--soft);color:var(--redk);font-weight:700}
+.btn{white-space:nowrap;flex:none;background:var(--red);color:#1d1714;border-radius:12px;padding:0 18px;font-weight:700}
+.btn.g{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn.full{width:100%}
+.dish{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.dish:first-of-type{border-top:0}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:#f5a300}
+.rv{border-top:1px solid var(--line);padding:12px 0}
+.rv:first-child{border-top:0}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.lv{font-size:11px;font-weight:700;background:var(--yel);color:#3b2316;border-radius:5px;padding:0 5px}
+.pics{display:flex;gap:6px;margin-top:8px;overflow-x:auto}
+.pics .ph,.pics img{width:80px;height:80px;border-radius:10px;flex:none;object-fit:cover;overflow:hidden}
+.reply{background:var(--bg);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14px}
+.like{font-size:14px;color:var(--sub);min-height:36px;padding:0 6px}
+.like.on{color:var(--redk);font-weight:700}
+.rank{display:grid;grid-template-columns:44px 72px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:10px;text-align:left;width:100%}
+.rank .n{font:700 28px/1 "Noto Sans KR",sans-serif;color:var(--redk);text-align:center}
+.rank .ph{width:72px;height:72px;border-radius:10px;overflow:hidden}
+.plaque{background:#2a1a12;color:#e9b949;border:5px solid #e9b949;border-radius:12px;padding:14px;text-align:center}
+.plaque .wm{font-size:34px;line-height:1.1}
+.feed{columns:2;column-gap:10px}
+.note{break-inside:avoid;background:var(--card);border-radius:14px;overflow:hidden;margin-bottom:10px;text-align:left;width:100%;padding:0;display:block}
+.note .ph{height:150px}
+.note .t{padding:8px 10px;font-size:14px}
+.me{background:var(--red);color:#1d1714;border-radius:18px;padding:18px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.me .av{width:64px;height:64px;font-size:26px;background:#1d1714;color:var(--red)}
+.prog{height:10px;background:#0002;border-radius:5px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:#1d1714}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.grid4 button{background:var(--card);border-radius:14px;padding:10px 0;font-size:13px;display:flex;flex-direction:column;align-items:center}
+.grid4 b{font-size:20px;color:var(--redk)}
+.stampboard{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.stamp{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-size:12px;color:var(--sub);text-align:center;line-height:1.1;padding:4px}
+.stamp.on{border:3px solid var(--red);color:var(--redk);font-family:"Jua",sans-serif;font-size:13px;transform:rotate(-8deg);background:var(--soft)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.qr{width:120px;height:120px;margin:10px auto;display:block}
+.empty{color:var(--sub);text-align:center;padding:18px 0;font-size:15px}
+.sheet{position:fixed;inset:0;z-index:20;background:#0008;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet>div{background:var(--card);width:100%;max-width:760px;max-height:90%;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px 24px}
+.sheet h3{font:700 20px "Noto Sans KR",sans-serif;margin-bottom:10px}
+label{display:block;font-size:14px;color:var(--sub);margin:12px 0 4px}
+input[type=text],input[type=number],input[type=date],input[type=time],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;font-size:16px;min-height:44px}
+textarea{min-height:110px;resize:vertical}
+.starpick{display:flex;gap:2px}
+.starpick button{font-size:28px;color:var(--line);min-width:40px;padding:0}
+.starpick button.on{color:var(--red)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:22px;z-index:30;font-size:15px;max-width:90%}
+.toast[hidden]{display:none}
+.note-s{font-size:13px;color:var(--sub);margin:6px 0 0}
+.seg{display:flex;background:var(--card);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;border-radius:9px;font-size:14px;min-height:40px}
+.seg button.on{background:var(--red);color:#1d1714;font-weight:700}
+.hero2{background:#fff7d6;border-radius:20px;padding:22px 16px 16px;text-align:center;margin-bottom:14px}
+:root[data-theme=dark] .hero2{background:#2a2410}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero2{background:#2a2410}}
+.hero2 img{width:min(100%,520px);display:block;margin:0 auto}.hero2 p{margin:8px 0 10px;font-weight:700;font-size:17px}
+.herostat{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;color:var(--sub);font-size:14px}.herostat b{color:var(--ink);font-size:20px;margin-right:3px}
+@media(min-width:900px){
+ #app{max-width:1240px;padding:0 24px 40px 244px}
+ header{margin:0 -24px 0 -244px;padding:12px 24px 12px 244px}
+ .search{max-width:640px}
+ nav.tabs{top:0;bottom:0;right:auto;width:220px;border-top:0;border-right:1px solid var(--line);align-items:flex-start;padding-top:84px}
+ nav.tabs div{grid-template-columns:1fr;gap:4px;padding:0 12px}
+ nav.tabs button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:16px;padding:0 14px;min-height:48px;border-radius:12px}
+ nav.tabs button.on{background:var(--soft)}
+ main{padding:20px 0}
+ .list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cats{grid-template-columns:repeat(10,minmax(0,1fr))}
+ .feed{columns:3}
+ .hero2{padding:40px 24px 28px}.hero2 p{font-size:20px}
+ .hero{height:300px;margin:0;border-radius:20px}
+ .sheet{align-items:center}.sheet>div{border-radius:20px;max-width:620px}
+ .toast{bottom:32px}
+}
+@media(min-width:1280px){.list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:no-preference){.shop,.deal,.note,.rank{transition:transform .12s}.shop:active,.deal:active,.note:active,.rank:active{transform:scale(.98)}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <div class="top">
+    <a class="logo" href="#home" aria-label="대중품평 홈"><svg class="wmk" viewBox="40 40 920 240" aria-hidden="true"><path d="M247.54500000000002 60.19999999999999H288.485V235.0H247.54500000000002V163.7H240.41500000000002V232.7H199.47500000000002V60.19999999999999H240.41500000000002V129.2H247.54500000000002ZM161.29500000000002 97.0V191.3H191.19500000000002V225.8H118.28500000000001V62.5H186.82500000000002V97.0Z M324.38500000000005 101.6Q342.555 101.6 354.4 99.41499999999999Q366.245 97.22999999999999 373.605 90.56H326.685V62.95999999999998H483.08500000000004V90.56H436.165Q443.52500000000003 97.22999999999999 455.37 99.41499999999999Q467.21500000000003 101.6 485.385 101.6L480.785 126.89999999999999Q455.255 126.89999999999999 436.28000000000003 123.10499999999999Q417.30500000000006 119.30999999999999 404.88500000000005 110.57Q392.46500000000003 119.30999999999999 373.49 123.10499999999999Q354.51500000000004 126.89999999999999 328.985 126.89999999999999ZM426.505 162.55V170.14H446.975Q463.07500000000005 170.14 473.08000000000004 178.88Q483.08500000000004 187.62 483.08500000000004 202.57Q483.08500000000004 217.52 473.08000000000004 226.26Q463.07500000000005 235.0 446.975 235.0H362.795Q346.69500000000005 235.0 336.69000000000005 226.26Q326.685 217.52 326.685 202.57Q326.685 187.62 336.69000000000005 178.88Q346.69500000000005 170.14 362.795 170.14H383.26500000000004V162.55H322.08500000000004V134.95H487.45500000000004V162.55ZM439.845 202.57Q439.845 200.73 438.58000000000004 199.46499999999997Q437.31500000000005 198.2 435.475 198.2H374.295Q372.45500000000004 198.2 371.19000000000005 199.46499999999997Q369.925 200.73 369.925 202.57Q369.925 204.41 371.19000000000005 205.675Q372.45500000000004 206.94 374.295 206.94H435.475Q437.31500000000005 206.94 438.58000000000004 205.675Q439.845 204.41 439.845 202.57Z M682.0550000000001 99.29999999999998V127.82H525.655V99.29999999999998H547.505L546.125 90.56H525.655V62.03999999999999H682.0550000000001V90.56H661.355L660.205 99.29999999999998ZM616.965 99.29999999999998 618.115 90.56H589.365L590.745 99.29999999999998ZM686.655 163.24H625.475V171.06H682.0550000000001V235.0H525.655V171.06H582.235V163.24H521.055V135.64H686.655ZM639.045 207.4V198.66H568.665V207.4Z M838.705 60.19999999999999V73.76999999999998H822.605V103.66999999999999H838.705V113.55999999999999H822.605V143.45999999999998H838.705V157.26H881.715V60.19999999999999ZM815.475 92.16999999999999V62.03999999999999H720.255V92.16999999999999ZM720.255 156.57H815.475V126.67H807.885L809.0350000000001 100.68H773.615L772.465 126.67H763.2650000000001L762.115 100.68H726.695L727.845 126.67H720.255ZM881.715 199.57999999999998Q881.715 184.17 871.48 174.165Q861.2450000000001 164.16 845.605 164.16H761.4250000000001Q745.7850000000001 164.16 735.5500000000001 174.165Q725.315 184.17 725.315 199.57999999999998Q725.315 214.99 735.5500000000001 224.995Q745.7850000000001 235.0 761.4250000000001 235.0H845.605Q861.2450000000001 235.0 871.48 224.995Q881.715 214.99 881.715 199.57999999999998ZM834.105 195.21Q835.945 195.21 837.21 196.47500000000002Q838.475 197.74 838.475 199.57999999999998Q838.475 201.42000000000002 837.21 202.685Q835.945 203.95 834.105 203.95H772.9250000000001Q771.085 203.95 769.82 202.685Q768.5550000000001 201.42000000000002 768.5550000000001 199.57999999999998Q768.5550000000001 197.74 769.82 196.47500000000002Q771.085 195.21 772.9250000000001 195.21Z" fill="#1B1414" stroke="#1B1414" stroke-width="46" stroke-linejoin="round" paint-order="stroke" transform="translate(14,14)"/><path d="M247.54500000000002 60.19999999999999H288.485V235.0H247.54500000000002V163.7H240.41500000000002V232.7H199.47500000000002V60.19999999999999H240.41500000000002V129.2H247.54500000000002ZM161.29500000000002 97.0V191.3H191.19500000000002V225.8H118.28500000000001V62.5H186.82500000000002V97.0Z M324.38500000000005 101.6Q342.555 101.6 354.4 99.41499999999999Q366.245 97.22999999999999 373.605 90.56H326.685V62.95999999999998H483.08500000000004V90.56H436.165Q443.52500000000003 97.22999999999999 455.37 99.41499999999999Q467.21500000000003 101.6 485.385 101.6L480.785 126.89999999999999Q455.255 126.89999999999999 436.28000000000003 123.10499999999999Q417.30500000000006 119.30999999999999 404.88500000000005 110.57Q392.46500000000003 119.30999999999999 373.49 123.10499999999999Q354.51500000000004 126.89999999999999 328.985 126.89999999999999ZM426.505 162.55V170.14H446.975Q463.07500000000005 170.14 473.08000000000004 178.88Q483.08500000000004 187.62 483.08500000000004 202.57Q483.08500000000004 217.52 473.08000000000004 226.26Q463.07500000000005 235.0 446.975 235.0H362.795Q346.69500000000005 235.0 336.69000000000005 226.26Q326.685 217.52 326.685 202.57Q326.685 187.62 336.69000000000005 178.88Q346.69500000000005 170.14 362.795 170.14H383.26500000000004V162.55H322.08500000000004V134.95H487.45500000000004V162.55ZM439.845 202.57Q439.845 200.73 438.58000000000004 199.46499999999997Q437.31500000000005 198.2 435.475 198.2H374.295Q372.45500000000004 198.2 371.19000000000005 199.46499999999997Q369.925 200.73 369.925 202.57Q369.925 204.41 371.19000000000005 205.675Q372.45500000000004 206.94 374.295 206.94H435.475Q437.31500000000005 206.94 438.58000000000004 205.675Q439.845 204.41 439.845 202.57Z M682.0550000000001 99.29999999999998V127.82H525.655V99.29999999999998H547.505L546.125 90.56H525.655V62.03999999999999H682.0550000000001V90.56H661.355L660.205 99.29999999999998ZM616.965 99.29999999999998 618.115 90.56H589.365L590.745 99.29999999999998ZM686.655 163.24H625.475V171.06H682.0550000000001V235.0H525.655V171.06H582.235V163.24H521.055V135.64H686.655ZM639.045 207.4V198.66H568.665V207.4Z M838.705 60.19999999999999V73.76999999999998H822.605V103.66999999999999H838.705V113.55999999999999H822.605V143.45999999999998H838.705V157.26H881.715V60.19999999999999ZM815.475 92.16999999999999V62.03999999999999H720.255V92.16999999999999ZM720.255 156.57H815.475V126.67H807.885L809.0350000000001 100.68H773.615L772.465 126.67H763.2650000000001L762.115 100.68H726.695L727.845 126.67H720.255ZM881.715 199.57999999999998Q881.715 184.17 871.48 174.165Q861.2450000000001 164.16 845.605 164.16H761.4250000000001Q745.7850000000001 164.16 735.5500000000001 174.165Q725.315 184.17 725.315 199.57999999999998Q725.315 214.99 735.5500000000001 224.995Q745.7850000000001 235.0 761.4250000000001 235.0H845.605Q861.2450000000001 235.0 871.48 224.995Q881.715 214.99 881.715 199.57999999999998ZM834.105 195.21Q835.945 195.21 837.21 196.47500000000002Q838.475 197.74 838.475 199.57999999999998Q838.475 201.42000000000002 837.21 202.685Q835.945 203.95 834.105 203.95H772.9250000000001Q771.085 203.95 769.82 202.685Q768.5550000000001 201.42000000000002 768.5550000000001 199.57999999999998Q768.5550000000001 197.74 769.82 196.47500000000002Q771.085 195.21 772.9250000000001 195.21Z" fill="#E8231B" stroke="#1B1414" stroke-width="46" stroke-linejoin="round" paint-order="stroke" /><path d="M247.54500000000002 60.19999999999999H288.485V235.0H247.54500000000002V163.7H240.41500000000002V232.7H199.47500000000002V60.19999999999999H240.41500000000002V129.2H247.54500000000002ZM161.29500000000002 97.0V191.3H191.19500000000002V225.8H118.28500000000001V62.5H186.82500000000002V97.0Z M324.38500000000005 101.6Q342.555 101.6 354.4 99.41499999999999Q366.245 97.22999999999999 373.605 90.56H326.685V62.95999999999998H483.08500000000004V90.56H436.165Q443.52500000000003 97.22999999999999 455.37 99.41499999999999Q467.21500000000003 101.6 485.385 101.6L480.785 126.89999999999999Q455.255 126.89999999999999 436.28000000000003 123.10499999999999Q417.30500000000006 119.30999999999999 404.88500000000005 110.57Q392.46500000000003 119.30999999999999 373.49 123.10499999999999Q354.51500000000004 126.89999999999999 328.985 126.89999999999999ZM426.505 162.55V170.14H446.975Q463.07500000000005 170.14 473.08000000000004 178.88Q483.08500000000004 187.62 483.08500000000004 202.57Q483.08500000000004 217.52 473.08000000000004 226.26Q463.07500000000005 235.0 446.975 235.0H362.795Q346.69500000000005 235.0 336.69000000000005 226.26Q326.685 217.52 326.685 202.57Q326.685 187.62 336.69000000000005 178.88Q346.69500000000005 170.14 362.795 170.14H383.26500000000004V162.55H322.08500000000004V134.95H487.45500000000004V162.55ZM439.845 202.57Q439.845 200.73 438.58000000000004 199.46499999999997Q437.31500000000005 198.2 435.475 198.2H374.295Q372.45500000000004 198.2 371.19000000000005 199.46499999999997Q369.925 200.73 369.925 202.57Q369.925 204.41 371.19000000000005 205.675Q372.45500000000004 206.94 374.295 206.94H435.475Q437.31500000000005 206.94 438.58000000000004 205.675Q439.845 204.41 439.845 202.57Z M682.0550000000001 99.29999999999998V127.82H525.655V99.29999999999998H547.505L546.125 90.56H525.655V62.03999999999999H682.0550000000001V90.56H661.355L660.205 99.29999999999998ZM616.965 99.29999999999998 618.115 90.56H589.365L590.745 99.29999999999998ZM686.655 163.24H625.475V171.06H682.0550000000001V235.0H525.655V171.06H582.235V163.24H521.055V135.64H686.655ZM639.045 207.4V198.66H568.665V207.4Z M838.705 60.19999999999999V73.76999999999998H822.605V103.66999999999999H838.705V113.55999999999999H822.605V143.45999999999998H838.705V157.26H881.715V60.19999999999999ZM815.475 92.16999999999999V62.03999999999999H720.255V92.16999999999999ZM720.255 156.57H815.475V126.67H807.885L809.0350000000001 100.68H773.615L772.465 126.67H763.2650000000001L762.115 100.68H726.695L727.845 126.67H720.255ZM881.715 199.57999999999998Q881.715 184.17 871.48 174.165Q861.2450000000001 164.16 845.605 164.16H761.4250000000001Q745.7850000000001 164.16 735.5500000000001 174.165Q725.315 184.17 725.315 199.57999999999998Q725.315 214.99 735.5500000000001 224.995Q745.7850000000001 235.0 761.4250000000001 235.0H845.605Q861.2450000000001 235.0 871.48 224.995Q881.715 214.99 881.715 199.57999999999998ZM834.105 195.21Q835.945 195.21 837.21 196.47500000000002Q838.475 197.74 838.475 199.57999999999998Q838.475 201.42000000000002 837.21 202.685Q835.945 203.95 834.105 203.95H772.9250000000001Q771.085 203.95 769.82 202.685Q768.5550000000001 201.42000000000002 768.5550000000001 199.57999999999998Q768.5550000000001 197.74 769.82 196.47500000000002Q771.085 195.21 772.9250000000001 195.21Z" fill="#FFD21F" stroke="#1B1414" stroke-width="10" stroke-linejoin="round" paint-order="stroke" /></svg></a>
+    <select class="area" id="area" aria-label="지역"></select>
+  </div>
+  <form class="search" id="sform"><input id="q" type="text" placeholder="가게, 메뉴, 동네로 찾기" aria-label="검색"><button>찾기</button></form>
+</header>
+<main id="view">불러오는 중…</main>
+</div>
+<nav class="tabs"><div id="tabs"></div></nav>
+<div class="sheet" id="sheet" hidden><div id="sheetIn" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" hidden></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const LOGO_BIG='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMwIDMwIDk0MCAyNTAiIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjMwMCI+PHBhdGggZD0iTTI0Ny41NDUwMDAwMDAwMDAwMiA2MC4xOTk5OTk5OTk5OTk5OUgyODguNDg1VjIzNS4wSDI0Ny41NDUwMDAwMDAwMDAwMlYxNjMuN0gyNDAuNDE1MDAwMDAwMDAwMDJWMjMyLjdIMTk5LjQ3NTAwMDAwMDAwMDAyVjYwLjE5OTk5OTk5OTk5OTk5SDI0MC40MTUwMDAwMDAwMDAwMlYxMjkuMkgyNDcuNTQ1MDAwMDAwMDAwMDJaTTE2MS4yOTUwMDAwMDAwMDAwMiA5Ny4wVjE5MS4zSDE5MS4xOTUwMDAwMDAwMDAwMlYyMjUuOEgxMTguMjg1MDAwMDAwMDAwMDFWNjIuNUgxODYuODI1MDAwMDAwMDAwMDJWOTcuMFogTTMyNC4zODUwMDAwMDAwMDAwNSAxMDEuNlEzNDIuNTU1IDEwMS42IDM1NC40IDk5LjQxNDk5OTk5OTk5OTk5UTM2Ni4yNDUgOTcuMjI5OTk5OTk5OTk5OTkgMzczLjYwNSA5MC41NkgzMjYuNjg1VjYyLjk1OTk5OTk5OTk5OTk4SDQ4My4wODUwMDAwMDAwMDAwNFY5MC41Nkg0MzYuMTY1UTQ0My41MjUwMDAwMDAwMDAwMyA5Ny4yMjk5OTk5OTk5OTk5OSA0NTUuMzcgOTkuNDE0OTk5OTk5OTk5OTlRNDY3LjIxNTAwMDAwMDAwMDAzIDEwMS42IDQ4NS4zODUgMTAxLjZMNDgwLjc4NSAxMjYuODk5OTk5OTk5OTk5OTlRNDU1LjI1NSAxMjYuODk5OTk5OTk5OTk5OTkgNDM2LjI4MDAwMDAwMDAwMDAzIDEyMy4xMDQ5OTk5OTk5OTk5OVE0MTcuMzA1MDAwMDAwMDAwMDYgMTE5LjMwOTk5OTk5OTk5OTk5IDQwNC44ODUwMDAwMDAwMDAwNSAxMTAuNTdRMzkyLjQ2NTAwMDAwMDAwMDAzIDExOS4zMDk5OTk5OTk5OTk5OSAzNzMuNDkgMTIzLjEwNDk5OTk5OTk5OTk5UTM1NC41MTUwMDAwMDAwMDAwNCAxMjYuODk5OTk5OTk5OTk5OTkgMzI4Ljk4NSAxMjYuODk5OTk5OTk5OTk5OTlaTTQyNi41MDUgMTYyLjU1VjE3MC4xNEg0NDYuOTc1UTQ2My4wNzUwMDAwMDAwMDAwNSAxNzAuMTQgNDczLjA4MDAwMDAwMDAwMDA0IDE3OC44OFE0ODMuMDg1MDAwMDAwMDAwMDQgMTg3LjYyIDQ4My4wODUwMDAwMDAwMDAwNCAyMDIuNTdRNDgzLjA4NTAwMDAwMDAwMDA0IDIxNy41MiA0NzMuMDgwMDAwMDAwMDAwMDQgMjI2LjI2UTQ2My4wNzUwMDAwMDAwMDAwNSAyMzUuMCA0NDYuOTc1IDIzNS4wSDM2Mi43OTVRMzQ2LjY5NTAwMDAwMDAwMDA1IDIzNS4wIDMzNi42OTAwMDAwMDAwMDAwNSAyMjYuMjZRMzI2LjY4NSAyMTcuNTIgMzI2LjY4NSAyMDIuNTdRMzI2LjY4NSAxODcuNjIgMzM2LjY5MDAwMDAwMDAwMDA1IDE3OC44OFEzNDYuNjk1MDAwMDAwMDAwMDUgMTcwLjE0IDM2Mi43OTUgMTcwLjE0SDM4My4yNjUwMDAwMDAwMDAwNFYxNjIuNTVIMzIyLjA4NTAwMDAwMDAwMDA0VjEzNC45NUg0ODcuNDU1MDAwMDAwMDAwMDRWMTYyLjU1Wk00MzkuODQ1IDIwMi41N1E0MzkuODQ1IDIwMC43MyA0MzguNTgwMDAwMDAwMDAwMDQgMTk5LjQ2NDk5OTk5OTk5OTk3UTQzNy4zMTUwMDAwMDAwMDAwNSAxOTguMiA0MzUuNDc1IDE5OC4ySDM3NC4yOTVRMzcyLjQ1NTAwMDAwMDAwMDA0IDE5OC4yIDM3MS4xOTAwMDAwMDAwMDAwNSAxOTkuNDY0OTk5OTk5OTk5OTdRMzY5LjkyNSAyMDAuNzMgMzY5LjkyNSAyMDIuNTdRMzY5LjkyNSAyMDQuNDEgMzcxLjE5MDAwMDAwMDAwMDA1IDIwNS42NzVRMzcyLjQ1NTAwMDAwMDAwMDA0IDIwNi45NCAzNzQuMjk1IDIwNi45NEg0MzUuNDc1UTQzNy4zMTUwMDAwMDAwMDAwNSAyMDYuOTQgNDM4LjU4MDAwMDAwMDAwMDA0IDIwNS42NzVRNDM5Ljg0NSAyMDQuNDEgNDM5Ljg0NSAyMDIuNTdaIE02ODIuMDU1MDAwMDAwMDAwMSA5OS4yOTk5OTk5OTk5OTk5OFYxMjcuODJINTI1LjY1NVY5OS4yOTk5OTk5OTk5OTk5OEg1NDcuNTA1TDU0Ni4xMjUgOTAuNTZINTI1LjY1NVY2Mi4wMzk5OTk5OTk5OTk5OUg2ODIuMDU1MDAwMDAwMDAwMVY5MC41Nkg2NjEuMzU1TDY2MC4yMDUgOTkuMjk5OTk5OTk5OTk5OThaTTYxNi45NjUgOTkuMjk5OTk5OTk5OTk5OTggNjE4LjExNSA5MC41Nkg1ODkuMzY1TDU5MC43NDUgOTkuMjk5OTk5OTk5OTk5OThaTTY4Ni42NTUgMTYzLjI0SDYyNS40NzVWMTcxLjA2SDY4Mi4wNTUwMDAwMDAwMDAxVjIzNS4wSDUyNS42NTVWMTcxLjA2SDU4Mi4yMzVWMTYzLjI0SDUyMS4wNTVWMTM1LjY0SDY4Ni42NTVaTTYzOS4wNDUgMjA3LjRWMTk4LjY2SDU2OC42NjVWMjA3LjRaIE04MzguNzA1IDYwLjE5OTk5OTk5OTk5OTk5VjczLjc2OTk5OTk5OTk5OTk4SDgyMi42MDVWMTAzLjY2OTk5OTk5OTk5OTk5SDgzOC43MDVWMTEzLjU1OTk5OTk5OTk5OTk5SDgyMi42MDVWMTQzLjQ1OTk5OTk5OTk5OTk4SDgzOC43MDVWMTU3LjI2SDg4MS43MTVWNjAuMTk5OTk5OTk5OTk5OTlaTTgxNS40NzUgOTIuMTY5OTk5OTk5OTk5OTlWNjIuMDM5OTk5OTk5OTk5OTlINzIwLjI1NVY5Mi4xNjk5OTk5OTk5OTk5OVpNNzIwLjI1NSAxNTYuNTdIODE1LjQ3NVYxMjYuNjdIODA3Ljg4NUw4MDkuMDM1MDAwMDAwMDAwMSAxMDAuNjhINzczLjYxNUw3NzIuNDY1IDEyNi42N0g3NjMuMjY1MDAwMDAwMDAwMUw3NjIuMTE1IDEwMC42OEg3MjYuNjk1TDcyNy44NDUgMTI2LjY3SDcyMC4yNTVaTTg4MS43MTUgMTk5LjU3OTk5OTk5OTk5OTk4UTg4MS43MTUgMTg0LjE3IDg3MS40OCAxNzQuMTY1UTg2MS4yNDUwMDAwMDAwMDAxIDE2NC4xNiA4NDUuNjA1IDE2NC4xNkg3NjEuNDI1MDAwMDAwMDAwMVE3NDUuNzg1MDAwMDAwMDAwMSAxNjQuMTYgNzM1LjU1MDAwMDAwMDAwMDEgMTc0LjE2NVE3MjUuMzE1IDE4NC4xNyA3MjUuMzE1IDE5OS41Nzk5OTk5OTk5OTk5OFE3MjUuMzE1IDIxNC45OSA3MzUuNTUwMDAwMDAwMDAwMSAyMjQuOTk1UTc0NS43ODUwMDAwMDAwMDAxIDIzNS4wIDc2MS40MjUwMDAwMDAwMDAxIDIzNS4wSDg0NS42MDVRODYxLjI0NTAwMDAwMDAwMDEgMjM1LjAgODcxLjQ4IDIyNC45OTVRODgxLjcxNSAyMTQuOTkgODgxLjcxNSAxOTkuNTc5OTk5OTk5OTk5OThaTTgzNC4xMDUgMTk1LjIxUTgzNS45NDUgMTk1LjIxIDgzNy4yMSAxOTYuNDc1MDAwMDAwMDAwMDJRODM4LjQ3NSAxOTcuNzQgODM4LjQ3NSAxOTkuNTc5OTk5OTk5OTk5OThRODM4LjQ3NSAyMDEuNDIwMDAwMDAwMDAwMDIgODM3LjIxIDIwMi42ODVRODM1Ljk0NSAyMDMuOTUgODM0LjEwNSAyMDMuOTVINzcyLjkyNTAwMDAwMDAwMDFRNzcxLjA4NSAyMDMuOTUgNzY5LjgyIDIwMi42ODVRNzY4LjU1NTAwMDAwMDAwMDEgMjAxLjQyMDAwMDAwMDAwMDAyIDc2OC41NTUwMDAwMDAwMDAxIDE5OS41Nzk5OTk5OTk5OTk5OFE3NjguNTU1MDAwMDAwMDAwMSAxOTcuNzQgNzY5LjgyIDE5Ni40NzUwMDAwMDAwMDAwMlE3NzEuMDg1IDE5NS4yMSA3NzIuOTI1MDAwMDAwMDAwMSAxOTUuMjFaIiBmaWxsPSIjMUIxNDE0IiBzdHJva2U9IiMxQjE0MTQiIHN0cm9rZS13aWR0aD0iNDYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHBhaW50LW9yZGVyPSJzdHJva2UiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0LDE0KSIvPjxwYXRoIGQ9Ik0yNDcuNTQ1MDAwMDAwMDAwMDIgNjAuMTk5OTk5OTk5OTk5OTlIMjg4LjQ4NVYyMzUuMEgyNDcuNTQ1MDAwMDAwMDAwMDJWMTYzLjdIMjQwLjQxNTAwMDAwMDAwMDAyVjIzMi43SDE5OS40NzUwMDAwMDAwMDAwMlY2MC4xOTk5OTk5OTk5OTk5OUgyNDAuNDE1MDAwMDAwMDAwMDJWMTI5LjJIMjQ3LjU0NTAwMDAwMDAwMDAyWk0xNjEuMjk1MDAwMDAwMDAwMDIgOTcuMFYxOTEuM0gxOTEuMTk1MDAwMDAwMDAwMDJWMjI1LjhIMTE4LjI4NTAwMDAwMDAwMDAxVjYyLjVIMTg2LjgyNTAwMDAwMDAwMDAyVjk3LjBaIE0zMjQuMzg1MDAwMDAwMDAwMDUgMTAxLjZRMzQyLjU1NSAxMDEuNiAzNTQuNCA5OS40MTQ5OTk5OTk5OTk5OVEzNjYuMjQ1IDk3LjIyOTk5OTk5OTk5OTk5IDM3My42MDUgOTAuNTZIMzI2LjY4NVY2Mi45NTk5OTk5OTk5OTk5OEg0ODMuMDg1MDAwMDAwMDAwMDRWOTAuNTZINDM2LjE2NVE0NDMuNTI1MDAwMDAwMDAwMDMgOTcuMjI5OTk5OTk5OTk5OTkgNDU1LjM3IDk5LjQxNDk5OTk5OTk5OTk5UTQ2Ny4yMTUwMDAwMDAwMDAwMyAxMDEuNiA0ODUuMzg1IDEwMS42TDQ4MC43ODUgMTI2Ljg5OTk5OTk5OTk5OTk5UTQ1NS4yNTUgMTI2Ljg5OTk5OTk5OTk5OTk5IDQzNi4yODAwMDAwMDAwMDAwMyAxMjMuMTA0OTk5OTk5OTk5OTlRNDE3LjMwNTAwMDAwMDAwMDA2IDExOS4zMDk5OTk5OTk5OTk5OSA0MDQuODg1MDAwMDAwMDAwMDUgMTEwLjU3UTM5Mi40NjUwMDAwMDAwMDAwMyAxMTkuMzA5OTk5OTk5OTk5OTkgMzczLjQ5IDEyMy4xMDQ5OTk5OTk5OTk5OVEzNTQuNTE1MDAwMDAwMDAwMDQgMTI2Ljg5OTk5OTk5OTk5OTk5IDMyOC45ODUgMTI2Ljg5OTk5OTk5OTk5OTk5Wk00MjYuNTA1IDE2Mi41NVYxNzAuMTRINDQ2Ljk3NVE0NjMuMDc1MDAwMDAwMDAwMDUgMTcwLjE0IDQ3My4wODAwMDAwMDAwMDAwNCAxNzguODhRNDgzLjA4NTAwMDAwMDAwMDA0IDE4Ny42MiA0ODMuMDg1MDAwMDAwMDAwMDQgMjAyLjU3UTQ4My4wODUwMDAwMDAwMDAwNCAyMTcuNTIgNDczLjA4MDAwMDAwMDAwMDA0IDIyNi4yNlE0NjMuMDc1MDAwMDAwMDAwMDUgMjM1LjAgNDQ2Ljk3NSAyMzUuMEgzNjIuNzk1UTM0Ni42OTUwMDAwMDAwMDAwNSAyMzUuMCAzMzYuNjkwMDAwMDAwMDAwMDUgMjI2LjI2UTMyNi42ODUgMjE3LjUyIDMyNi42ODUgMjAyLjU3UTMyNi42ODUgMTg3LjYyIDMzNi42OTAwMDAwMDAwMDAwNSAxNzguODhRMzQ2LjY5NTAwMDAwMDAwMDA1IDE3MC4xNCAzNjIuNzk1IDE3MC4xNEgzODMuMjY1MDAwMDAwMDAwMDRWMTYyLjU1SDMyMi4wODUwMDAwMDAwMDAwNFYxMzQuOTVINDg3LjQ1NTAwMDAwMDAwMDA0VjE2Mi41NVpNNDM5Ljg0NSAyMDIuNTdRNDM5Ljg0NSAyMDAuNzMgNDM4LjU4MDAwMDAwMDAwMDA0IDE5OS40NjQ5OTk5OTk5OTk5N1E0MzcuMzE1MDAwMDAwMDAwMDUgMTk4LjIgNDM1LjQ3NSAxOTguMkgzNzQuMjk1UTM3Mi40NTUwMDAwMDAwMDAwNCAxOTguMiAzNzEuMTkwMDAwMDAwMDAwMDUgMTk5LjQ2NDk5OTk5OTk5OTk3UTM2OS45MjUgMjAwLjczIDM2OS45MjUgMjAyLjU3UTM2OS45MjUgMjA0LjQxIDM3MS4xOTAwMDAwMDAwMDAwNSAyMDUuNjc1UTM3Mi40NTUwMDAwMDAwMDAwNCAyMDYuOTQgMzc0LjI5NSAyMDYuOTRINDM1LjQ3NVE0MzcuMzE1MDAwMDAwMDAwMDUgMjA2Ljk0IDQzOC41ODAwMDAwMDAwMDAwNCAyMDUuNjc1UTQzOS44NDUgMjA0LjQxIDQzOS44NDUgMjAyLjU3WiBNNjgyLjA1NTAwMDAwMDAwMDEgOTkuMjk5OTk5OTk5OTk5OThWMTI3LjgySDUyNS42NTVWOTkuMjk5OTk5OTk5OTk5OThINTQ3LjUwNUw1NDYuMTI1IDkwLjU2SDUyNS42NTVWNjIuMDM5OTk5OTk5OTk5OTlINjgyLjA1NTAwMDAwMDAwMDFWOTAuNTZINjYxLjM1NUw2NjAuMjA1IDk5LjI5OTk5OTk5OTk5OTk4Wk02MTYuOTY1IDk5LjI5OTk5OTk5OTk5OTk4IDYxOC4xMTUgOTAuNTZINTg5LjM2NUw1OTAuNzQ1IDk5LjI5OTk5OTk5OTk5OTk4Wk02ODYuNjU1IDE2My4yNEg2MjUuNDc1VjE3MS4wNkg2ODIuMDU1MDAwMDAwMDAwMVYyMzUuMEg1MjUuNjU1VjE3MS4wNkg1ODIuMjM1VjE2My4yNEg1MjEuMDU1VjEzNS42NEg2ODYuNjU1Wk02MzkuMDQ1IDIwNy40VjE5OC42Nkg1NjguNjY1VjIwNy40WiBNODM4LjcwNSA2MC4xOTk5OTk5OTk5OTk5OVY3My43Njk5OTk5OTk5OTk5OEg4MjIuNjA1VjEwMy42Njk5OTk5OTk5OTk5OUg4MzguNzA1VjExMy41NTk5OTk5OTk5OTk5OUg4MjIuNjA1VjE0My40NTk5OTk5OTk5OTk5OEg4MzguNzA1VjE1Ny4yNkg4ODEuNzE1VjYwLjE5OTk5OTk5OTk5OTk5Wk04MTUuNDc1IDkyLjE2OTk5OTk5OTk5OTk5VjYyLjAzOTk5OTk5OTk5OTk5SDcyMC4yNTVWOTIuMTY5OTk5OTk5OTk5OTlaTTcyMC4yNTUgMTU2LjU3SDgxNS40NzVWMTI2LjY3SDgwNy44ODVMODA5LjAzNTAwMDAwMDAwMDEgMTAwLjY4SDc3My42MTVMNzcyLjQ2NSAxMjYuNjdINzYzLjI2NTAwMDAwMDAwMDFMNzYyLjExNSAxMDAuNjhINzI2LjY5NUw3MjcuODQ1IDEyNi42N0g3MjAuMjU1Wk04ODEuNzE1IDE5OS41Nzk5OTk5OTk5OTk5OFE4ODEuNzE1IDE4NC4xNyA4NzEuNDggMTc0LjE2NVE4NjEuMjQ1MDAwMDAwMDAwMSAxNjQuMTYgODQ1LjYwNSAxNjQuMTZINzYxLjQyNTAwMDAwMDAwMDFRNzQ1Ljc4NTAwMDAwMDAwMDEgMTY0LjE2IDczNS41NTAwMDAwMDAwMDAxIDE3NC4xNjVRNzI1LjMxNSAxODQuMTcgNzI1LjMxNSAxOTkuNTc5OTk5OTk5OTk5OThRNzI1LjMxNSAyMTQuOTkgNzM1LjU1MDAwMDAwMDAwMDEgMjI0Ljk5NVE3NDUuNzg1MDAwMDAwMDAwMSAyMzUuMCA3NjEuNDI1MDAwMDAwMDAwMSAyMzUuMEg4NDUuNjA1UTg2MS4yNDUwMDAwMDAwMDAxIDIzNS4wIDg3MS40OCAyMjQuOTk1UTg4MS43MTUgMjE0Ljk5IDg4MS43MTUgMTk5LjU3OTk5OTk5OTk5OTk4Wk04MzQuMTA1IDE5NS4yMVE4MzUuOTQ1IDE5NS4yMSA4MzcuMjEgMTk2LjQ3NTAwMDAwMDAwMDAyUTgzOC40NzUgMTk3Ljc0IDgzOC40NzUgMTk5LjU3OTk5OTk5OTk5OTk4UTgzOC40NzUgMjAxLjQyMDAwMDAwMDAwMDAyIDgzNy4yMSAyMDIuNjg1UTgzNS45NDUgMjAzLjk1IDgzNC4xMDUgMjAzLjk1SDc3Mi45MjUwMDAwMDAwMDAxUTc3MS4wODUgMjAzLjk1IDc2OS44MiAyMDIuNjg1UTc2OC41NTUwMDAwMDAwMDAxIDIwMS40MjAwMDAwMDAwMDAwMiA3NjguNTU1MDAwMDAwMDAwMSAxOTkuNTc5OTk5OTk5OTk5OThRNzY4LjU1NTAwMDAwMDAwMDEgMTk3Ljc0IDc2OS44MiAxOTYuNDc1MDAwMDAwMDAwMDJRNzcxLjA4NSAxOTUuMjEgNzcyLjkyNTAwMDAwMDAwMDEgMTk1LjIxWiIgZmlsbD0iI0U4MjMxQiIgc3Ryb2tlPSIjMUIxNDE0IiBzdHJva2Utd2lkdGg9IjQ2IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIiAvPjxwYXRoIGQ9Ik0yNDcuNTQ1MDAwMDAwMDAwMDIgNjAuMTk5OTk5OTk5OTk5OTlIMjg4LjQ4NVYyMzUuMEgyNDcuNTQ1MDAwMDAwMDAwMDJWMTYzLjdIMjQwLjQxNTAwMDAwMDAwMDAyVjIzMi43SDE5OS40NzUwMDAwMDAwMDAwMlY2MC4xOTk5OTk5OTk5OTk5OUgyNDAuNDE1MDAwMDAwMDAwMDJWMTI5LjJIMjQ3LjU0NTAwMDAwMDAwMDAyWk0xNjEuMjk1MDAwMDAwMDAwMDIgOTcuMFYxOTEuM0gxOTEuMTk1MDAwMDAwMDAwMDJWMjI1LjhIMTE4LjI4NTAwMDAwMDAwMDAxVjYyLjVIMTg2LjgyNTAwMDAwMDAwMDAyVjk3LjBaIE0zMjQuMzg1MDAwMDAwMDAwMDUgMTAxLjZRMzQyLjU1NSAxMDEuNiAzNTQuNCA5OS40MTQ5OTk5OTk5OTk5OVEzNjYuMjQ1IDk3LjIyOTk5OTk5OTk5OTk5IDM3My42MDUgOTAuNTZIMzI2LjY4NVY2Mi45NTk5OTk5OTk5OTk5OEg0ODMuMDg1MDAwMDAwMDAwMDRWOTAuNTZINDM2LjE2NVE0NDMuNTI1MDAwMDAwMDAwMDMgOTcuMjI5OTk5OTk5OTk5OTkgNDU1LjM3IDk5LjQxNDk5OTk5OTk5OTk5UTQ2Ny4yMTUwMDAwMDAwMDAwMyAxMDEuNiA0ODUuMzg1IDEwMS42TDQ4MC43ODUgMTI2Ljg5OTk5OTk5OTk5OTk5UTQ1NS4yNTUgMTI2Ljg5OTk5OTk5OTk5OTk5IDQzNi4yODAwMDAwMDAwMDAwMyAxMjMuMTA0OTk5OTk5OTk5OTlRNDE3LjMwNTAwMDAwMDAwMDA2IDExOS4zMDk5OTk5OTk5OTk5OSA0MDQuODg1MDAwMDAwMDAwMDUgMTEwLjU3UTM5Mi40NjUwMDAwMDAwMDAwMyAxMTkuMzA5OTk5OTk5OTk5OTkgMzczLjQ5IDEyMy4xMDQ5OTk5OTk5OTk5OVEzNTQuNTE1MDAwMDAwMDAwMDQgMTI2Ljg5OTk5OTk5OTk5OTk5IDMyOC45ODUgMTI2Ljg5OTk5OTk5OTk5OTk5Wk00MjYuNTA1IDE2Mi41NVYxNzAuMTRINDQ2Ljk3NVE0NjMuMDc1MDAwMDAwMDAwMDUgMTcwLjE0IDQ3My4wODAwMDAwMDAwMDAwNCAxNzguODhRNDgzLjA4NTAwMDAwMDAwMDA0IDE4Ny42MiA0ODMuMDg1MDAwMDAwMDAwMDQgMjAyLjU3UTQ4My4wODUwMDAwMDAwMDAwNCAyMTcuNTIgNDczLjA4MDAwMDAwMDAwMDA0IDIyNi4yNlE0NjMuMDc1MDAwMDAwMDAwMDUgMjM1LjAgNDQ2Ljk3NSAyMzUuMEgzNjIuNzk1UTM0Ni42OTUwMDAwMDAwMDAwNSAyMzUuMCAzMzYuNjkwMDAwMDAwMDAwMDUgMjI2LjI2UTMyNi42ODUgMjE3LjUyIDMyNi42ODUgMjAyLjU3UTMyNi42ODUgMTg3LjYyIDMzNi42OTAwMDAwMDAwMDAwNSAxNzguODhRMzQ2LjY5NTAwMDAwMDAwMDA1IDE3MC4xNCAzNjIuNzk1IDE3MC4xNEgzODMuMjY1MDAwMDAwMDAwMDRWMTYyLjU1SDMyMi4wODUwMDAwMDAwMDAwNFYxMzQuOTVINDg3LjQ1NTAwMDAwMDAwMDA0VjE2Mi41NVpNNDM5Ljg0NSAyMDIuNTdRNDM5Ljg0NSAyMDAuNzMgNDM4LjU4MDAwMDAwMDAwMDA0IDE5OS40NjQ5OTk5OTk5OTk5N1E0MzcuMzE1MDAwMDAwMDAwMDUgMTk4LjIgNDM1LjQ3NSAxOTguMkgzNzQuMjk1UTM3Mi40NTUwMDAwMDAwMDAwNCAxOTguMiAzNzEuMTkwMDAwMDAwMDAwMDUgMTk5LjQ2NDk5OTk5OTk5OTk3UTM2OS45MjUgMjAwLjczIDM2OS45MjUgMjAyLjU3UTM2OS45MjUgMjA0LjQxIDM3MS4xOTAwMDAwMDAwMDAwNSAyMDUuNjc1UTM3Mi40NTUwMDAwMDAwMDAwNCAyMDYuOTQgMzc0LjI5NSAyMDYuOTRINDM1LjQ3NVE0MzcuMzE1MDAwMDAwMDAwMDUgMjA2Ljk0IDQzOC41ODAwMDAwMDAwMDAwNCAyMDUuNjc1UTQzOS44NDUgMjA0LjQxIDQzOS44NDUgMjAyLjU3WiBNNjgyLjA1NTAwMDAwMDAwMDEgOTkuMjk5OTk5OTk5OTk5OThWMTI3LjgySDUyNS42NTVWOTkuMjk5OTk5OTk5OTk5OThINTQ3LjUwNUw1NDYuMTI1IDkwLjU2SDUyNS42NTVWNjIuMDM5OTk5OTk5OTk5OTlINjgyLjA1NTAwMDAwMDAwMDFWOTAuNTZINjYxLjM1NUw2NjAuMjA1IDk5LjI5OTk5OTk5OTk5OTk4Wk02MTYuOTY1IDk5LjI5OTk5OTk5OTk5OTk4IDYxOC4xMTUgOTAuNTZINTg5LjM2NUw1OTAuNzQ1IDk5LjI5OTk5OTk5OTk5OTk4Wk02ODYuNjU1IDE2My4yNEg2MjUuNDc1VjE3MS4wNkg2ODIuMDU1MDAwMDAwMDAwMVYyMzUuMEg1MjUuNjU1VjE3MS4wNkg1ODIuMjM1VjE2My4yNEg1MjEuMDU1VjEzNS42NEg2ODYuNjU1Wk02MzkuMDQ1IDIwNy40VjE5OC42Nkg1NjguNjY1VjIwNy40WiBNODM4LjcwNSA2MC4xOTk5OTk5OTk5OTk5OVY3My43Njk5OTk5OTk5OTk5OEg4MjIuNjA1VjEwMy42Njk5OTk5OTk5OTk5OUg4MzguNzA1VjExMy41NTk5OTk5OTk5OTk5OUg4MjIuNjA1VjE0My40NTk5OTk5OTk5OTk5OEg4MzguNzA1VjE1Ny4yNkg4ODEuNzE1VjYwLjE5OTk5OTk5OTk5OTk5Wk04MTUuNDc1IDkyLjE2OTk5OTk5OTk5OTk5VjYyLjAzOTk5OTk5OTk5OTk5SDcyMC4yNTVWOTIuMTY5OTk5OTk5OTk5OTlaTTcyMC4yNTUgMTU2LjU3SDgxNS40NzVWMTI2LjY3SDgwNy44ODVMODA5LjAzNTAwMDAwMDAwMDEgMTAwLjY4SDc3My42MTVMNzcyLjQ2NSAxMjYuNjdINzYzLjI2NTAwMDAwMDAwMDFMNzYyLjExNSAxMDAuNjhINzI2LjY5NUw3MjcuODQ1IDEyNi42N0g3MjAuMjU1Wk04ODEuNzE1IDE5OS41Nzk5OTk5OTk5OTk5OFE4ODEuNzE1IDE4NC4xNyA4NzEuNDggMTc0LjE2NVE4NjEuMjQ1MDAwMDAwMDAwMSAxNjQuMTYgODQ1LjYwNSAxNjQuMTZINzYxLjQyNTAwMDAwMDAwMDFRNzQ1Ljc4NTAwMDAwMDAwMDEgMTY0LjE2IDczNS41NTAwMDAwMDAwMDAxIDE3NC4xNjVRNzI1LjMxNSAxODQuMTcgNzI1LjMxNSAxOTkuNTc5OTk5OTk5OTk5OThRNzI1LjMxNSAyMTQuOTkgNzM1LjU1MDAwMDAwMDAwMDEgMjI0Ljk5NVE3NDUuNzg1MDAwMDAwMDAwMSAyMzUuMCA3NjEuNDI1MDAwMDAwMDAwMSAyMzUuMEg4NDUuNjA1UTg2MS4yNDUwMDAwMDAwMDAxIDIzNS4wIDg3MS40OCAyMjQuOTk1UTg4MS43MTUgMjE0Ljk5IDg4MS43MTUgMTk5LjU3OTk5OTk5OTk5OTk4Wk04MzQuMTA1IDE5NS4yMVE4MzUuOTQ1IDE5NS4yMSA4MzcuMjEgMTk2LjQ3NTAwMDAwMDAwMDAyUTgzOC40NzUgMTk3Ljc0IDgzOC40NzUgMTk5LjU3OTk5OTk5OTk5OTk4UTgzOC40NzUgMjAxLjQyMDAwMDAwMDAwMDAyIDgzNy4yMSAyMDIuNjg1UTgzNS45NDUgMjAzLjk1IDgzNC4xMDUgMjAzLjk1SDc3Mi45MjUwMDAwMDAwMDAxUTc3MS4wODUgMjAzLjk1IDc2OS44MiAyMDIuNjg1UTc2OC41NTUwMDAwMDAwMDAxIDIwMS40MjAwMDAwMDAwMDAwMiA3NjguNTU1MDAwMDAwMDAwMSAxOTkuNTc5OTk5OTk5OTk5OThRNzY4LjU1NTAwMDAwMDAwMDEgMTk3Ljc0IDc2OS44MiAxOTYuNDc1MDAwMDAwMDAwMDJRNzcxLjA4NSAxOTUuMjEgNzcyLjkyNTAwMDAwMDAwMDEgMTk1LjIxWiIgZmlsbD0iI0ZGRDIxRiIgc3Ryb2tlPSIjMUIxNDE0IiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIiAvPjwvc3ZnPg==';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won=n=>Number(n).toLocaleString('ko-KR')+'원';
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const AREAS=['성수동','을지로','망원동','연남동','해운대'];
+const CATS=[['all','전체','#888'],['한식','한식','#e2572c'],['고기','고기','#b8442a'],['중식','중식','#d33'],['일식','일식','#3b7dd8'],['양식','양식','#c98a1b'],['분식','분식','#f06292'],['술집','술집','#7b4bb7'],['카페','카페','#8d6e63'],['놀거리','놀거리','#2e9d6a']];
+const ICON={
+ home:'<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',rank:'<path d="M5 20V10h4v10M10 20V4h4v16M15 20v-7h4v7"/>',deal:'<path d="M3 8h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM10 8v10"/>',feed:'<rect x="4" y="4" width="7" height="9" rx="1"/><rect x="13" y="4" width="7" height="5" rx="1"/><rect x="4" y="15" width="7" height="5" rx="1"/><rect x="13" y="11" width="7" height="9" rx="1"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',queue:'<circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><path d="M3 19c0-3 2-5 4-5s4 2 4 5M13 19c0-3 2-5 4-5s4 2 4 5"/>',stamp:'<circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/>',share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11 15.7 7M8.3 13l7.4 4"/>',flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',phone:'<path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/>'};
+const ic=(k,fill)=>`<svg viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+/* food picture: a dish drawn from category colours */
+const PAL={한식:['#f6d7a7','#d94f2b','#3f8f4f'],고기:['#3a2a24','#b9472b','#e9a15a'],중식:['#f2e0c2','#c2301f','#f5b700'],일식:['#e8eef5','#f07f5f','#2f4f6f'],양식:['#f3e3c3','#e0a43a','#6b8e23'],분식:['#ffe3ea','#e8392f','#f8c33c'],술집:['#2b2340','#f2b134','#e9e2c9'],카페:['#efe2d3','#7b4a2f','#f4efe8'],놀거리:['#d7f0e3','#2e9d6a','#ffd43b']};
+function pic(cat,seed=0){const [bg,a,b]=PAL[cat]||PAL.한식;const r=n=>((seed*9301+n*49297)%233280)/233280;let dots='';for(let i=0;i<7;i++){dots+=`<circle cx="${70+r(i)*60}" cy="${58+r(i+9)*34}" r="${4+r(i+3)*7}" fill="${i%2?b:'#fff'}" opacity=".9"/>`}
+ if(cat==='카페')return `<svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 200 150"><rect width="200" height="150" fill="${bg}"/><ellipse cx="100" cy="122" rx="70" ry="14" fill="#0002"/><path d="M58 50h84l-8 64a12 12 0 0 1-12 10H78a12 12 0 0 1-12-10z" fill="${b}"/><path d="M142 62h10a14 14 0 0 1 0 28h-12" fill="none" stroke="${b}" stroke-width="8"/><ellipse cx="100" cy="52" rx="42" ry="9" fill="${a}"/><path d="M90 40q-8-10 0-20M108 40q-8-10 0-20" stroke="${a}" stroke-width="4" fill="none" opacity=".5"/></svg>`;
+ if(cat==='놀거리')return `<svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 200 150"><rect width="200" height="150" fill="${bg}"/><circle cx="100" cy="72" r="44" fill="${a}"/><circle cx="100" cy="72" r="30" fill="${b}"/><circle cx="100" cy="72" r="14" fill="#fff"/><path d="M40 130h120" stroke="${a}" stroke-width="6"/></svg>`;
+ return `<svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 200 150" aria-hidden="true"><rect width="200" height="150" fill="${bg}"/><ellipse cx="100" cy="112" rx="82" ry="22" fill="#0002"/><ellipse cx="100" cy="92" rx="78" ry="34" fill="#fff"/><ellipse cx="100" cy="90" rx="62" ry="25" fill="${a}"/>${dots}</svg>`;}
+const NAMES=['할매','원조','삼대째','골목','장군','왕','시골','명동','옛날','돌쇠'];
+const SAMPLE=[
+ ['s1','을지로 원조 노가리','술집','을지로',15000,'서울 중구 을지로13길 19','16:00–24:00',['노가리','골뱅이무침','생맥주'],true,18],
+ ['s2','성수 할매 순대국','한식','성수동',10000,'서울 성동구 성수이로 88','07:00–21:00',['순대국','머리고기','깍두기'],true,6],
+ ['s3','망원 돌쇠 숯불갈비','고기','망원동',28000,'서울 마포구 망원로 51','12:00–23:00',['돼지갈비','된장찌개','냉면'],false,11],
+ ['s4','연남 장군 짬뽕','중식','연남동',13000,'서울 마포구 동교로 233','11:00–21:30',['차돌짬뽕','탕수육','볶음밥'],true,24],
+ ['s5','해운대 시골 밀면','한식','해운대',11000,'부산 해운대구 구남로 30','10:30–20:30',['물밀면','비빔밀면','만두'],false,0],
+ ['s6','성수 골목 스시','일식','성수동',45000,'서울 성동구 연무장길 12','12:00–22:00',['오마카세 런치','연어초밥','미소장국'],false,3],
+ ['s7','을지로 옛날 떡볶이','분식','을지로',7000,'서울 중구 을지로 157','11:00–20:00',['국물떡볶이','순대','김말이'],false,9],
+ ['s8','연남 명동 파스타','양식','연남동',22000,'서울 마포구 연남로 5','11:30–22:00',['봉골레','라구 파스타','티라미수'],false,2],
+ ['s9','망원 왕 카페','카페','망원동',6500,'서울 마포구 포은로 70','10:00–22:00',['아인슈페너','크로플','말차라떼'],false,0],
+ ['s10','성수 볼링 펍','놀거리','성수동',18000,'서울 성동구 성수일로 77','14:00–02:00',['볼링 1게임','감자튀김','하이볼'],false,0],
+ ['s11','을지로 삼대째 평양냉면','한식','을지로',16000,'서울 중구 창경궁로 62','11:00–21:00',['물냉면','수육','녹두전'],true,14],
+ ['s12','해운대 원조 돼지국밥','한식','해운대',10000,'부산 해운대구 중동1로 9','00:00–24:00',['돼지국밥','수육백반','부추무침'],true,5]
+];
+const USERS=[['먹보곰',7,'#e2572c'],['을지로토박이',5,'#3b7dd8'],['국밥충',6,'#7b4bb7'],['면요정',4,'#2e9d6a'],['배고픈직장인',3,'#c98a1b'],['혼밥러',2,'#f06292']];
+const TXT=['줄이 길어도 기다릴 만했어요. 국물이 진하고 양이 많아요.','사장님이 친절하시고 반찬 리필이 자유로워요. 재방문 의사 있음.','분위기는 허름한데 맛은 확실함. 현금 결제하면 서비스 주세요.','기대보다는 평범했어요. 그래도 가격 생각하면 괜찮아요.','회식으로 갔는데 다들 만족했어요. 예약하고 가세요.','혼밥하기 좋아요. 바 좌석이 있어서 눈치 안 보여요.'];
+function seed(){
+ const shops=SAMPLE.map(([id,name,cat,area,price,addr,hours,dishes,sj,wait],i)=>({id,name,cat,area,price,addr,hours,sj,wait,views:800+i*137,dist:(0.2+((i*37)%30)/10).toFixed(1),dishes:dishes.map((n,k)=>({n,price:Math.round(price*(k?0.8:1)/500)*500,rec:60-k*17+i})),deals:[{id:id+'d1',title:`${dishes[0]} 2인 세트`,price:Math.round(price*1.6/100)*100,orig:price*2,sold:120+i*41},{id:id+'d2',title:`${won(10000)} 금액권`,price:8900,orig:10000,sold:300+i*13}],free:i%3===0}));
+ const reviews=[];let n=0;
+ shops.forEach((s,i)=>{for(let k=0;k<3+(i%4);k++){const u=USERS[(i+k)%USERS.length];const st=[5,4,5,3,4,5][(i+k)%6];reviews.push({id:'r'+(n++),shop:s.id,user:u[0],lv:u[1],col:u[2],stars:st,taste:Math.min(5,st+(k%2)),mood:Math.max(1,st-(k%3?1:0)),service:st,spend:Math.round(s.price*(0.9+k*0.1)/1000)*1000,text:TXT[(i*2+k)%TXT.length],dishes:[s.dishes[k%3].n],pics:k%2?2:1,photos:[],likes:3+((i*7+k*5)%40),liked:false,date:`2026-12-${String(19-((i+k)%18)).padStart(2,'0')}`,reply:k===0&&s.sj?'찾아주셔서 감사합니다! 다음에 오시면 사이다 서비스 드릴게요.':''})}});
+ return {area:'성수동',all:true,tab:'home',cat:'all',sort:'추천순',price:'전체',onlySj:false,q:'',shopId:null,rankTab:'선정',dealTab:'공동구매',shops,reviews,me:{name:'나',points:120,favs:['s2'],checkins:['s2','s4'],coupons:[],resv:[],queues:[],follow:['국밥충'],applied:[],myShop:'s2'}};
+}
+let S;
+const start=d=>{S=d&&d.shops?d:seed();window.claude?.hot?.snapshot?.(()=>S);boot()};
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const rvOf=id=>S.reviews.filter(r=>r.shop===id);
+const score=s=>{const r=rvOf(s.id);return{st:avg(r.map(x=>x.stars)),t:avg(r.map(x=>x.taste)),m:avg(r.map(x=>x.mood)),sv:avg(r.map(x=>x.service)),n:r.length,spend:Math.round(avg(r.map(x=>x.spend))/100)*100||s.price}};
+const starStr=v=>'★★★★★'.slice(0,Math.round(v))+'☆☆☆☆☆'.slice(0,5-Math.round(v));
+const shopById=id=>S.shops.find(s=>s.id===id);
+const LEVELS=[0,50,150,300,600,1000,1600,2500];
+const myLv=()=>{let l=1;LEVELS.forEach((p,i)=>{if(S.me.points>=p)l=i+1});return l};
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2200)}
+function save(){window.claude?.hot?.snapshot?.(()=>S)}
+let DB=null,USR=null,UID=null,AST=null,MODE='local',meReady=false,names={};const viewed=new Set();
+const canWrite=()=>{if(MODE==='db'&&!UID){if(window.DP_ACC){toast('로그인하면 쓸 수 있어요');window.DP_ACC.login()}else toast('로그인해야 쓸 수 있어요');return false}return true};
+function saveMe(){if(MODE!=='db'||!UID||!meReady)return;const m={...S.me};DB.doc(`data/users/${UID}/profile`).set(m).catch(e=>toast('저장 실패: '+(e?.message||'')))}
+function saveShop(s,f){if(MODE!=='db')return;DB.doc('shops/'+s.id).update(f).catch(e=>toast('저장 실패: '+(e?.message||'')))}
+function saveReview(r,f){if(MODE!=='db')return;DB.doc('reviews/'+r.id).update(f).catch(e=>toast('저장 실패: '+(e?.message||'')))}
+function addDoc(col,id,o){if(MODE!=='db')return Promise.resolve();return DB.doc(col+'/'+id).set(o).catch(e=>{toast('저장 실패: '+(e?.message||''));throw e})}
+const ME0={points:0,favs:[],checkins:[],coupons:[],resv:[],queues:[],follow:[],applied:[],liked:[],myShop:''};
+function nameOf(r){if(UID&&r.uid===UID)return '나';return r.nick||names[r.uid]||'손님'}
+async function resolveNames(){if(!USR)return;const ids=[...new Set(S.reviews.map(r=>r.uid).filter(x=>x&&!x.startsWith('sample')&&!(x in names)))];if(!ids.length)return;try{const ps=await USR.profiles(ids);ids.forEach(i=>names[i]=ps?.[i]?.name||'');S.reviews.forEach(r=>r.user=nameOf(r));render()}catch(e){}}
+async function connect(){
+ let c=window.claude;if(!c?.use){if(window.DP_READY)c=await window.DP_READY;if(!c?.use)return}
+ const db=await c.use('db');if(!db)return;
+ DB=db;MODE='db';USR=await c.use('user');try{UID=USR?await USR.id():null}catch(e){UID=null}
+ try{AST=await c.use('assets')}catch(e){AST=null}
+ S.shops=[];S.reviews=[];S.me={...ME0};S.loading=true;render();
+ const to=setTimeout(()=>{if(S.loading){S.loading=false;S.slow=true;render()}},10000);
+ DB.collection('shops').onSnapshot(q=>{clearTimeout(to);S.loading=false;S.slow=false;S.shops=q.docs.map(d=>({...JSON.parse(JSON.stringify(d.data())),id:d.id}));render()},e=>{clearTimeout(to);S.loading=false;S.slow=true;render()});
+ DB.collection('reviews').onSnapshot(q=>{S.reviews=q.docs.map(d=>{const r={...JSON.parse(JSON.stringify(d.data())),id:d.id};r.photos=r.photos||[];r.pics=r.pics||0;r.dishes=r.dishes||[];r.likes=r.likes||0;r.text=r.text||'';r.user=nameOf(r);return r});render();resolveNames()});
+ if(UID)DB.doc(`data/users/${UID}/profile`).onSnapshot(sn=>{if(sn.metadata?.fromCache&&!sn.exists)return;S.me={...ME0,...(sn.exists?JSON.parse(JSON.stringify(sn.data())):{})};meReady=true;render()});
+}
+function addPts(n,why){S.me.points=(S.me.points||0)+n;saveMe();toast(`${why} · 포인트 +${n}`)}
+
+function shopCard(s){const c=score(s);return `<button class="shop" data-go="${esc(s.id)}"><div class="ph">${pic(s.cat,[...s.id].reduce((a,c)=>a+c.charCodeAt(0),0))}</div><div><h3>${esc(s.name)}</h3><div class="row"><span class="stars">${starStr(c.st)}</span><b>${c.st.toFixed(1)}</b><span class="meta">리뷰 ${c.n}</span></div><div class="meta">${esc(s.cat)} · ${esc(s.area)} · 1인 ${won(c.spend)} · ${s.dist}km</div><div style="margin-top:4px">${s.sj?'<span class="badge b-sj">대중품평 선정</span>':''}${s.deals.length?'<span class="badge b-deal">공구 '+won(s.deals[0].price)+'</span>':''}${s.wait?`<span class="badge b-q">대기 ${s.wait}팀</span>`:''}</div></div></button>`}
+
+function filtered(){let L=S.shops.filter(s=>(S.all||s.area===S.area));
+ if(S.cat!=='all')L=L.filter(s=>s.cat===S.cat);
+ if(S.onlySj)L=L.filter(s=>s.sj);
+ if(S.price!=='전체'){const [a,b]={'1만원 이하':[0,10000],'1~2만원':[10001,20000],'2만원 이상':[20001,1e9]}[S.price];L=L.filter(s=>score(s).spend>=a&&score(s).spend<=b)}
+ if(S.q){const q=S.q.toLowerCase();L=L.filter(s=>(s.name+s.cat+s.area+s.dishes.map(d=>d.n).join()).toLowerCase().includes(q))}
+ const k={추천순:s=>-(score(s).st*10+score(s).n+(s.sj?5:0)),별점순:s=>-score(s).st,가까운순:s=>+s.dist,리뷰많은순:s=>-score(s).n,가격낮은순:s=>score(s).spend}[S.sort];
+ return L.sort((a,b)=>k(a)-k(b))}
+
+function vHome(){const L=filtered();const hero=`<section class="hero2"><img src="${LOGO_BIG}" alt="대중품평"><p>우리 동네 진짜 맛집, 대중이 매긴 별점</p><div class="herostat"><span><b>${S.shops.length}</b>곳</span><span><b>${S.reviews.length}</b>개 리뷰</span><span><b>${S.shops.filter(s=>s.sj).length}</b>곳 선정</span></div></section>`;const deals=S.shops.filter(s=>S.all||s.area===S.area).flatMap(s=>s.deals.slice(0,1).map(d=>({...d,s})));
+ return (S.q?'':hero)+`<div class="cats">${CATS.map(([k,l,c])=>`<button class="cat ${S.cat===k?'on':''}" data-cat="${k}"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="19" fill="${c}" opacity=".16"/><circle cx="21" cy="21" r="10" fill="${c}"/></svg>${l}</button>`).join('')}</div>
+ ${S.q?`<p class="note-s">"${esc(S.q)}" 검색 결과 ${L.length}곳 <button class="chip" data-clearq>검색 지우기</button></p>`:`<h2>오늘의 공동구매</h2><div class="deals">${deals.map(d=>`<button class="deal" data-buy="${esc(d.id)}"><div class="ph">${pic(d.s.cat,d.sold)}</div><div class="t"><b>${esc(d.s.name)}</b><div class="meta">${esc(d.title)}</div><span class="price">${won(d.price)}</span><span class="orig">${won(d.orig)}</span><div class="meta">${d.sold.toLocaleString()}명 구매</div></div></button>`).join('')}</div>`}
+ <h2>${S.all?'전국':esc(S.area)} 맛집</h2>
+ <div class="chips">${['추천순','별점순','가까운순','리뷰많은순','가격낮은순'].map(x=>`<button class="chip ${S.sort===x?'on':''}" data-sort="${x}">${x}</button>`).join('')}</div>
+ <div class="chips">${['전체','1만원 이하','1~2만원','2만원 이상'].map(x=>`<button class="chip ${S.price===x?'on':''}" data-price="${x}">${x}</button>`).join('')}<button class="chip ${S.onlySj?'on':''}" data-sj>선정 맛집만</button></div>
+ <div class="list" id="list">${L.map(shopCard).join('')||(S.shops.length?'<p class="empty">조건에 맞는 가게가 없어요. 필터를 줄여 보세요.</p>':'<div class="panel"><p class="empty">아직 등록된 가게가 없어요.</p><button class="btn full" data-newshop>첫 가게 등록하기</button></div>')}</div>
+ <p class="note-s">처음 들어 있는 가게와 리뷰는 예시 데이터예요.</p>`}
+
+function vShop(){const s=shopById(S.shopId);if(!s)return vHome();const c=score(s);const R=rvOf(s.id).sort((a,b)=>b.date.localeCompare(a.date));const fav=S.me.favs.includes(s.id);const ck=S.me.checkins.includes(s.id);const q=S.me.queues.find(x=>x.shop===s.id);
+ const maxRec=Math.max(...s.dishes.map(d=>d.rec));
+ return `<div class="hero">${pic(s.cat,7)}<button class="back" data-back>‹ 목록</button></div>
+ <div class="panel"><div class="row">${s.sj?'<span class="badge b-sj">대중품평 선정</span>':''}<span class="meta">${esc(s.cat)} · ${esc(s.area)} · 조회 ${s.views.toLocaleString()}</span></div>
+ <h2 style="margin:6px 0">${esc(s.name)}</h2>
+ <div class="row"><span class="big">${c.st.toFixed(1)}</span><span class="stars" style="font-size:20px">${starStr(c.st)}</span><span class="meta">리뷰 ${c.n}개 · 1인 평균 ${won(c.spend)}</span></div>
+ <div class="sub3"><div>맛<b>${c.t.toFixed(1)}</b></div><div>분위기<b>${c.m.toFixed(1)}</b></div><div>서비스<b>${c.sv.toFixed(1)}</b></div></div>
+ <p class="meta" style="margin:10px 0 0">${esc(s.addr)} · ${s.dist}km<br>영업 ${esc(s.hours)}</p></div>
+ <div class="acts">
+  <button class="act ${fav?'on':''}" data-fav>${ic('heart',fav)}${fav?'찜함':'찜하기'}</button>
+  <button class="act" data-write>${ic('pen')}리뷰 쓰기</button>
+  <button class="act" data-resv>${ic('cal')}예약</button>
+  <button class="act ${q?'on':''}" data-queue>${ic('queue')}${q?'대기 '+q.no+'번':'줄서기'}</button>
+  <button class="act ${ck?'on':''}" data-check>${ic('stamp')}${ck?'도장 완료':'도장 찍기'}</button>
+  <button class="act" data-share>${ic('share')}공유</button>
+  <button class="act" data-fix>${ic('flag')}정보 수정</button>
+  <button class="act" data-call>${ic('phone')}전화</button>
+ </div>
+ ${s.deals.length?`<div class="panel"><h3>공동구매 · 쿠폰</h3>${s.deals.map(d=>`<div class="item"><div><b>${esc(d.title)}</b><div><span class="price">${won(d.price)}</span><span class="orig">${won(d.orig)}</span> <span class="meta">${d.sold.toLocaleString()}명 구매</span></div></div><button class="btn" data-buy="${esc(d.id)}">구매</button></div>`).join('')}</div>`:''}
+ <div class="panel"><h3>네티즌 추천 메뉴</h3>${s.dishes.map(d=>`<div class="dish" style="display:block"><div style="display:flex;justify-content:space-between"><span>${esc(d.n)} <span class="meta">${won(d.price)}</span></span><span class="meta">${d.rec}명 추천</span></div><div class="bar"><i style="width:${d.rec/maxRec*100}%"></i></div></div>`).join('')}</div>
+ <div class="panel"><div class="row" style="justify-content:space-between"><h3>리뷰 ${R.length}</h3><button class="btn" data-write>리뷰 쓰기</button></div>${R.map(rvHtml).join('')}</div>`}
+
+function rvHtml(r,withShop){const s=shopById(r.shop);const pics=[...r.photos.map(u=>`<img src="${esc(/^(data:image\/|https:|\/)/.test(String(u))?u:'/_blob/'+u)}" alt="리뷰 사진">`),...Array.from({length:r.pics},(_,i)=>`<div class="ph">${pic(s.cat,r.id.length+i*13+r.likes)}</div>`)].join('');
+ return `<div class="rv"><div class="row"><div class="av" style="background:${esc(r.col||'#e0a800')}">${esc(r.user[0])}</div><div style="flex:1"><b>${esc(r.user)}</b> <span class="lv">Lv${r.lv}</span>${r.user!=='나'?` <button class="chip" style="min-height:30px;padding:0 10px" data-follow="${esc(r.user)}">${S.me.follow.includes(r.user)?'팔로잉':'+ 팔로우'}</button>`:''}<div class="meta"><span class="stars">${starStr(r.stars)}</span> 맛 ${r.taste} · 분위기 ${r.mood} · 서비스 ${r.service} · 1인 ${won(r.spend)}</div></div></div>
+ ${withShop?`<button class="chip" style="margin-top:6px" data-go="${esc(s.id)}">${esc(s.name)} ›</button>`:''}
+ <p style="margin:8px 0 0">${esc(r.text)}</p>${r.dishes.length?`<div class="meta">추천: ${r.dishes.map(esc).join(', ')}</div>`:''}
+ ${pics?`<div class="pics">${pics}</div>`:''}
+ ${r.reply?`<div class="reply"><b>사장님 답글</b> ${esc(r.reply)}</div>`:''}
+ <div class="row" style="justify-content:space-between"><span class="meta">${esc(r.date)}</span><button class="like ${S.me.liked?.includes(r.id)?'on':''}" data-like="${esc(r.id)}">도움돼요 ${r.likes}</button></div></div>`}
+
+function vRank(){const tabs=['선정','인기','별점','핫플'];let L=S.shops.slice();
+ if(S.rankTab==='선정')L=L.filter(s=>s.sj).sort((a,b)=>score(b).st-score(a).st);
+ if(S.rankTab==='인기')L.sort((a,b)=>b.views-a.views);
+ if(S.rankTab==='별점')L=L.filter(s=>score(s).n>=3).sort((a,b)=>score(b).st-score(a).st);
+ if(S.rankTab==='핫플')L.sort((a,b)=>(b.wait+score(b).n)-(a.wait+score(a).n));
+ return `${S.rankTab==='선정'?`<div class="plaque" style="margin-top:4px"><div class="j">2027 올해의 맛집</div><div class="wm">대중품평 선정</div><div style="font-size:14px">리뷰 수, 별점, 재방문을 합쳐 매년 뽑아요</div></div>`:''}
+ <h2>맛집 랭킹</h2><div class="seg">${tabs.map(t=>`<button class="${S.rankTab===t?'on':''}" data-rank="${t}">${{선정:'선정 맛집',인기:'인기순',별점:'별점순',핫플:'지금 핫플'}[t]}</button>`).join('')}</div>
+ <div class="list" style="margin-top:10px">${L.map((s,i)=>{const c=score(s);return `<button class="rank" data-go="${esc(s.id)}"><span class="n">${i+1}</span><div class="ph">${pic(s.cat,i+3)}</div><div><b>${esc(s.name)}</b><div class="row"><span class="stars">${starStr(c.st)}</span><span class="meta">${c.st.toFixed(1)} · 리뷰 ${c.n}</span></div><div class="meta">${esc(s.area)} · ${esc(s.cat)} · 1인 ${won(c.spend)}</div></div></button>`}).join('')}</div>`}
+
+function vDeals(){const tabs=['공동구매','공짜로 먹기'];
+ const body=S.dealTab==='공동구매'?`<div class="list">${S.shops.flatMap(s=>s.deals.map(d=>`<div class="shop" style="cursor:default"><div class="ph">${pic(s.cat,d.sold)}</div><div><b>${esc(d.title)}</b><div class="meta">${esc(s.name)} · ${esc(s.area)}</div><div><span class="price">${won(d.price)}</span><span class="orig">${won(d.orig)}</span> <span class="badge b-deal">${Math.round((1-d.price/d.orig)*100)}%</span></div><div class="row" style="justify-content:space-between"><span class="meta">${d.sold.toLocaleString()}명 구매</span><button class="btn" data-buy="${esc(d.id)}">구매</button></div></div></div>`)).join('')}</div>`
+ :`<p class="meta">가게가 내놓은 무료 체험에 응모하고, 당첨되면 먹고 리뷰를 남기는 제도예요. Lv3 이상 응모 가능.</p><div class="list">${S.shops.filter(s=>s.free).map(s=>{const ap=S.me.applied.includes(s.id);return `<div class="shop" style="cursor:default"><div class="ph">${pic(s.cat,11)}</div><div><b>${esc(s.name)}</b><div class="meta">${esc(s.dishes[0].n)} 2인분 무료 · 5명 모집</div><div class="meta">응모 ${(s.views/9|0)}명 · 12월 27일 발표</div><button class="btn ${ap?'g':''}" style="margin-top:6px" data-apply="${esc(s.id)}" ${ap?'disabled':''}>${ap?'응모 완료':'응모하기'}</button></div></div>`}).join('')}</div>`;
+ return `<h2>할인 · 쿠폰</h2><div class="seg">${tabs.map(t=>`<button class="${S.dealTab===t?'on':''}" data-dtab="${t}">${t}</button>`).join('')}</div><div style="margin-top:10px">${body}</div>`}
+
+function vFeed(){const R=S.reviews.slice().sort((a,b)=>(S.me.follow.includes(b.user)-S.me.follow.includes(a.user))||b.likes-a.likes).slice(0,24);
+ return `<h2>먹방 노트</h2><p class="meta" style="margin-top:-4px">팔로우한 사람의 리뷰가 먼저 보여요.</p><div class="feed">${R.map(r=>{const s=shopById(r.shop);return `<button class="note" data-rv="${esc(r.id)}"><div class="ph">${r.photos[0]?`<img src="${esc(String(r.photos[0]).startsWith('data:image/')?r.photos[0]:'/_blob/'+r.photos[0])}" alt="" style="width:100%;height:100%;object-fit:cover">`:pic(s.cat,r.likes)}</div><div class="t"><b>${esc(s.name)}</b><div>${esc(r.text.slice(0,38))}…</div><div class="meta">${esc(r.user)} · 도움돼요 ${r.likes}</div></div></button>`}).join('')}</div>`}
+
+function vMe(){const lv=myLv(),next=LEVELS[lv]??LEVELS[LEVELS.length-1],prev=LEVELS[lv-1];const mine=S.reviews.filter(r=>r.user==='나');const m=S.me;const own=shopById(m.myShop)||S.shops[0];
+ const stamps=Array.from({length:10},(_,i)=>{const s=shopById(m.checkins[i]);return `<div class="stamp ${s?'on':''}">${s?esc(s.name.split(' ').pop()):i+1}</div>`}).join('');
+ const R=own?rvOf(own.id):[];const oc=own?score(own):{};
+ const fb=window.DP_ACC,acct=fb?(fb.user?`<div class="note-s" style="display:flex;gap:8px;align-items:center;justify-content:space-between">${esc(fb.user.name||'회원')} 님으로 로그인했어요 <button class="chip" data-fblogout>로그아웃</button></div>`:`<div class="note-s" style="display:flex;gap:8px;align-items:center;justify-content:space-between">로그인하면 리뷰·찜·예약이 저장돼요 <span><button class="chip" data-fblogin>로그인</button> <button class="chip" data-fbjoin>회원가입</button></span></div>`):'';
+return acct+`<div class="me"><div class="av">나</div><div><div class="row"><b style="font-size:20px">${esc(fb?.user?.name||'미식 탐험가')}</b><span class="lv">Lv${lv}</span></div><div>포인트 ${m.points} · 다음 등급까지 ${Math.max(0,next-m.points)}</div><div class="prog"><i style="width:${Math.min(100,(m.points-prev)/Math.max(1,next-prev)*100)}%"></i></div></div></div>
+ <div class="grid4"><button data-goto="mine"><b>${mine.length}</b>내 리뷰</button><button data-goto="favs"><b>${m.favs.length}</b>찜</button><button data-goto="coupons"><b>${m.coupons.filter(c=>!c.used).length}</b>쿠폰함</button><button data-goto="bookings"><b>${m.resv.length+m.queues.length}</b>예약·대기</button></div>
+ <h2>도장판</h2><div class="panel"><div class="stampboard">${stamps}</div><p class="note-s">가게에서 도장을 10개 모으면 Lv 보너스 포인트 100을 드려요.</p></div>
+ <h2 id="mine">내 리뷰</h2><div class="panel">${mine.map(r=>rvHtml(r,true)).join('')||'<p class="empty">아직 쓴 리뷰가 없어요. 가게에서 리뷰 쓰기를 눌러 보세요.</p>'}</div>
+ <h2 id="favs">찜한 가게</h2><div class="list">${m.favs.map(id=>shopCard(shopById(id))).join('')||'<p class="empty">찜한 가게가 없어요.</p>'}</div>
+ <h2 id="coupons">쿠폰함</h2><div class="panel">${m.coupons.map((c,i)=>`<div class="item"><div><b>${esc(c.title)}</b><div class="meta">${esc(c.shop)} · ${c.used?'사용 완료':'사용 가능'}</div></div><button class="btn ${c.used?'g':''}" data-coupon="${i}">${c.used?'보기':'사용하기'}</button></div>`).join('')||'<p class="empty">산 쿠폰이 없어요.</p>'}</div>
+ <h2 id="bookings">예약 · 대기</h2><div class="panel">${[...m.resv.map((r,i)=>`<div class="item"><div><b>${esc(r.shop)}</b><div class="meta">예약 ${esc(r.date)} ${esc(r.time)} · ${r.n}명</div></div><button class="btn g" data-cancelresv="${i}">취소</button></div>`),...m.queues.map((q,i)=>`<div class="item"><div><b>${esc(shopById(q.shop).name)}</b><div class="meta">대기 ${q.no}번 · 앞에 ${shopById(q.shop).wait}팀</div></div><button class="btn g" data-cancelq="${i}">취소</button></div>`)].join('')||'<p class="empty">예약이나 대기 중인 곳이 없어요.</p>'}</div>
+ <h2>사장님 센터</h2>${!own?`<div class="panel"><p class="empty">아직 가게가 없어요.</p><button class="btn full" data-newshop>새 가게 등록</button></div>`:`<div class="panel"><div class="row" style="justify-content:space-between"><b>${esc(own.name)}</b><select id="myshop" style="width:auto">${S.shops.map(s=>`<option value="${esc(s.id)}" ${s.id===own.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div>
+ <div class="sub3"><div>별점<b>${oc.st.toFixed(1)}</b></div><div>리뷰<b>${oc.n}</b></div><div>조회<b>${own.views.toLocaleString()}</b></div></div>
+ <div class="sub3"><div>쿠폰 판매<b>${own.deals.reduce((a,d)=>a+d.sold,0).toLocaleString()}</b></div><div>지금 대기<b>${own.wait}팀</b></div><div>답글 대기<b>${R.filter(r=>!r.reply).length}</b></div></div>
+ ${R.filter(r=>!r.reply).slice(0,4).map(r=>`<div class="item"><div><b>${esc(r.user)}</b> <span class="stars">${starStr(r.stars)}</span><div class="meta">${esc(r.text.slice(0,40))}</div></div><button class="btn" data-replyto="${esc(r.id)}">답글</button></div>`).join('')}
+ <div class="row" style="margin-top:10px"><button class="btn g" data-calln>다음 손님 호출</button><button class="btn g" data-newdeal>쿠폰 만들기</button><button class="btn" data-newshop>새 가게 등록</button></div></div>`}
+ <p class="note-s">모든 숫자는 시제품용 예시예요. 결제, 전화, 공유는 실제로 일어나지 않아요.</p>`}
+
+const VIEWS={home:vHome,rank:vRank,deals:vDeals,feed:vFeed,me:vMe};
+const TABS=[['home','홈','home'],['rank','랭킹','rank'],['deals','할인','deal'],['feed','노트','feed'],['me','내 정보','me']];
+function render(){ $('#area').innerHTML=['<option value="*">전국</option>',...AREAS.map(a=>`<option ${!S.all&&S.area===a?'selected':''}>${a}</option>`)].join('');if(S.all)$('#area').value='*';
+ $('#tabs').innerHTML=TABS.map(([k,l,i])=>`<button class="${S.tab===k&&!S.shopId?'on':''}" data-tab="${k}">${ic(i)}${l}</button>`).join('');
+ $('#view').innerHTML=(S.loading?'<p class="empty">가게 목록을 불러오는 중이에요…</p>':'')+(S.slow?'<p class="empty">연결이 늦어요. 잠시 뒤 새로고침해 주세요.</p>':'')+(MODE==='db'&&!UID?'<p class="note-s" style="text-align:center">로그인하면 리뷰, 찜, 쿠폰을 쓸 수 있어요.</p>':'')+(S.loading?'':(S.shopId?vShop():VIEWS[S.tab]()));save()}
+
+/* sheets */
+function sheet(h){$('#sheetIn').innerHTML=h;$('#sheet').hidden=false;$('#sheetIn').querySelector('input,textarea,select,button')?.focus()}
+function close(){$('#sheet').hidden=true}
+function starPick(id,label,v=5){return `<label>${label}</label><div class="starpick" data-pick="${id}" data-v="${v}">${[1,2,3,4,5].map(i=>`<button type="button" data-sv="${i}" class="${i<=v?'on':''}" aria-label="${i}점">★</button>`).join('')}</div>`}
+let pendPhotos=[],pendBlobs=[];
+function writeSheet(){if(!canWrite())return;const s=shopById(S.shopId);pendPhotos=[];pendBlobs=[];sheet(`<h3>${esc(s.name)} 리뷰 쓰기</h3><form id="rvform">${starPick('stars','총점')}${starPick('taste','맛')}${starPick('mood','분위기')}${starPick('service','서비스')}
+ <label for="spend">1인당 쓴 돈</label><input id="spend" type="number" inputmode="numeric" value="${Math.round(score(s).spend/500)*500}" min="0" step="any">
+ <label>추천 메뉴</label><div class="chips">${s.dishes.map(d=>`<button type="button" class="chip" data-dish="${esc(d.n)}">${esc(d.n)}</button>`).join('')}</div>
+ <label for="rvtext">후기</label><textarea id="rvtext" placeholder="맛, 양, 분위기, 웨이팅까지 솔직하게 써 주세요" required></textarea>
+ ${MODE==="db"&&!AST?"":`<label for="rvpic">사진 (사진을 올리면 포인트 +10)</label><input id="rvpic" type="file" accept="image/*" multiple>`}
+ <div class="pics" id="pv"></div>
+ <div class="row" style="margin-top:14px"><button type="button" class="btn g" data-close>취소</button><button class="btn" style="flex:1">올리기</button></div></form>`)}
+function resvSheet(){const s=shopById(S.shopId);sheet(`<h3>${esc(s.name)} 예약</h3><form id="resvform"><label for="rdate">날짜</label><input id="rdate" type="date" value="${today()}" min="${today()}"><label for="rtime">시간</label><select id="rtime">${['12:00','12:30','13:00','18:00','18:30','19:00','19:30','20:00'].map(t=>`<option>${t}</option>`).join('')}</select><label for="rn">인원</label><input id="rn" type="number" value="2" min="1" max="20"><label for="rmemo">요청 사항</label><input id="rmemo" type="text" placeholder="아기 의자, 창가 자리 등"><div class="row" style="margin-top:14px"><button type="button" class="btn g" data-close>취소</button><button class="btn" style="flex:1">예약 신청</button></div></form>`)}
+function couponSheet(i){const c=S.me.coupons[i];let cells='';const h=[...c.code].reduce((a,ch)=>a*31+ch.charCodeAt(0)>>>0,7);for(let y=0;y<11;y++)for(let x=0;x<11;x++){const corner=(x<3&&y<3)||(x>7&&y<3)||(x<3&&y>7);if(corner?((x%2==0)!==(y%2==0))||x==1&&y==1||x==9&&y==1||x==1&&y==9:((h>>((x*7+y*3)%29))&1))cells+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
+ sheet(`<h3>${esc(c.title)}</h3><p class="meta">${esc(c.shop)}</p><svg class="qr" viewBox="-1 -1 13 13" fill="currentColor"><rect x="-1" y="-1" width="13" height="13" fill="#fff"/><g fill="#111">${cells}</g></svg><p style="text-align:center;font:400 26px 'Black Han Sans',sans-serif;letter-spacing:.1em">${esc(c.code)}</p><p class="meta" style="text-align:center">계산할 때 직원에게 이 화면을 보여 주세요.</p><div class="row"><button class="btn g" data-close>닫기</button>${c.used?'':`<button class="btn" style="flex:1" data-usecoupon="${i}">사용 완료로 표시</button>`}</div>`)}
+
+function boot(){render();setTimeout(connect,0);
+ addEventListener('hashchange',route);route();
+ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-go]');if(!b)return;const d=b.dataset;if('fblogin' in d){window.DP_ACC?.login();return}if('fbjoin' in d){window.DP_ACC?.join();return}if('fblogout' in d){window.DP_ACC?.logout();return}
+  if(e.target===$('#sheet')){close();return}
+  if(d.tab){S.tab=d.tab;S.shopId=null;location.hash=d.tab;render();scrollTo(0,0)}
+  else if(d.go){S.shopId=d.go;if(MODE==='db'&&!viewed.has(d.go)){viewed.add(d.go);const s=shopById(d.go);if(s){s.views=(s.views||0)+1;saveShop(s,{views:s.views})}}close();render();scrollTo(0,0)}
+  else if('back' in d){S.shopId=null;render()}
+  else if(d.cat){S.cat=d.cat;render()}
+  else if(d.sort){S.sort=d.sort;render()}
+  else if(d.price){S.price=d.price;render()}
+  else if('sj' in d){S.onlySj=!S.onlySj;render()}
+  else if('clearq' in d){S.q='';$('#q').value='';render()}
+  else if(d.rank){S.rankTab=d.rank;render()}
+  else if(d.dtab){S.dealTab=d.dtab;render()}
+  else if('fav' in d){if(!canWrite())return;const f=S.me.favs,i=f.indexOf(S.shopId);i<0?f.push(S.shopId):f.splice(i,1);saveMe();toast(i<0?'찜 목록에 넣었어요':'찜을 뺐어요');render()}
+  else if('write' in d)writeSheet();
+  else if('resv' in d)resvSheet();
+  else if('queue' in d){if(!canWrite())return;const s=shopById(S.shopId),q=S.me.queues.find(x=>x.shop===s.id);if(q){toast(`이미 ${q.no}번이에요. 앞에 ${s.wait}팀`)}else{const no=100+s.wait+1+(s.views%40);S.me.queues.push({shop:s.id,no});s.wait++;saveShop(s,{wait:s.wait});saveMe();toast(`대기 ${no}번 받았어요. 차례가 오면 알려 드릴게요`);render()}}
+  else if('check' in d){if(!canWrite())return;if(S.me.checkins.includes(S.shopId))toast('이 가게는 이미 도장을 찍었어요');else{S.me.checkins.push(S.shopId);addPts(5,'도장 쾅');if(S.me.checkins.length===10)addPts(100,'도장판 완성');render()}}
+  else if('share' in d){const u=location.href.split('#')[0];navigator.clipboard?.writeText(`${shopById(S.shopId).name} - 대중품평 ${u}`).then(()=>toast('가게 링크를 복사했어요'),()=>toast('복사가 막혀 있어요'))}
+  else if('fix' in d)sheet(`<h3>가게 정보 수정 제보</h3><form id="fixform"><label for="fixk">무엇이 틀렸나요</label><select id="fixk"><option>영업시간</option><option>주소·위치</option><option>메뉴·가격</option><option>폐업했어요</option></select><label for="fixt">맞는 정보</label><textarea id="fixt" required></textarea><div class="row" style="margin-top:14px"><button type="button" class="btn g" data-close>취소</button><button class="btn" style="flex:1">보내기</button></div></form>`);
+  else if('call' in d)toast('시제품이라 전화는 걸리지 않아요');
+  else if(d.buy){const all=S.shops.flatMap(s=>s.deals.map(x=>({...x,s})));const x=all.find(y=>y.id===d.buy);sheet(`<h3>${esc(x.title)}</h3><p>${esc(x.s.name)}</p><p><span class="price">${won(x.price)}</span><span class="orig">${won(x.orig)}</span></p><p class="meta">구매 후 쿠폰함에 들어가요. 7일 안에 안 쓰면 전액 환불돼요. 시제품이라 실제 결제는 일어나지 않아요.</p><div class="row"><button class="btn g" data-close>닫기</button><button class="btn" style="flex:1" data-pay="${esc(x.id)}">${won(x.price)} 결제</button></div>`)}
+  else if(d.pay){if(!canWrite())return;const x=S.shops.flatMap(s=>s.deals.map(y=>({...y,s}))).find(y=>y.id===d.pay);x.s.deals.find(y=>y.id===d.pay).sold++;saveShop(x.s,{deals:x.s.deals});S.me.coupons.push({title:x.title,shop:x.s.name,code:String(Math.random()).slice(2,10),used:false});close();addPts(2,'쿠폰함에 넣었어요');render()}
+  else if(d.coupon)couponSheet(+d.coupon);
+  else if(d.usecoupon){S.me.coupons[+d.usecoupon].used=true;saveMe();close();toast('사용 완료로 표시했어요');render()}
+  else if(d.apply){if(myLv()<3){toast(`Lv3부터 응모할 수 있어요. 지금 Lv${myLv()}`)}else{S.me.applied.push(d.apply);saveMe();toast('응모했어요. 발표는 내 정보에서 확인');render()}}
+  else if(d.like){if(!canWrite())return;const r=S.reviews.find(x=>x.id===d.like);S.me.liked=S.me.liked||[];const i=S.me.liked.indexOf(r.id);i<0?S.me.liked.push(r.id):S.me.liked.splice(i,1);r.likes=Math.max(0,r.likes+(i<0?1:-1));saveReview(r,{likes:r.likes});saveMe();render()}
+  else if(d.follow){const f=S.me.follow,i=f.indexOf(d.follow);i<0?f.push(d.follow):f.splice(i,1);saveMe();render()}
+  else if(d.rv){const r=S.reviews.find(x=>x.id===d.rv);sheet(`<div>${rvHtml(r,true)}</div><button class="btn g full" data-close>닫기</button>`)}
+  else if(d.goto){document.getElementById(d.goto)?.scrollIntoView({behavior:'smooth'})}
+  else if(d.cancelresv){S.me.resv.splice(+d.cancelresv,1);saveMe();toast('예약을 취소했어요');render()}
+  else if(d.cancelq){const q=S.me.queues.splice(+d.cancelq,1)[0];{const s=shopById(q.shop);if(s){s.wait=Math.max(0,s.wait-1);saveShop(s,{wait:s.wait})}}saveMe();toast('줄서기를 취소했어요');render()}
+  else if(d.replyto){const r=S.reviews.find(x=>x.id===d.replyto);sheet(`<h3>사장님 답글</h3><p class="meta">${esc(r.user)}: ${esc(r.text)}</p><form id="replyform" data-id="${esc(r.id)}"><label for="rtext">답글</label><textarea id="rtext" required>찾아주셔서 감사합니다! </textarea><div class="row" style="margin-top:14px"><button type="button" class="btn g" data-close>취소</button><button class="btn" style="flex:1">답글 달기</button></div></form>`)}
+  else if('calln' in d){const s=shopById(S.me.myShop);if(s.wait>0){s.wait--;saveShop(s,{wait:s.wait});toast(`다음 손님을 불렀어요. 남은 대기 ${s.wait}팀`)}else toast('기다리는 손님이 없어요');render()}
+  else if('newdeal' in d)sheet(`<h3>쿠폰 만들기</h3><form id="dealform"><label for="dt">상품 이름</label><input id="dt" type="text" required placeholder="예: 점심 2인 세트"><label for="dp">판매가</label><input id="dp" type="number" required min="100" step="100"><label for="do">정가</label><input id="do" type="number" required min="100" step="100"><div class="row" style="margin-top:14px"><button type="button" class="btn g" data-close>취소</button><button class="btn" style="flex:1">올리기</button></div></form>`);
+  else if('newshop' in d)sheet(`<h3>새 가게 등록</h3><form id="shopform"><label for="sn">가게 이름</label><input id="sn" type="text" required><label for="sc">분류</label><select id="sc">${CATS.slice(1).map(c=>`<option>${c[0]}</option>`).join('')}</select><label for="sa">동네</label><select id="sa">${AREAS.map(a=>`<option>${a}</option>`).join('')}</select><label for="sad">주소</label><input id="sad" type="text" required><label for="sh">영업시간</label><input id="sh" type="text" value="11:00–21:00"><label for="sp">1인 가격</label><input id="sp" type="number" value="12000" step="500"><label for="sd">대표 메뉴 (쉼표로 구분)</label><input id="sd" type="text" required placeholder="김치찌개, 제육볶음, 계란말이"><div class="row" style="margin-top:14px"><button type="button" class="btn g" data-close>취소</button><button class="btn" style="flex:1">등록</button></div></form>`);
+  else if('close' in d)close();
+  else if(d.sv){const p=b.parentElement;p.dataset.v=d.sv;[...p.children].forEach((c,i)=>c.classList.toggle('on',i<+d.sv))}
+  else if(d.dish)b.classList.toggle('on');
+ });
+ $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')close()});
+ addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ $('#area').addEventListener('change',e=>{if(e.target.value==='*')S.all=true;else{S.all=false;S.area=e.target.value}S.shopId=null;S.tab='home';render()});
+ $('#sform').addEventListener('submit',e=>{e.preventDefault();S.q=$('#q').value.trim();S.shopId=null;S.tab='home';S.all=true;render()});
+ document.addEventListener('change',e=>{
+  if(e.target.id==='myshop'){S.me.myShop=e.target.value;saveMe();render()}
+  if(e.target.id==='rvpic'){[...e.target.files].slice(0,6).forEach(f=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,480/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.75);pendPhotos.push(u);c.toBlob(b=>b&&pendBlobs.push(b),'image/jpeg',.82);$('#pv').insertAdjacentHTML('beforeend',`<img src="${u}" alt="">`)};im.src=r.result};r.readAsDataURL(f)})}
+ });
+ document.addEventListener('submit',e=>{const f=e.target;if(f.id==='sform')return;e.preventDefault();const v=id=>$('#'+id).value;const pick=k=>+f.querySelector(`[data-pick="${k}"]`).dataset.v;
+  if(f.id==='rvform'){if(!canWrite())return;const s=shopById(S.shopId);const r={id:'r'+Date.now()+Math.random().toString(36).slice(2,6),shop:S.shopId,uid:UID||'local',user:'나',lv:myLv(),col:'#e0a800',stars:pick('stars'),taste:pick('taste'),mood:pick('mood'),service:pick('service'),spend:+v('spend')||0,text:v('rvtext').slice(0,2000),dishes:[...f.querySelectorAll('[data-dish].on')].map(x=>x.dataset.dish),pics:0,photos:[],likes:0,date:today(),ts:Date.now(),reply:''};
+   const btn=f.querySelector('button:not([type=button])');btn.disabled=true;btn.textContent='올리는 중…';
+   (async()=>{try{
+    if(MODE==='db'&&AST&&pendBlobs.length){for(const b of pendBlobs){const a=await AST.upload(b);r.photos.push(a.id)}}else if(MODE!=='db'){r.photos=pendPhotos.slice()}
+    const {user,...doc}=r;await addDoc('reviews',r.id,doc);if(MODE!=='db')S.reviews.push(r);
+    [...f.querySelectorAll('[data-dish].on')].forEach(x=>{const dd=s.dishes.find(y=>y.n===x.dataset.dish);if(dd)dd.rec++});saveShop(s,{dishes:s.dishes});
+    close();addPts(r.photos.length?20:10,'리뷰를 올렸어요');render()}catch(e){btn.disabled=false;btn.textContent='올리기'}})()}
+  if(f.id==='resvform'){if(!canWrite())return;S.me.resv.push({shop:shopById(S.shopId).name,date:v('rdate'),time:v('rtime'),n:+v('rn'),memo:v('rmemo')});saveMe();close();toast(`${v('rdate')} ${v('rtime')} ${v('rn')}명 예약 신청했어요`)}
+  if(f.id==='fixform'){if(!canWrite())return;addDoc('reports','f'+Date.now(),{shop:S.shopId,kind:v('fixk'),text:v('fixt').slice(0,1000),uid:UID||'',ts:Date.now()});close();addPts(3,'제보 고마워요')}
+  if(f.id==='replyform'){const rr=S.reviews.find(x=>x.id===f.dataset.id);rr.reply=v('rtext').slice(0,1000);saveReview(rr,{reply:rr.reply});close();toast('답글을 달았어요');render()}
+  if(f.id==='dealform'){const ms=shopById(S.me.myShop);ms.deals.push({id:'d'+Date.now(),title:v('dt'),price:+v('dp'),orig:+v('do'),sold:0});saveShop(ms,{deals:ms.deals});close();toast('쿠폰을 올렸어요. 할인 탭에 보여요');render()}
+  if(f.id==='shopform'){if(!canWrite())return;const id='s'+Date.now().toString(36);const price=+v('sp')||10000;const s={id,name:v('sn').slice(0,40),cat:v('sc'),area:v('sa'),price,addr:v('sad').slice(0,120),hours:v('sh').slice(0,40),sj:false,wait:0,views:0,dist:'0.5',free:false,deals:[],owner:UID||'',dishes:v('sd').split(',').map(x=>x.trim().slice(0,30)).filter(Boolean).slice(0,5).map((n,k)=>({n,price,rec:1}))};const {id:_,...doc}=s;addDoc('shops',id,doc).then(()=>{if(MODE!=='db')S.shops.push(s);S.me.myShop=id;saveMe();close();toast('가게를 등록했어요. 첫 리뷰를 기다려요');render()},()=>{})}
+ });
+}
+function route(){const h=location.hash.slice(1);if(VIEWS[h]&&h!==S.tab){S.tab=h;S.shopId=null;render()}}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
