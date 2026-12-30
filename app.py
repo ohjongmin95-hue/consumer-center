@@ -3177,8 +3177,13 @@ def admin_companies():
             (SELECT group_concat(name,', ') FROM company_users WHERE company_id=co.id AND user_id IS NOT NULL) AS social_staff,
             (SELECT COUNT(*) FROM cases WHERE company_id=co.id) AS n_cases
             FROM companies co ORDER BY CASE co.status WHEN 'pending' THEN 0 WHEN 'active' THEN 1 WHEN 'listed' THEN 2 ELSE 3 END,co.id DESC""").fetchall()
+        # 운영자 2026-12-30: 기업이 수백 곳이라 찾기·상태별로 보기 (목록은 화면에서만 거름)
+        st_counts={}
+        for r in companies:st_counts[r['status']]=st_counts.get(r['status'],0)+1
     claims={r['id']:r['name'] for r in companies if r['status']=='listed'}
-    return render_template('admin_companies.html',companies=companies,statuses=COMPANY_STATUSES,claims=claims,master_id=admin_setting('biz_master_id'))
+    q=' '.join(request.args.get('q','').split())[:60];st=request.args.get('st','')
+    shown=[r for r in companies if (not st or r['status']==st) and (not q or any(q.lower() in (r[k] or '').lower() for k in ('name','brand','aliases','biz_name','official_email','contact_email')))]
+    return render_template('admin_companies.html',companies=shown,all_count=len(companies),st_counts=st_counts,q=q,st=st,statuses=dict(COMPANY_STATUSES,listed='등록만'),claims=claims,master_id=admin_setting('biz_master_id'))
 
 # ---- 집단 피해 공동 대응 (/groups) -------------------------------------------
 # 같은 업체·같은 피해가 쌓이면 운영자가 공동 대응을 열고 피해자 참여 신청을 받음.
