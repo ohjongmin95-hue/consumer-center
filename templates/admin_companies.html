@@ -4,6 +4,8 @@
 <main class="cs-page">
   <h1 class="cs-title">기업</h1>
   <p class="cs-lead">기업은 <b>{{ url_for('biz_signup', _external=True) }}</b> 에서 가입을 신청해요. 사업자 정보를 확인한 뒤 승인해 주세요. 승인한 기업은 제보 화면의 <b>연결 기업</b>에서 고를 수 있고, 연결된 제보 중 기업 전달에 동의한 것만 그 기업에 보여요. <b>기업 화면 보기</b>를 누르면 그 기업 담당자가 보는 화면을 그대로 확인할 수 있어요.</p>
+  {# 운영자 2026-12-30: 목록을 먼저 보이게 — 등록·마스터 계정은 접어 둠 (기업이 없으면 펼침) #}
+  <details class="ad-add"{% if not all_count %} open{% endif %}><summary>기업 등록하기</summary><div class="ad-add-body">
   <form class="cs-panel cs-add" method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="create">
     <h2>기업 간편 등록</h2>
     <p class="cs-muted">등록한 기업은 제보 쓰기 화면에서 이름을 치면 바로 떠요. 이메일이나 휴대폰을 넣어 두면 그 기업 제보가 검토 뒤 자동으로 전달돼요. 등록만으로 기업에 아무것도 보내지 않아요.</p>
@@ -29,6 +31,8 @@
     <textarea name="rows" rows="5" required placeholder="오소보쇼핑 / 오소보, OSOBO / cs@osobo.co.kr / 01012345678 / pf.kakao.com/_osobo&#10;소보루피트니스 / / help@soborufit.kr" aria-label="여러 기업"></textarea>
     <button class="cs-btn cs-btn-main" type="submit">한 번에 등록</button>
   </form>
+  </div></details>
+  <details class="ad-add ad-add-sub"><summary>대표 마스터 계정 <small>{{ "사용 중 · " ~ master_id if master_id else "없음" }}</small></summary><div class="ad-add-body">
   <form class="cs-panel cs-add" method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="master">
     <h2>대표 마스터 계정 {% if master_id %}<span class="cs-status s3">사용 중 · {{ master_id }}</span>{% else %}<span class="cs-status">없음</span>{% endif %}</h2>
     <p class="cs-muted">기업 로그인 화면(<b>{{ url_for('biz_login', _external=True) }}</b>)에서 이 아이디로 들어가면 모든 기업의 화면을 골라 볼 수 있어요. 보기 전용이에요. 비밀번호를 다시 저장하면 이전 로그인은 끊겨요.</p>
@@ -41,6 +45,11 @@
   </form>
   {% if master_id %}<form method="post" class="biz-master-off"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="master_off"><button class="cs-btn" type="submit" onclick="return confirm('마스터 계정을 끌까요?')">마스터 계정 끄기</button></form>{% endif %}
 
+  </div></details>
+  {# 운영자 2026-12-30: 찾기 + 상태별 보기 #}
+  <form class="co-find" method="get" role="search"><input type="search" name="q" value="{{ q }}" placeholder="기업 이름·브랜드·이메일로 찾기" aria-label="기업 찾기">{% if st %}<input type="hidden" name="st" value="{{ st }}">{% endif %}</form>
+  <nav class="co-tabs" aria-label="상태별 보기"><a href="{{ url_for('admin_companies', q=q or None) }}"{% if not st %} class="on"{% endif %}>전체 <b>{{ all_count }}</b></a>{% for k in ('pending', 'active', 'listed', 'stopped', 'rejected') if st_counts.get(k) %}<a href="{{ url_for('admin_companies', st=k, q=q or None) }}"{% if st == k %} class="on"{% endif %}>{{ statuses[k] }} <b>{{ st_counts[k] }}</b></a>{% endfor %}</nav>
+  {% if q or st %}<p class="cs-muted co-found">{{ companies|length }}곳{% if q %} · '{{ q }}'{% endif %}</p>{% endif %}
   <div class="cs-table-wrap">
     <table class="cs-table cs-stack cs-stack-wide">
       <thead><tr><th>회사</th><th>담당자</th><th>상태</th><th>다른 이름 (제보에 적히는 이름)</th><th>담당자 비밀번호</th><th></th></tr></thead>
@@ -61,7 +70,7 @@
           {% if c['login_id'] or c['social_staff'] %}<form class="biz-actions" method="post" action="{{ url_for('admin_company_preview', company_id=c['id']) }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="cs-btn" type="submit">기업 화면 보기</button></form>{% endif %}</td>
       </tr>
       {% if c['statement_draft'] or c['statement'] %}<tr class="cs-subrow"><td colspan="6"><b>공식 입장</b>{% if c['statement_draft'] %} <span class="cs-pill">확인 요청 · {{ c['statement_draft_at'][:10] }}</span><p class="cs-text">{{ c['statement_draft'] }}</p><form class="biz-actions" method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ c['id'] }}"><button class="cs-btn cs-btn-main" name="action" value="statement_ok">그대로 공개</button><button class="cs-btn" name="action" value="statement_no">공개 안 함</button></form><p class="cs-hint">센터는 기업이 쓴 글을 고치지 않아요. 개인정보나 특정인 비방이 있으면 '공개 안 함'을 누르고 기업에 알려 주세요.</p>{% endif %}{% if c['statement'] %}<p class="cs-muted">지금 공개 중 ({{ c['statement_at'][:10] }}): {{ c['statement']|truncate(80) }}</p><form class="biz-actions" method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ c['id'] }}"><button class="cs-btn" name="action" value="statement_off" onclick="return confirm('공개된 공식 입장을 내릴까요?')">공개 내리기</button></form>{% endif %}</td></tr>{% endif %}
-      {% else %}<tr><td colspan="6" class="cs-empty">아직 등록된 기업이 없어요.</td></tr>{% endfor %}
+      {% else %}<tr><td colspan="6" class="cs-empty">{{ '찾는 기업이 없어요.' if q or st else '아직 등록된 기업이 없어요.' }}</td></tr>{% endfor %}
       </tbody>
     </table>
   </div>
