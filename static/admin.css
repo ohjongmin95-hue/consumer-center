@@ -1191,3 +1191,39 @@ body.console .jl-tabs a.jl-tab-reply.on{background:#3182F6!important;color:#fff!
 .art-mark-box{width:20px;height:20px;border-radius:6px;border:2px solid #D1D6DB;flex:none;box-sizing:border-box}
 .art-mark-btn.is-on{border-color:#FE9800;color:#191F28}
 .art-mark-btn.is-on .art-mark-box{border-color:#FE9800;background:#FE9800 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.6L12 5.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+/* 운영자 2026-12-30: 일괄 처리 막대 + 할 일 시트 (토스 바텀시트: 둥근 위 24, 목록 줄, 확인은 시트 안에서, 주 버튼 하나 h56 r16) */
+.jl-bulk{gap:12px;padding:10px 10px 10px 20px}
+.jl-bulk .jl-bulk-go{flex:1;height:48px;border:0;border-radius:14px;background:#FE9800;color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.jl-bulk .jl-bulk-go:active{background:#FB8800}
+.jl-sheet{position:fixed;inset:0;z-index:60}
+.jl-sheet[hidden]{display:none}
+.jl-sheet-dim{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.jl-sheet-box{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,100%);max-height:86vh;overflow:auto;box-sizing:border-box;padding:28px 24px calc(20px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:#fff;color:#191F28;text-align:left}
+@media(min-width:721px){.jl-sheet-box{bottom:50%;transform:translate(-50%,50%);border-radius:24px}}
+.jl-sheet-t{margin:0 0 8px;font-size:22px;line-height:31px;font-weight:700;color:#191F28}
+.jl-sheet-h{margin:20px 0 4px;font-size:13px;line-height:19.5px;font-weight:600;color:#8B95A1}.jl-sheet-h small{margin-left:4px;font-weight:400;font-size:13px}
+.jl-sheet-list{list-style:none;margin:0;padding:0}
+.jl-sheet-list button{display:flex;align-items:center;width:100%;min-height:52px;padding:0 4px;border:0;border-radius:12px;background:none;color:#191F28;font:inherit;font-size:17px;line-height:25.5px;text-align:left;cursor:pointer}
+.jl-sheet-list button:hover{background:#F9FAFB}.jl-sheet-list button:active{background:#F2F4F6}
+.jl-sheet-list button.is-danger{color:#F04452}
+.jl-sheet-note{margin:0;font-size:15px;line-height:22.5px;color:#6B7684}
+.jl-sheet-ck{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;font-size:15px;line-height:22.5px;color:#333D48;cursor:pointer}
+.jl-sheet-ck input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:2px solid #D1D6DB;border-radius:6px;cursor:pointer}
+.jl-sheet-ck input:checked{border-color:#F04452;background:#F04452 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.6L12 5.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.jl-sheet-ck[hidden]{display:none}
+.jl-sheet-main{display:block;width:100%;height:56px;margin:24px 0 0;border:0;border-radius:16px;background:#FE9800;color:#fff;font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.jl-sheet-main:active{background:#FB8800}
+.jl-sheet-main.is-danger{background:#F04452}.jl-sheet-main.is-danger:active{background:#E42939}
+.jl-sheet-main:disabled{opacity:.5}
+.jl-sheet-back{display:block;width:100%;height:48px;margin:8px 0 0;border:0;border-radius:12px;background:none;color:#6B7684;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.jl-sheet-back:active{background:#F2F4F6}
+body.jl-sheet-on{overflow:hidden}
+@media(max-width:720px){.jl-bulk{flex-wrap:nowrap;padding:10px 10px 10px 16px}.jl-bulk-n{flex-basis:auto}.jl-bulk .jl-bulk-go{flex:1}body.jl-bulk-on .jl-wrap{margin-bottom:96px}}
+.jl-sheet-pick .jl-sheet-list:first-of-type{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
+.cs-del-open{display:block;margin:4px 0 0 auto;height:40px;padding:0 12px;border:0;border-radius:10px;background:none;color:#8B95A1;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.cs-del-open:hover{color:#F04452;background:#FFF0F1}
+/* 운영자 2026-12-30: 제보 화면 다듬기 — 메시지 칸은 3줄로 시작해 쓰는 만큼 늘고, 보내기는 꽉 찬 연한 버튼 */
+body.console .cs-form textarea.cs-compose{min-height:96px;border:0;border-radius:12px;background:#F2F4F6;padding:14px 16px;font-size:15px;line-height:22.5px}
+body.console .cs-form textarea.cs-compose:focus{background:#fff;box-shadow:inset 0 0 0 2px #FE9800}
+body.console .cs-form textarea.cs-compose+.cs-btn{display:flex;align-items:center;justify-content:center;width:100%;height:48px;margin-top:8px;border-radius:12px;background:#FFF3E0;color:#F57800;font-weight:600}
+body.console .cs-form textarea.cs-compose+.cs-btn:active{background:#FFE0B0}

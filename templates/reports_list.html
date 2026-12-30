@@ -109,17 +109,38 @@
   </div>
   {% if bulk %}
   {# 일괄 처리: 고르면 아래에 막대가 떠요. 상태를 고르고 버튼 하나 (운영자 2026-11-13) #}
+  {# 운영자 2026-12-30: 토스식 — 고르면 아래 막대에 개수와 버튼 하나, 누르면 할 일 목록 시트 → 시트 안에서 확인 (삭제 포함) #}
   <form class="jl-bulk" id="bulk" method="post" action="{{ url_for('admin_reports_bulk') }}" hidden>
-    <input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}"><input type="hidden" name="act" value="">
     <p class="jl-bulk-n"><b id="bulk-n">0</b>건 골랐어요</p>
-    <select name="act" aria-label="고른 제보에 할 일">
-      <optgroup label="단계 바꾸기 (기업에 보내지는 않아요)">{% for st in statuses %}<option value="st:{{ st }}"{% if loop.index0 == 3 %} selected{% endif %}>단계: {{ stage_names()[loop.index0] }}</option>{% endfor %}</optgroup>
-      <optgroup label="기업 안내"><option value="forward" data-send="1">기업에 안내 보내기</option></optgroup>
-      <optgroup label="빼기"><option value="duplicate">중복으로 처리</option><option value="rejected">제외로 처리</option></optgroup>
-      <optgroup label="담당 기자 정하기">{% for n in staff_names %}<option value="as:{{ n }}">담당: {{ n }}</option>{% endfor %}<option value="as:">담당: 미배정</option></optgroup>
-    </select>
-    <button class="cs-btn cs-btn-main" type="submit">적용하기</button>
+    <button class="jl-bulk-go" type="button" data-sheet-open>할 일 고르기</button>
   </form>
+    <div class="jl-sheet" id="bulk-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="bulk-sheet-t">
+    <div class="jl-sheet-dim" data-sheet-close></div>
+    <div class="jl-sheet-box">
+      <div class="jl-sheet-pick">
+        <h2 class="jl-sheet-t" id="bulk-sheet-t"><span class="bulk-k">0</span>건에 할 일</h2>
+        <p class="jl-sheet-h">단계 바꾸기 <small>기업에는 보내지 않아요</small></p>
+        <ul class="jl-sheet-list">{% for st in statuses %}<li><button type="button" data-act="st:{{ st }}" data-q="{n}건의 단계를 '{{ stage_names()[loop.index0] }}'(으)로 바꿀까요?" data-btn="바꾸기">{{ stage_names()[loop.index0] }}</button></li>{% endfor %}</ul>
+        <p class="jl-sheet-h">담당 기자</p>
+        <ul class="jl-sheet-list">{% for n in staff_names %}<li><button type="button" data-act="as:{{ n }}" data-q="{n}건의 담당을 {{ n }} 기자로 정할까요?" data-btn="정하기">{{ n }}</button></li>{% endfor %}<li><button type="button" data-act="as:" data-q="{n}건의 담당을 비울까요?" data-btn="비우기">미배정</button></li></ul>
+        <p class="jl-sheet-h">처리</p>
+        <ul class="jl-sheet-list">
+          <li><button type="button" data-act="forward" data-q="{n}건을 기업에 안내할까요?" data-btn="안내 보내기" data-note="기업 담당자 화면이나 기업 메일로 바로 보내져요.">기업에 안내 보내기</button></li>
+          <li><button type="button" data-act="duplicate" data-q="{n}건을 중복으로 처리할까요?" data-btn="중복으로 처리하기">중복으로 처리</button></li>
+          <li><button type="button" data-act="rejected" data-q="{n}건을 제외로 처리할까요?" data-btn="제외로 처리하기">제외로 처리</button></li>
+          <li><button type="button" class="is-danger" data-act="delete" data-q="{n}건을 삭제할까요?" data-btn="삭제하기" data-note="첨부파일·메시지·메모·처리 기록까지 모두 지워지고 되돌릴 수 없어요.">삭제</button></li>
+        </ul>
+      </div>
+      <div class="jl-sheet-ok" hidden>
+        <h2 class="jl-sheet-t bulk-q"></h2>
+        <p class="jl-sheet-note" hidden></p>
+        <label class="jl-sheet-ck" hidden><input type="checkbox" name="confirm" value="1" form="bulk"><span>되돌릴 수 없다는 걸 확인했어요</span></label>
+        <button class="jl-sheet-main" type="submit" form="bulk">확인</button>
+        <button class="jl-sheet-back" type="button">다른 일 고르기</button>
+      </div>
+    </div>
+  </div>
   {% endif %}
   {% if pages > 1 %}
   <nav class="pager" aria-label="페이지">
@@ -131,20 +152,32 @@
   {% endif %}
 </main>
 <script>
-  // 일괄 처리: 고른 개수를 막대에 보여 주고, 중복·제외는 한 번 더 확인
+  // 일괄 처리: 고른 개수를 막대에 보여 주고, 시트에서 할 일 고르기 → 시트 안에서 확인 (삭제는 체크 필수)
   (function () {
     var bar = document.getElementById('bulk'); if (!bar) return;
-    var all = document.getElementById('bulk-all'), boxes = document.querySelectorAll('input[name=id][form=bulk]'), n = document.getElementById('bulk-n'), act = bar.querySelector('[name=act]');
-    function upd() { var k = [].filter.call(boxes, function (b) { return b.checked; }).length; n.textContent = k; bar.hidden = !k; document.body.classList.toggle('jl-bulk-on', !!k); all.checked = k && k === boxes.length; all.indeterminate = k > 0 && k < boxes.length;
-    }
+    var all = document.getElementById('bulk-all'), boxes = document.querySelectorAll('input[name=id][form=bulk]'), n = document.getElementById('bulk-n');
+    var sheet = document.body.appendChild(document.getElementById('bulk-sheet')), pick = sheet.querySelector('.jl-sheet-pick'), ok = sheet.querySelector('.jl-sheet-ok'), act = bar.querySelector('[name=act]');
+    var note = ok.querySelector('.jl-sheet-note'), ckl = ok.querySelector('.jl-sheet-ck'), ck = ckl.querySelector('input'), main = ok.querySelector('.jl-sheet-main');
+    function count() { return [].filter.call(boxes, function (b) { return b.checked; }).length; }
+    function upd() { var k = count(); n.textContent = k; sheet.querySelectorAll('.bulk-k').forEach(function (e) { e.textContent = k; }); bar.hidden = !k; document.body.classList.toggle('jl-bulk-on', !!k); all.checked = k && k === boxes.length; all.indeterminate = k > 0 && k < boxes.length; if (!k) close(); }
+    function step(two) { pick.hidden = two; ok.hidden = !two; }
+    function open() { step(false); sheet.hidden = false; document.body.classList.add('jl-sheet-on'); }
+    function close() { sheet.hidden = true; document.body.classList.remove('jl-sheet-on'); act.value = ''; ck.checked = false; }
     all.addEventListener('change', function () { boxes.forEach(function (b) { b.checked = all.checked; }); upd(); });
     boxes.forEach(function (b) { b.addEventListener('change', upd); });
-    act.addEventListener('change', function () { act.dataset.touched = 1; });
-    bar.addEventListener('submit', function (e) {
-      var k = n.textContent, label = act.options[act.selectedIndex].text;
-      if (!confirm(k + '건을 \'' + label + '\'(으)로 처리할까요?' + (act.options[act.selectedIndex].dataset.send ? '\n기업 담당자 화면이나 기업 메일로 바로 보내져요.' : ''))) e.preventDefault();
-      else bar.querySelector('button').disabled = true;
-    });
+    bar.querySelector('[data-sheet-open]').addEventListener('click', open);
+    sheet.querySelectorAll('[data-sheet-close]').forEach(function (e) { e.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) close(); });
+    sheet.querySelectorAll('[data-act]').forEach(function (b) { b.addEventListener('click', function () {
+      act.value = b.dataset.act; var del = b.dataset.act === 'delete';
+      ok.querySelector('.bulk-q').textContent = b.dataset.q.replace('{n}', count());
+      note.textContent = b.dataset.note || ''; note.hidden = !b.dataset.note;
+      ckl.hidden = !del; ck.required = del; ck.checked = false;
+      main.textContent = count() + '건 ' + b.dataset.btn; main.classList.toggle('is-danger', del);
+      step(true);
+    }); });
+    ok.querySelector('.jl-sheet-back').addEventListener('click', function () { act.value = ''; step(false); });
+    bar.addEventListener('submit', function (e) { if (!act.value || (act.value === 'delete' && !ck.checked)) { e.preventDefault(); return; } main.disabled = true; });
     upd();
   })();
   // 줄마다 단계·담당 바로 바꾸기: 고르면 그 제보 하나만 저장 (화면은 그대로)

@@ -4379,6 +4379,14 @@ class SiteTest(unittest.TestCase):
         r = admin.post('/admin/reports/bulk', data={'_csrf': token, 'act': 'forward', 'id': [str(c)]}, follow_redirects=True)
         self.assertIn('못 보낸 1건', r.get_data(as_text=True)); self.assertFalse(mails)
         self.assertEqual(admin.post('/admin/reports/bulk', data={'_csrf': token, 'act': 'nope', 'id': [str(a)]}).status_code, 400)
+        # 운영자 2026-12-30: 목록에서 고른 제보 삭제 — 확인 체크 없으면 거절, 있으면 딸린 기록까지 지움
+        self.assertIn('data-act="delete"', admin.get('/admin/reports').get_data(as_text=True))
+        self.assertEqual(admin.post('/admin/reports/bulk', data={'_csrf': token, 'act': 'delete', 'id': [str(b), str(c)]}).status_code, 400)
+        r = admin.post('/admin/reports/bulk', data={'_csrf': token, 'act': 'delete', 'confirm': '1', 'id': [str(b), str(c)]}, follow_redirects=True)
+        self.assertIn('2건을 삭제했어요', r.get_data(as_text=True))
+        with self.site.conn() as db:
+            self.assertEqual([r['id'] for r in db.execute("SELECT id FROM cases WHERE company='일괄상점'")], [a])
+            self.assertFalse(db.execute('SELECT 1 FROM case_log WHERE case_id IN (?,?)', (b, c)).fetchone())
 
     def test_admin_contact_needed_and_bulk_stage(self):
         """연락처가 없어 못 보낸 기업은 '연락처 필요' 칸에 모이고, 거기서 넣으면 바로 보냄. 일괄로 단계·담당도 바꿈 (운영자 2026-11-13)"""
