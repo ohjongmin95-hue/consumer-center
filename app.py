@@ -2275,14 +2275,7 @@ def report_detail(case_id):
             if form=='delete':
                 # 대표(관리자)만: 제보와 딸린 기록·첨부파일을 모두 지움. 되돌릴 수 없음.
                 if g.area!='admin' or request.form.get('confirm')!='1':abort(400)
-                stored=[r['stored'] for r in db.execute('SELECT stored FROM attachments WHERE case_id=? UNION ALL SELECT stored FROM answer_files WHERE case_id=?',(case_id,case_id))]
-                db.execute('DELETE FROM answer_revisions WHERE message_id IN (SELECT id FROM messages WHERE case_id=?)',(case_id,))
-                for table in ('attachments','messages','internal_notes','case_log','notifications','company_invites','company_notices','case_requests','company_requests','answer_files','case_triage','hero_photos','case_shots'):db.execute(f'DELETE FROM {table} WHERE case_id=?',(case_id,))
-                # 공개 제보의 공감·댓글 (casetalk.py)
-                db.execute("DELETE FROM board_votes WHERE target=? OR target IN (SELECT 'k:'||id FROM case_comments WHERE case_id=?)",('case:%d'%case_id,case_id))
-                db.execute('DELETE FROM case_comments WHERE case_id=?',(case_id,))
-                db.execute('DELETE FROM cases WHERE id=?',(case_id,));db.commit()
-                for name in stored:(UPLOAD/name).unlink(missing_ok=True)
+                delete_case_rows(db,case_id);db.commit()
                 flash(f"제보 {case['receipt']}를 삭제했어요.");return redirect(url_for(ep['list']))
             if form=='settings':
                 status=request.form.get('status','')
@@ -2551,6 +2544,17 @@ def admin_publish_pending():
             db.execute('UPDATE cases SET published=1 WHERE id=?',(i,));log_case(db,i,'게시 (예전 승인 대기 공개 제보 한 번에 게시)');art_later(i)
     flash(f'승인을 기다리던 공개 제보 {len(ids)}건을 게시했어요.')
     return redirect(url_for('admin_reports'))
+def delete_case_rows(db,case_id):
+    """제보와 딸린 기록·첨부파일을 모두 지움 (되돌릴 수 없음). 제보 화면 '제보 삭제'와 목록 일괄 삭제(운영자 2026-12-30)가 같이 씀"""
+    stored=[r['stored'] for r in db.execute('SELECT stored FROM attachments WHERE case_id=? UNION ALL SELECT stored FROM answer_files WHERE case_id=?',(case_id,case_id))]
+    db.execute('DELETE FROM answer_revisions WHERE message_id IN (SELECT id FROM messages WHERE case_id=?)',(case_id,))
+    for table in ('attachments','messages','internal_notes','case_log','notifications','company_invites','company_notices','case_requests','company_requests','answer_files','case_triage','hero_photos','case_shots'):db.execute(f'DELETE FROM {table} WHERE case_id=?',(case_id,))
+    # 공개 제보의 공감·댓글 (casetalk.py)
+    db.execute("DELETE FROM board_votes WHERE target=? OR target IN (SELECT 'k:'||id FROM case_comments WHERE case_id=?)",('case:%d'%case_id,case_id))
+    db.execute('DELETE FROM case_comments WHERE case_id=?',(case_id,))
+    db.execute('DELETE FROM cases WHERE id=?',(case_id,))
+    for name in stored:(UPLOAD/name).unlink(missing_ok=True)
+
 @app.route('/admin/reports/bulk',methods=['POST'])
 @admin_area
 def admin_reports_bulk():
@@ -2560,6 +2564,13 @@ def admin_reports_bulk():
     back=request.form.get('next','')
     back=back if back.startswith('/admin/reports') and '//' not in back else url_for('admin_reports')
     kind,_,val=act.partition(':')
+    if act=='delete':  # 운영자 2026-12-30: 목록에서 고른 제보를 한 번에 삭제 (대표 관리자만, 확인 체크 필수)
+        if request.form.get('confirm')!='1':abort(400)
+        if not ids:flash('제보를 먼저 골라 주세요.');return redirect(back)
+        with conn() as db:
+            gone=[r['receipt'] for cid in ids for r in [db.execute('SELECT receipt FROM cases WHERE id=?',(cid,)).fetchone()] if r]
+            for cid in ids:delete_case_rows(db,cid)
+        flash(f'{len(gone)}건을 삭제했어요.' if gone else '지울 제보가 없어요.');return redirect(back)
     if kind not in ('st','as') and act not in BULK_ACTS:abort(400)
     if kind=='st' and val not in STATUSES:abort(400)
     if not ids:flash('제보를 먼저 골라 주세요.');return redirect(back)

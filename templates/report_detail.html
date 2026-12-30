@@ -189,7 +189,7 @@
         </div>
         {% else %}<p class="cs-muted">아직 메시지가 없어요.</p>{% endfor %}
         <form method="post" class="cs-form"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="form" value="message">
-          <textarea class="cs-compose" data-autogrow name="message" maxlength="3000" required rows="10" placeholder="제보자에게 보낼 메시지 (제보자가 조회 화면에서 봐요)" aria-label="제보자에게 메시지"></textarea>
+          <textarea class="cs-compose" data-autogrow name="message" maxlength="3000" required rows="3" placeholder="제보자에게 보낼 메시지 (제보자가 조회 화면에서 봐요)" aria-label="제보자에게 메시지"></textarea>
           <button class="cs-btn" type="submit">메시지 보내기</button>
         </form>
       </section>
@@ -220,7 +220,7 @@
           {% if r['status'] == '접수' %}<form method="post" class="cs-form"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="form" value="request_done"><input type="hidden" name="request_id" value="{{ r['id'] }}">
             <textarea name="result" maxlength="1000" required rows="2" placeholder="처리 결과 (요청한 쪽에 그대로 보여요)" aria-label="처리 결과"></textarea>
             <div class="cs-row cs-actions"><button class="cs-btn" name="decision" value="reject">반려</button><button class="cs-btn cs-btn-main" name="decision" value="done">처리 완료</button></div>
-            {% if r['kind'] == 'delete' %}<p class="cs-hint">삭제는 이 화면 맨 아래 '제보 삭제'에서 따로 해요. 지운 뒤에는 기록도 함께 사라져요.</p>{% elif r['kind'] == 'correct' %}<p class="cs-hint">공개된 글을 고칠 때는 '공개 심사'의 공개용 글을 고쳐요. 원문은 그대로 남아요.</p>{% endif %}
+            {% if r['kind'] == 'delete' %}<p class="cs-hint">삭제는 오른쪽 '처리' 밑 '이 제보 삭제하기'에서 따로 해요. 지운 뒤에는 기록도 함께 사라져요.</p>{% elif r['kind'] == 'correct' %}<p class="cs-hint">공개된 글을 고칠 때는 '공개 심사'의 공개용 글을 고쳐요. 원문은 그대로 남아요.</p>{% endif %}
           </form>{% else %}<p class="cs-hint">{{ r['handled_at'][:16]|replace('T', ' ') }} {{ r['actor'] }} · {{ r['result'] }}</p>{% endif %}
         </div>{% endfor %}
       </section>
@@ -266,7 +266,19 @@
         {% if case['public_consent'] %}<label class="cs-check"><input type="checkbox" name="published"{% if case['published'] %} checked{% endif %}><span>사이트에 공개</span></label>{% endif %}<label class="cs-check"><input type="checkbox" name="company_hidden"{% if case['company_hidden'] %} checked{% endif %}><span>업체명 숨기기 (공개 화면에 '업체명 비공개'로 보여요)</span></label>
         {% if not case['published'] %}<p class="cs-hint">{% if case['review'] in ('duplicate', 'rejected') %}중복·제외로 처리해 공개 목록에서 빠져 있어요.{% else %}목록에는 제목(개인정보는 가려서)과 업체명이 보이고, 내용은 {{ '게시를 내려서' if case['public_consent'] else '비밀글이라' }} 열리지 않아요.{% endif %}</p>{% endif %}
         <button class="cs-btn cs-btn-main" type="submit">저장</button>
+        {% if ep.list == 'admin_reports' %}<button type="button" class="cs-del-open" data-del-open>이 제보 삭제하기</button>{% endif %}
       </form>
+      {% if ep.list == 'admin_reports' %}{# 운영자 2026-12-30: 제보 삭제를 찾기 쉽게 '처리' 저장 밑 글자 버튼으로. 누르면 시트에서 확인 #}
+      <div class="jl-sheet" id="del-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="del-sheet-t"><div class="jl-sheet-dim" data-del-close></div><div class="jl-sheet-box">
+        <form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="form" value="delete">
+          <h2 class="jl-sheet-t" id="del-sheet-t">이 제보를 삭제할까요?</h2>
+          <p class="jl-sheet-note">{{ case['receipt'] }} · {{ case['subject'] }}<br>첨부파일·메시지·메모·처리 기록까지 모두 지워지고 되돌릴 수 없어요.</p>
+          <label class="jl-sheet-ck"><input type="checkbox" name="confirm" value="1" required><span>되돌릴 수 없다는 걸 확인했어요</span></label>
+          <button class="jl-sheet-main is-danger" type="submit">삭제하기</button>
+          <button class="jl-sheet-back" type="button" data-del-close>닫기</button>
+        </form></div></div>
+      <script>(function(){var sh=document.getElementById('del-sheet');if(!sh)return;document.body.appendChild(sh);function t(on){sh.hidden=!on;document.body.classList.toggle('jl-sheet-on',on)}document.querySelector('[data-del-open]').addEventListener('click',function(){t(true)});sh.querySelectorAll('[data-del-close]').forEach(function(e){e.addEventListener('click',function(){t(false)})});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sh.hidden)t(false)})})();</script>
+      {% endif %}
 
 
       {# 2. 기업: 기업 페이지 연결, 가입 기업 전달, 답변 링크 #}
@@ -393,12 +405,7 @@
           {% if sent %}<ul class="cs-sent">{% for n in sent %}<li class="{{ n['status'] }}"><b>{{ {'kakao': '카카오톡', 'email': '이메일', 'admin_email': '운영자 메일', 'admin_sms': '운영자 문자', 'admin_kakao': '운영자 카톡', 'admin_telegram': '운영자 텔레그램'}.get(n['channel'], n['channel']) }}</b> {{ events.get(n['event'], n['event']) }} · {{ n['target'] }} · {{ '보냄' if n['status'] == 'sent' else '실패' }}<span>{{ n['created'][5:16]|replace('T', ' ') }}{% if n['detail'] %} · {{ n['detail'] }}{% endif %}</span></li>{% endfor %}</ul>
           {% else %}<p class="cs-hint">접수·센터 메시지·기업 답변 때 자동으로 보내요. 아직 보낸 알림이 없어요.</p>{% endif %}
         </details>
-        {% if ep.list == 'admin_reports' %}<details class="cs-more cs-danger">
-          <summary>제보 삭제</summary>
-          <form method="post" onsubmit="return confirm('이 제보를 삭제할까요? 첨부파일·메시지·메모까지 모두 지워지고 되돌릴 수 없어요.')"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="form" value="delete">
-            <label class="cs-check"><input type="checkbox" name="confirm" value="1" required><span>첨부파일·메시지·메모·처리 기록까지 모두 지워지고 되돌릴 수 없다는 걸 확인했어요</span></label>
-            <button class="cs-btn cs-btn-danger" type="submit">삭제하기</button></form>
-        </details>{% endif %}
+
       </section>
     </aside>
   </div>
