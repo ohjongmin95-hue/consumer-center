@@ -83,24 +83,32 @@ WORD_TOPICS = {'택배 분실': ['택배 파손', '택배 지연', '택배 보�
 # 소보루 기획 컷 (운영자 2026-11-15): 글 종류마다 어느 컷으로 나가는지 정함. 더 라벨(인터뷰)은 사람이 만나야 해서 AI 틀이 없음
 # 운영자 2027-01-01: 겹치는 컷 정리 — 취향수집은 넥스트 카트에 합치고, 함정·책임 소재는 소비의 뒷면, 비용은 영수증 너머로 모음.
 # 새 컷 '제보 그 후'·'제도의 빈틈'. '취재 야마 잡기'는 컷이 아니라 모든 컷에 쓰는 발제 도구(TOOL_KINDS)
-CUTS = {'소비의 뒷면': '가격·광고·새 쇼핑 방식 뒤에 숨은 피해와 구조, 함정과 책임 소재를 파헤친다',
-        '영수증 너머': '값과 요금, 숨은 비용이 왜 이렇게 매겨졌는지 영수증 너머를 따져 본다',
-        '체크아웃': '결제하기 전에 알아야 할 권리와 조건을 확인한다',
-        '더 라벨': '브랜드와 사람을 직접 만나 이야기를 듣는다',
-        '넥스트 카트': '요즘 소비가 어디로 가는지, 새 쇼핑 방식과 돈이 몰리는 곳을 본다',
+# 운영자 2027-01-01 (2차): 직접 만든 사실로 쓰는 컷 중심으로 다시 짬. 네이버 카테고리는 경제·생활/문화 2개.
+# 빠진 것: 넥스트 카트·체크아웃(직접 해봤다 끝 확인 목록으로)·취향수집·제도의 빈틈(공개를 청구합니다에 합침). 예전 글이 가리킬 수 있어 CUT_OF에는 남김
+CUTS = {'소보루 데이터': '제보센터 접수 자료와 1372 통계를 직접 세어 순위와 추이를 낸다',
         '제보 그 후': '소비자고발제보센터에 들어온 제보 하나를 기업 답변과 해결까지 끝까지 추적한다',
-        '제도의 빈틈': '소비자원·공정위·지자체의 소비자 제도가 실제로 작동하는지 점검한다'}
-CUT_OF = {'trend': '넥스트 카트', 'shopping': '넥스트 카트', 'news': '소비의 뒷면', 'reports': '제보 그 후', 'law': '체크아웃', 'issue': '영수증 너머',
-          'rights': '체크아웃', 'word': '넥스트 카트', 'shopcat': '넥스트 카트', 'fix': '체크아웃', 'stat': '영수증 너머', 'feature': '소비의 뒷면',
-          'c_back': '소비의 뒷면', 'c_receipt': '영수증 너머', 'c_checkout': '체크아웃', 'c_label': '더 라벨', 'c_taste': '넥스트 카트', 'c_cart': '넥스트 카트',
-          'c_after': '제보 그 후', 'c_gap': '제도의 빈틈'}
+        '직접 해봤다': '기자가 해지·환불·고객센터 연결을 직접 해 보고 단계와 시간을 기록한다',
+        '소비의 뒷면': '가격·광고·새 쇼핑 방식 뒤에 숨은 피해와 구조, 함정과 책임 소재를 파헤친다',
+        '영수증 너머': '값과 요금, 숨은 비용이 왜 이렇게 매겨졌는지 영수증 너머를 따져 본다',
+        '공개를 청구합니다': '정보공개 청구로 받은 자료로 제도가 실제로 작동하는지 확인한다',
+        '그 약속, 지켰나': '기업·기관이 사고 뒤 내놓은 대책·보상 약속을 6개월·1년 뒤 확인한다',
+        '더 라벨': '브랜드와 사람을 직접 만나 이야기를 듣는다 (인터뷰가 잡힐 때만)'}
+OLD_CUTS = {'체크아웃': '직접 해봤다', '넥스트 카트': '소비의 뒷면', '취향수집': '소비의 뒷면', '제도의 빈틈': '공개를 청구합니다'}
+CUT_OF = {'trend': '소비의 뒷면', 'shopping': '소비의 뒷면', 'news': '소비의 뒷면', 'reports': '소보루 데이터', 'law': '직접 해봤다', 'issue': '영수증 너머',
+          'rights': '직접 해봤다', 'word': '소비의 뒷면', 'shopcat': '소비의 뒷면', 'fix': '직접 해봤다', 'stat': '영수증 너머', 'feature': '소비의 뒷면',
+          'c_data': '소보루 데이터', 'c_after': '제보 그 후', 'c_try': '직접 해봤다', 'c_back': '소비의 뒷면', 'c_receipt': '영수증 너머',
+          'c_foia': '공개를 청구합니다', 'c_promise': '그 약속, 지켰나', 'c_label': '더 라벨',
+          'c_checkout': '직접 해봤다', 'c_taste': '소비의 뒷면', 'c_cart': '소비의 뒷면', 'c_gap': '공개를 청구합니다'}
 YAMA_PER_DAY = 3
-CUT_KINDS = ['c_back', 'c_receipt', 'c_checkout', 'c_label', 'c_cart', 'c_after', 'c_gap']
+CUT_KINDS = ['c_data', 'c_after', 'c_try', 'c_back', 'c_receipt', 'c_foia', 'c_promise', 'c_label']
+OLD_CUT_KINDS = ['c_checkout', 'c_taste', 'c_cart', 'c_gap']  # 컷 목록에는 안 보임
 TOOL_KINDS = ['yama']  # 발제 도구: 컷 목록과 따로 보여 줌
-CUT_LEN = '1500~1800'  # 운영자 2027-01-01: 기획 컷은 1,500자 이상 (네이버 심층·기획 기사)
-# 컷마다 분량 (기사 스레드 2027-01-01 매주 발행표: 탐사 컷이 짧으면 심층보도로 내기 어려움)
-CUT_LENS = {'c_receipt': '1800~2200', 'c_after': '2000~2500', 'c_checkout': '1500~1800', 'c_back': '2500~3000', 'c_cart': '1800~2200',
-            'c_label': '1800~2200', 'c_gap': '1800~2200'}
+CUT_LEN = '1500~1800'  # 기획 컷은 1,500자 이상 (네이버 심층·기획 기사)
+# 컷마다 분량·네이버 카테고리 (기사 스레드 2027-01-01)
+CUT_LENS = {'c_data': '1800~2200', 'c_after': '2000~2500', 'c_try': '1800~2200', 'c_back': '2500~3000', 'c_receipt': '1800~2200',
+            'c_foia': '1800~2200', 'c_promise': '1800~2200', 'c_label': '1800~2200'}
+NAVER_CAT = {'c_data': '경제', 'c_after': '생활/문화', 'c_try': '생활/문화', 'c_back': '경제', 'c_receipt': '경제', 'c_foia': '경제', 'c_promise': '생활/문화', 'c_label': '생활/문화'}
+DATA_TOPICS = ['답변을 가장 안 하는 업종', '제보가 가장 많이 는 업종', '첫 답변이 가장 느린 기업', '제보가 가장 많은 기업', '종결까지 가는 비율']
 # 네이버 뉴스제휴 '자체기사' (운영자 2026-11-15): 보도자료·통계를 옮기기만 한 글이 아니라 기자가 직접 취재한 흔적이 본문에 있어야 함.
 # AI는 사람 말·사례를 지어내지 않고, 기자가 채울 자리를 [취재 필요]로 본문에 넣어 둔다. 이 표시가 남아 있으면 게시하지 않는다
 TODO = '[취재 필요'
@@ -155,6 +163,15 @@ KINDS = {
                       about='[주제]의 값·요금·숨은 비용(수수료·유지비·위약금·구독료 누적)이 왜 그렇게 매겨졌는지 영수증 너머를 따진다. 가격이 얼마나 움직였나(자료의 숫자) → 원가·수수료·세금·유통 가운데 무엇이 값을 올렸나(자료 안에서) → 같은 돈으로 소비자가 받는 것은 늘었나 줄었나 → 덜 내는 방법.'),
     'c_checkout': dict(name='체크아웃 · 결제 전 확인 목록', needs=('naver',), category='생활', emoji='✅', tone='t5', topics=True, cutkind=True,
                        about='[주제]를 결제하기 전에 소비자가 확인할 권리와 조건(청약철회·환불·위약금·자동결제·보증)을 법 조문 근거로 짚는다. 결제 전 → 결제 직후 → 문제가 생겼을 때 순서로, 확인할 곳과 물어볼 말을 구체적으로 쓴다. 조문에 없는 기간·금액은 쓰지 않는다.'),
+    # 새 컷 (운영자 2027-01-01 2차). 직접 해봤다·공개를 청구합니다는 기자가 직접 해야 하는 취재라 AI는 준비 노트(순서표·청구서 문안)를 씀
+    'c_data': dict(name='소보루 데이터 · 제보를 세어 보니', needs=('site',), category='생활', emoji='📊', tone='t3', topics=True, cutkind=True,
+                   about='소비자고발제보센터 접수 자료를 직접 세어 [주제]를 순위와 추이로 보여 준다. 무엇을 셌나(기간·기준·건수) → 가장 많은·적은 곳 → 자료 안에서 보이는 이유 → 기업·기관 반론 자리 → 소비자가 볼 점 순서. 자료에 있는 숫자만, 표본이 적어 비율이 없는 곳은 비율을 쓰지 않는다. 1372 상담 통계는 [취재 필요] 자리로 둔다.'),
+    'c_try': dict(name='직접 해봤다 · 체험 순서표', needs=('naver',), category='생활', emoji='⏱️', tone='t5', topics=True, cutkind=True, memo=True,
+                  about='[주제]를 기자가 직접 해 보기(해지·환불·고객센터 연결) 위한 체험 순서표다. 기사가 아니다. 해 볼 곳 후보(자료에 나온 기업·서비스), 곳마다 똑같이 잴 것(단계 수·걸린 시간·상담원 연결까지 시간·막힌 곳), 기록 양식, 화면 갈무리할 장면, 업체에 물을 질문, 기사 끝에 붙일 결제 전 확인 목록 초안을 정리한다. 기록에 없는 숫자는 쓰지 않는다.'),
+    'c_foia': dict(name='공개를 청구합니다 · 청구서 문안', needs=('naver',), category='생활', emoji='📂', tone='t5', topics=True, cutkind=True, memo=True,
+                   about='[주제]로 정보공개를 청구할 준비 노트다. 기사가 아니다. 청구할 기관(공정위·한국소비자원·지자체 등)과 이유, 청구서에 그대로 넣을 청구 내용 문안(기간·항목·형식을 구체적으로), 받은 자료로 볼 점(제도가 약속한 것과 실제 숫자), 기관에 물을 해명 질문, 비공개 결정이 나면 기사로 쓸 각도를 정리한다.'),
+    'c_promise': dict(name='그 약속, 지켰나 · 약속 뒤 확인', needs=('naver',), category='생활', emoji='🤝', tone='t1', topics=True, cutkind=True,
+                      about='[주제]에서 기업·기관이 사고 뒤 내놓은 대책·보상 약속을 6개월·1년 뒤 확인한다. 약속 원문(언제, 누가, 무엇을, 출처) → 지금 상태([취재 필요] 자리) → 피해자가 실제로 받았나([취재 필요] 자리) → 기업 입장([취재 필요] 반론 자리) 순서. 약속은 자료에 나온 것만 쓴다.'),
     'c_label': dict(name='더 라벨 · 인터뷰 준비 노트', needs=('naver',), category='생활', emoji='🎙️', tone='t2', topics=True, cutkind=True, memo=True,
                     about='[주제]와 관련해 기자가 직접 만나 이야기를 들을 브랜드·사람 인터뷰를 준비하는 노트다. 기사가 아니다. 왜 지금 이 사람(브랜드)인지, 만날 후보(실명은 자료에 나온 기업·기관만, 개인은 "○○ 대표" 같은 역할로), 미리 확인할 사실, 물을 질문, 사진 찍을 장면을 정리한다. 답변은 지어내지 않는다.'),
     # 취향수집은 넥스트 카트에 합침 (운영자 2027-01-01). 예전 글이 이 종류를 가리킬 수 있어 틀만 남겨 둠(컷 목록에는 안 보임)
@@ -884,6 +901,15 @@ def install(S):
             sources += [src(f"국가법령정보센터 · {h['label']}", h['source']) for h in hits]
         return {'facts': facts, 'sources': sources, 'topic': topic, 'category': '생활'}
 
+    def collect_data(topic):
+        # 소보루 데이터 (운영자 2027-01-01): 기사용 자료 화면과 같은 집계 (article_data.py, 개인정보 없음)
+        d = app.extensions['article_data'](180)
+        if d['전체']['접수(건)'] < jebo.MIN_N: raise Skip('최근 180일 제보가 너무 적어요')
+        facts = {'자료': '소비자고발제보센터 접수 제보 집계 (반려·중복 제외, 제보자 개인정보 없음)', '주제': topic, '기준': d['기준'], '전체': d['전체'],
+                 '업종별': d['업종별'][:15], '기업별 (접수 많은 순)': d['기업별'][:15], '월별': d['월별'],
+                 '빈 자리': '1372 소비자상담센터 같은 업종 상담 통계, 기업·기관 반론은 기자가 채운다'}
+        return {'facts': facts, 'sources': [src('소비자고발제보센터 접수 제보 집계', SITE + '/reports')], 'topic': topic, 'category': '생활'}
+
     def law_xml(path, params):
         last = None
         for base in ('http://www.law.go.kr', 'https://www.law.go.kr'):
@@ -1135,10 +1161,10 @@ def install(S):
             if tf: facts['검색 추이(네이버 데이터랩)'] = tf; sources.append(src('네이버 데이터랩 검색어트렌드 (NAVER API HUB)', 'https://datalab.naver.com/keyword/trendSearch.naver'))
         return got
 
-    def collect_feature(topic):
+    def collect_feature(topic, days=30):
         today = datetime.date.today().isoformat()
         idea = next((i for i in feature_pool(today) if i['topic'] == topic), {'angle': '', 'category': '생활'})
-        news = recent_news(topic, days=30, n=6)
+        news = recent_news(topic, days=days, n=6)
         hits = corpus.related((topic + ' ' + idea['angle']).strip(), limit=4)
         if len(news) < 2 and len(hits) < 2: raise Skip(f'"{topic}" 뉴스와 법 조문이 모자라요')
         facts = {'자료': '네이버 뉴스 검색(제목·요약만) · 네이버 데이터랩 검색어트렌드 · 소보루 법령 원문 모음', '주제': topic}
@@ -1170,6 +1196,7 @@ def install(S):
         import naverhub
         if kind == 'yama': return [i['topic'] for i in feature_pool(datetime.date.today().isoformat()) if i.get('angle')]  # 오늘 뉴스로 고른 주제만
         if kind == 'c_after': return after_cases()
+        if kind == 'c_data': return list(DATA_TOPICS)
         if kind == 'feature' or kind in CUT_KINDS: return [i['topic'] for i in feature_pool(datetime.date.today().isoformat())]
         if kind == 'stat':
             try: return [n for n, _ in cpi_movers()]
@@ -1194,7 +1221,8 @@ def install(S):
 
     COLLECT = {'trend': collect_trend, 'shopping': collect_shopping, 'news': collect_news, 'reports': collect_reports, 'law': collect_law,
                'rights': collect_rights, 'fix': lambda t: collect_rights(t, FIX_TOPICS.get(t)), 'word': collect_word, 'shopcat': collect_shopcat, 'feature': collect_feature, 'stat': collect_stat,
-               **{k: collect_feature for k in CUT_KINDS + TOOL_KINDS + ['c_taste']}, 'c_after': collect_after}
+               **{k: collect_feature for k in CUT_KINDS + OLD_CUT_KINDS + TOOL_KINDS}, 'c_after': collect_after, 'c_data': collect_data,
+               'c_promise': lambda t: collect_feature(t, days=365)}
 
     def collect(kind, topic=None):
         ok, why = kind_ready(kind)
@@ -1554,7 +1582,7 @@ def install(S):
             return redirect(url_for('admin_life_ai_job'))
         with conn() as db:
             rows = db.execute("SELECT a.id,a.title,a.status,a.category,a.created,x.* FROM ai_articles x JOIN articles a ON a.id=x.article_id AND a.origin='ai' ORDER BY a.id DESC LIMIT 60").fetchall()
-        card = lambda k: dict(KINDS[k], key=k, cut=CUT_OF.get(k, '') if k != 'yama' else '알맞은 컷을 골라 줘요', ready=kind_ready(k)[0], why=kind_ready(k)[1])
+        card = lambda k: dict(KINDS[k], key=k, cut=CUT_OF.get(k, '') if k != 'yama' else '알맞은 컷을 골라 줘요', naver=NAVER_CAT.get(k, ''), length=CUT_LENS.get(k, ''), ready=kind_ready(k)[0], why=kind_ready(k)[1])
         kinds = [card(k) for k in dict.fromkeys(ORDER + EXTRA) if k not in PAUSED]
         cut_kinds = [card(k) for k in CUT_KINDS]
         tool_kinds = [card(k) for k in TOOL_KINDS]

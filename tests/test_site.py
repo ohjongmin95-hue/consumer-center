@@ -886,6 +886,21 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(article_drafts.load_files(SimpleNamespace(conn=self.site.conn, now=self.site.now)), 0)  # 다시 읽어도 덮어쓰지 않음
         self.assertEqual(self.client.get('/admin/drafts').status_code, 302)
 
+    def test_admin_article_data(self):
+        # 운영자 2027-01-01: 기획 컷 '소보루 데이터'·'제보 그 후'용 제보 집계. 개인정보(연락처·이름)는 나오지 않음
+        self.assertEqual(self.post_form(self.client, '/report', self.DESK_REPORT).status_code, 200)
+        admin = self.login_admin()
+        page = admin.get('/admin/article-data?days=90').get_data(as_text=True)
+        self.assertIn('기사용 자료', page); self.assertIn('업종별', page); self.assertIn('기사 스레드에 붙여 넣을 글 복사하기', page)
+        for v in (self.DESK_REPORT.get('phone'), self.DESK_REPORT.get('reporter_name'), self.DESK_REPORT.get('contact')):
+            if v and len(str(v)) > 3: self.assertNotIn(str(v), page)
+        self.assertEqual(self.client.get('/admin/article-data').status_code, 302)
+        with self.site.conn() as db: db.execute("UPDATE cases SET status='종결' WHERE id=(SELECT MAX(id) FROM cases)")
+        page = admin.get('/admin/article-data?days=90').get_data(as_text=True)
+        self.assertIn('반품했는데', page); self.assertNotIn('홍길동', page); self.assertNotIn('010-1234-5678', page)  # 종결 제보 요약: 이름·연락처는 지움
+        d = self.site.app.extensions['article_data'](30)
+        self.assertGreaterEqual(d['전체']['접수(건)'], 1)
+
     def test_settings_duplicate_reject(self):
         # 운영자 2026-11-17: 진행 단계 칸에서 '중복 반려' → 검토 결과 중복, 비공개, 종결. 다른 단계를 고르면 풀림
         self.assertEqual(self.post_form(self.client, '/report', self.DESK_REPORT).status_code, 200)
@@ -5426,7 +5441,8 @@ class SiteTest(unittest.TestCase):
         self.writer_cleanup(); self.addCleanup(self.writer_cleanup)
         w = self.site.app.extensions['soboru_writer']; hub = self.site.naverhub; mod = self.site.soboru_writer
         self.assertEqual({mod.CUT_OF[k] for k in mod.CUT_KINDS}, set(mod.CUTS))  # 컷 7개 모두 틀이 있음
-        self.assertEqual(len(mod.CUTS), 7); self.assertNotIn('취향수집', mod.CUTS); self.assertIn('yama', mod.TOOL_KINDS)  # 운영자 2027-01-01: 겹치는 컷 정리, 야마는 발제 도구
+        self.assertEqual(len(mod.CUTS), 8); self.assertNotIn('넥스트 카트', mod.CUTS); self.assertIn('yama', mod.TOOL_KINDS)  # 운영자 2027-01-01: 새 컷 8개, 야마는 발제 도구
+        self.assertEqual(set(mod.NAVER_CAT.values()), {'경제', '생활/문화'}); self.assertEqual(set(mod.NAVER_CAT), set(mod.CUT_KINDS))
         sent, calls = [], []
         env = {'OPENAI_API_KEY': 'sk-test-key', 'NAVER_HUB_CLIENT_ID': 'cid-test', 'NAVER_HUB_CLIENT_SECRET': 'secret-test-value'}
         with patch.dict(os.environ, env), patch.object(hub, 'http', self.writer_naver(calls)), patch.object(self.site.companydesk, 'post_json', self.writer_ai(sent)), \
@@ -5449,7 +5465,7 @@ class SiteTest(unittest.TestCase):
             self.assertIn('[컷] 영수증 너머', json.dumps(sent[-1], ensure_ascii=False) if sent else '')
         page = self.login_admin().get('/admin/life/ai').get_data(as_text=True)
         self.assertIn('기획 컷으로 쓰기', page); self.assertIn('발제 도구', page); self.assertIn('컷 · 더 라벨', page)
-        self.assertIn('컷 · 제보 그 후', page); self.assertIn('컷 · 제도의 빈틈', page); self.assertNotIn('취향수집', page)
+        self.assertIn('컷 · 제보 그 후', page); self.assertIn('컷 · 공개를 청구합니다', page); self.assertIn('네이버 경제', page); self.assertNotIn('취향수집', page); self.assertNotIn('넥스트 카트', page)
 
     def test_writer_law_source_hides_key(self):
         self.writer_cleanup(); self.addCleanup(self.writer_cleanup)
