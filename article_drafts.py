@@ -6,6 +6,7 @@
 - [가상] 표시는 화면에서 노란색으로 보여 실제 취재로 채울 곳을 찾기 쉽게 함
 """
 import json
+import os
 from pathlib import Path
 
 from flask import abort, flash, redirect, render_template, request, url_for
@@ -13,6 +14,8 @@ from flask import abort, flash, redirect, render_template, request, url_for
 import naver_rules
 
 DRAFT_DIR = Path(__file__).resolve().parent / 'content' / 'drafts'
+# 운영자 2027-01-01: 기사 스레드가 매일 쓰는 컷 기사. 서버가 매시 drafts 브랜치에서 가져와 여기 둠 (deploy/drafts-sync.sh)
+INBOX = Path(os.getenv('DRAFT_INBOX', '/var/lib/soboru-drafts'))
 STATUS = {'draft': '초안', 'ready': '고침 끝', 'posted': '신문에 올림'}
 
 
@@ -27,6 +30,7 @@ def install(S):
     @app.route('/admin/drafts')
     @S.admin_only
     def admin_drafts():
+        load_files(S)  # 매시 받아 둔 새 초안을 화면을 열 때 바로 넣음 (다시 시작하지 않아도)
         with S.conn() as db:
             rows = db.execute('SELECT id,section,cut,title,status,origin,updated,length(body) n FROM article_drafts ORDER BY id DESC').fetchall()
         return render_template('admin_drafts.html', rows=rows, status=STATUS, d=None)
@@ -51,10 +55,11 @@ def install(S):
 
 def load_files(S):
     """content/drafts/*.json 에서 아직 없는 초안만 넣는다"""
-    if not DRAFT_DIR.is_dir(): return 0
+    files = [p for d in (DRAFT_DIR, INBOX) if d.is_dir() for p in sorted(d.glob('*.json'))]
+    if not files: return 0
     n = 0
     with S.conn() as db:
-        for p in sorted(DRAFT_DIR.glob('*.json')):
+        for p in files:
             try:
                 items = json.loads(p.read_text(encoding='utf-8'))
             except Exception as e:

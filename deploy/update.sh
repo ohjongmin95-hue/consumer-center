@@ -52,6 +52,12 @@ cat > /etc/cron.d/soboru-expert-digest <<'CRON'
 0 18 * * * root set -a; . /etc/soboru.env; set +a; cd /opt/soboru/app && runuser -u soboru -- /opt/soboru/venv/bin/python expert_digest.py >/dev/null 2>&1
 CRON
 chmod 644 /etc/cron.d/soboru-expert-digest
+# 운영자 2027-01-01: 기사 스레드가 drafts 브랜치에 올린 컷 기사를 매시 정각 관리자 > 기사 초안으로 (배포 없이)
+cat > /etc/cron.d/soboru-drafts <<'CRON'
+0 * * * * root bash /opt/soboru/app/deploy/drafts-sync.sh >/dev/null 2>&1
+CRON
+chmod 644 /etc/cron.d/soboru-drafts
+bash $APP/deploy/drafts-sync.sh || true
 # 매거진 관리자 '얼굴 모자이크'에서 브라우저가 못 여는 영상(아이폰·카톡 HEVC)을 MP4로 바꿀 때 씀
 command -v ffmpeg >/dev/null || apt-get install -y -q ffmpeg >/dev/null 2>&1 || echo "ffmpeg 설치 실패: sudo apt-get install -y ffmpeg"
 # SOBORU 플랫폼(한큐 + 소보루 비즈)이 설치돼 있으면 같이 다시 시작

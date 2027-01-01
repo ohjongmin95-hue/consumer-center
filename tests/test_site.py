@@ -885,6 +885,12 @@ class SiteTest(unittest.TestCase):
         from types import SimpleNamespace
         self.assertEqual(article_drafts.load_files(SimpleNamespace(conn=self.site.conn, now=self.site.now)), 0)  # 다시 읽어도 덮어쓰지 않음
         self.assertEqual(self.client.get('/admin/drafts').status_code, 302)
+        # 운영자 2027-01-01: 서버가 drafts 브랜치에서 받아 둔 새 초안(INBOX)은 기사 초안 화면을 열면 바로 들어옴
+        import tempfile, pathlib
+        with tempfile.TemporaryDirectory() as tmp, patch.object(article_drafts, 'INBOX', pathlib.Path(tmp)):
+            pathlib.Path(tmp, '2027-01-05-c_data.json').write_text(json.dumps([{'key': 'daily-2027-01-05-c_data', 'section': '경제', 'cut': '소보루 데이터',
+                'title': '답변 안 하는 업종 시험', 'body': '본문', 'source': '', 'note': '', 'origin': '기사 스레드'}], ensure_ascii=False), encoding='utf-8')
+            self.assertIn('답변 안 하는 업종 시험', admin.get('/admin/drafts').get_data(as_text=True))
 
     def test_admin_article_data(self):
         # 운영자 2027-01-01: 기획 컷 '소보루 데이터'·'제보 그 후'용 제보 집계. 개인정보(연락처·이름)는 나오지 않음
