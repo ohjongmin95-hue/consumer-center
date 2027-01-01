@@ -873,9 +873,11 @@ class SiteTest(unittest.TestCase):
         admin = self.login_admin()
         page = admin.get('/admin/drafts').get_data(as_text=True)
         self.assertIn('AI가 골라 준 장바구니, 믿어도 될까', page); self.assertIn('싼 아이 우산, 그 안에 든 것', page)
-        did = int(re.search(r'/admin/drafts/(\d+)', page)[1])
+        with self.site.conn() as db: did = db.execute("SELECT id FROM article_drafts WHERE key='cut-2027-01-01-checkout-rental'").fetchone()[0]
         one = admin.get(f'/admin/drafts/{did}').get_data(as_text=True)
-        self.assertIn('제목·본문 복사하기', one); self.assertIn('[가상', one)
+        self.assertIn('제목·본문 복사하기', one)
+        # 운영자 2027-01-01: 첫 주 체크아웃 기사 + 네이버 제휴 규정 점검 (멘트는 [ ]로 비움, 기획 컷 1,500자 이상, AI 표시)
+        self.assertIn('부품 없어 수리 불가', one); self.assertIn('[업체 반론', one); self.assertIn('취재로 채울 [ ] 자리', one); self.assertIn('기획 컷은 1,500자 이상', one)
         r = admin.post(f'/admin/drafts/{did}', data={'_csrf': self.csrf(admin, f'/admin/drafts/{did}'), 'title': '고친 제목', 'body': '본문\n\n## 소제목', 'source': '출처: 테스트', 'status': 'ready'})
         self.assertEqual(r.status_code, 302)
         self.assertIn('고친 제목', admin.get('/admin/drafts').get_data(as_text=True))
@@ -5423,7 +5425,8 @@ class SiteTest(unittest.TestCase):
         """운영자 2026-11-15: 기획 컷마다 쓰는 틀 + 서버가 받는 네이버 뉴스로 소비자 취재 야마 메모를 하루 몇 개 자동으로 (게시는 안 됨)"""
         self.writer_cleanup(); self.addCleanup(self.writer_cleanup)
         w = self.site.app.extensions['soboru_writer']; hub = self.site.naverhub; mod = self.site.soboru_writer
-        self.assertEqual({mod.CUT_OF[k] for k in mod.CUT_KINDS if k != 'yama'}, set(mod.CUTS))  # 컷 6개 모두 틀이 있음
+        self.assertEqual({mod.CUT_OF[k] for k in mod.CUT_KINDS}, set(mod.CUTS))  # 컷 7개 모두 틀이 있음
+        self.assertEqual(len(mod.CUTS), 7); self.assertNotIn('취향수집', mod.CUTS); self.assertIn('yama', mod.TOOL_KINDS)  # 운영자 2027-01-01: 겹치는 컷 정리, 야마는 발제 도구
         sent, calls = [], []
         env = {'OPENAI_API_KEY': 'sk-test-key', 'NAVER_HUB_CLIENT_ID': 'cid-test', 'NAVER_HUB_CLIENT_SECRET': 'secret-test-value'}
         with patch.dict(os.environ, env), patch.object(hub, 'http', self.writer_naver(calls)), patch.object(self.site.companydesk, 'post_json', self.writer_ai(sent)), \
@@ -5445,7 +5448,8 @@ class SiteTest(unittest.TestCase):
             r = w['generate']('c_receipt', 'admin'); self.assertEqual(r['status'], 'made')
             self.assertIn('[컷] 영수증 너머', json.dumps(sent[-1], ensure_ascii=False) if sent else '')
         page = self.login_admin().get('/admin/life/ai').get_data(as_text=True)
-        self.assertIn('기획 컷으로 쓰기', page); self.assertIn('뉴스로 소비자 취재 야마 잡기', page); self.assertIn('컷 · 더 라벨', page)
+        self.assertIn('기획 컷으로 쓰기', page); self.assertIn('발제 도구', page); self.assertIn('컷 · 더 라벨', page)
+        self.assertIn('컷 · 제보 그 후', page); self.assertIn('컷 · 제도의 빈틈', page); self.assertNotIn('취향수집', page)
 
     def test_writer_law_source_hides_key(self):
         self.writer_cleanup(); self.addCleanup(self.writer_cleanup)

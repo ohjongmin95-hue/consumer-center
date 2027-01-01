@@ -5,7 +5,7 @@
 <main class="cs-page ad">{% if d and d.body.startswith('(AI가 기사를 쓰고 있어요') %}<meta http-equiv="refresh" content="8">{% endif %}
 {% if not d %}
   <h1 class="cs-title">기사 초안</h1>
-  <p class="au-help">기사 초안이 여기에 모여요. 노란색 [가상] 부분을 실제 취재로 채운 뒤 복사해서 신문 사이트에 올리면 돼요.</p>
+  <p class="au-help">기사 초안이 여기에 모여요. 노란색 [ ] 자리를 실제 취재로 채운 뒤 복사해서 신문 사이트에 올리면 돼요.</p>
   {% if rows %}<div class="cs-panel ad-list">{% for r in rows %}
     <a class="ad-row" href="{{ url_for('admin_draft', did=r.id) }}">
       <span class="ad-cut">{{ r.cut or r.section }}</span>
@@ -17,6 +17,8 @@
   <a class="ad-back" href="{{ url_for('admin_drafts') }}">‹ 기사 초안</a>
   <p class="ad-cut">{{ d.cut or d.section }}</p>
   <h1 class="cs-title">{{ d.title }}</h1>
+  {% if checks %}<ul class="ad-check" aria-label="네이버 제휴 규정 점검">{% for ok, text in checks %}<li class="{{ 'ok' if ok else 'no' }}">{{ text }}</li>{% endfor %}
+    <li class="tip">올릴 때 기자 이름은 실제 기자로 (부서명·통합 바이라인 X)</li></ul>{% endif %}
   {% if d.note %}<div class="ad-note"><b>보강할 것</b><p>{{ d.note }}</p></div>{% endif %}
   <div class="cs-panel ad-view" id="ad-view">{% for para in d.body.split('\n\n') %}{% if para.startswith('## ') %}<h2>{{ para[3:] }}</h2>{% else %}<p>{{ para }}</p>{% endif %}{% endfor %}{% if d.source %}<p class="ad-src">{{ d.source }}</p>{% endif %}</div>
   <button type="button" class="cs-btn cs-btn-main ad-wide" id="ad-copy">제목·본문 복사하기</button>
@@ -31,7 +33,7 @@
   <script>
   (function () {
     var view = document.getElementById('ad-view');
-    view.innerHTML = view.innerHTML.replace(/\[가상[^\]]*\]|【가안】/g, function (m) { return '<mark>' + m + '</mark>'; });
+    view.innerHTML = view.innerHTML.replace(/\[[^\]\n]{1,300}\]|【가안】/g, function (m) { return '<mark>' + m + '</mark>'; });
     var btn = document.getElementById('ad-copy'), msg = document.getElementById('ad-msg');
     btn.onclick = function () {
       var body = document.getElementById('ad-body').value.replace(/^## /gm, '');
@@ -49,8 +51,11 @@
 .ad-cut{display:inline-block;margin:0;font-size:13px;font-weight:700;color:#FB8800}
 .ad-back{display:inline-block;margin:0 0 12px;color:#6B7684;text-decoration:none;font-size:14px}
 .ad-note{background:#FFF3E0;border-radius:12px;padding:14px 16px;margin:0 0 14px;font-size:14px;line-height:1.6}.ad-note p{margin:4px 0 0;white-space:pre-wrap}
-.ad-view{font-size:16px;line-height:1.8;color:#333D4B;word-break:keep-all}.ad-view h2{font-size:18px;margin:24px 0 8px;color:#191F28}.ad-view p{margin:0 0 14px}
+.ad-view{font-size:16px;line-height:1.8;color:#333D4B;word-break:keep-all}.ad-view h2{font-size:18px;margin:24px 0 8px;color:#191F28}.ad-view p{margin:0 0 14px;white-space:pre-line}
 .ad-view mark{background:#FFE58F;color:#191F28;border-radius:4px;padding:0 2px}.ad-src{font-size:13px;color:#8B95A1}
+.ad-check{list-style:none;margin:0 0 14px;padding:14px 16px;border-radius:16px;background:#F9FAFB;display:grid;gap:6px;font-size:14px;color:#4E5968}
+.ad-check li{display:flex;gap:8px;align-items:flex-start}.ad-check li::before{flex:none;width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:700;margin-top:1px}
+.ad-check li.ok::before{content:'✓';background:#E5F8EE;color:#03B26C}.ad-check li.no::before{content:'!';background:#FFEEEE;color:#F04452}.ad-check li.no{color:#191F28;font-weight:600}.ad-check li.tip::before{content:'i';background:#F2F4F6;color:#8B95A1}
 .ad-wide{display:block;width:100%;margin:12px 0 0}.ad-msg{margin:6px 0 16px;font-size:14px;color:#4E5968;min-height:20px}
 .ad-form label{display:block;margin:0 0 14px;font-weight:700;font-size:14px;color:#4E5968}.ad-form small{font-weight:400;color:#8B95A1}
 .ad-form input,.ad-form textarea,.ad-form select{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid #E5E8EB;border-radius:12px;font:inherit;font-weight:400;font-size:15px;color:#191F28;box-sizing:border-box}

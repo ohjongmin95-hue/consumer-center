@@ -18,6 +18,7 @@ app.py 맨 끝에서 install(사이트 모듈의 이름공간)을 불러 붙인�
 """
 import concurrent.futures, datetime, html, ipaddress, json, os, re, socket, statistics, sys, threading, urllib.error, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
+import naver_rules
 from flask import abort, flash, g, redirect, render_template, request, url_for
 
 SITE = 'https://consumerjebo.co.kr'  # 운영자 2026-11-04: soboru.co.kr은 운영 안 함
@@ -80,17 +81,23 @@ WORD_TOPICS = {'택배 분실': ['택배 파손', '택배 지연', '택배 보�
                '웨딩홀 위약금': ['스드메 환불', '웨딩 계약 해지', '예식장 계약']}
 
 # 소보루 기획 컷 (운영자 2026-11-15): 글 종류마다 어느 컷으로 나가는지 정함. 더 라벨(인터뷰)은 사람이 만나야 해서 AI 틀이 없음
-CUTS = {'소비의 뒷면': '가격·광고 뒤에 숨은 피해와 구조를 파헤친다',
-        '영수증 너머': '값과 요금이 왜 이렇게 매겨졌는지 영수증 너머를 따져 본다',
+# 운영자 2027-01-01: 겹치는 컷 정리 — 취향수집은 넥스트 카트에 합치고, 함정·책임 소재는 소비의 뒷면, 비용은 영수증 너머로 모음.
+# 새 컷 '제보 그 후'·'제도의 빈틈'. '취재 야마 잡기'는 컷이 아니라 모든 컷에 쓰는 발제 도구(TOOL_KINDS)
+CUTS = {'소비의 뒷면': '가격·광고·새 쇼핑 방식 뒤에 숨은 피해와 구조, 함정과 책임 소재를 파헤친다',
+        '영수증 너머': '값과 요금, 숨은 비용이 왜 이렇게 매겨졌는지 영수증 너머를 따져 본다',
         '체크아웃': '결제하기 전에 알아야 할 권리와 조건을 확인한다',
         '더 라벨': '브랜드와 사람을 직접 만나 이야기를 듣는다',
-        '취향수집': '요즘 소비자가 어디에 마음과 돈을 쓰는지 모은다',
-        '넥스트 카트': '쇼핑이 어디로 가는지, 새 방식과 그 함정을 본다'}
-CUT_OF = {'trend': '취향수집', 'shopping': '넥스트 카트', 'news': '소비의 뒷면', 'reports': '소비의 뒷면', 'law': '체크아웃', 'issue': '영수증 너머',
-          'rights': '체크아웃', 'word': '취향수집', 'shopcat': '넥스트 카트', 'fix': '체크아웃', 'stat': '영수증 너머', 'feature': '소비의 뒷면',
-          'c_back': '소비의 뒷면', 'c_receipt': '영수증 너머', 'c_checkout': '체크아웃', 'c_label': '더 라벨', 'c_taste': '취향수집', 'c_cart': '넥스트 카트'}
+        '넥스트 카트': '요즘 소비가 어디로 가는지, 새 쇼핑 방식과 돈이 몰리는 곳을 본다',
+        '제보 그 후': '소비자고발제보센터에 들어온 제보 하나를 기업 답변과 해결까지 끝까지 추적한다',
+        '제도의 빈틈': '소비자원·공정위·지자체의 소비자 제도가 실제로 작동하는지 점검한다'}
+CUT_OF = {'trend': '넥스트 카트', 'shopping': '넥스트 카트', 'news': '소비의 뒷면', 'reports': '제보 그 후', 'law': '체크아웃', 'issue': '영수증 너머',
+          'rights': '체크아웃', 'word': '넥스트 카트', 'shopcat': '넥스트 카트', 'fix': '체크아웃', 'stat': '영수증 너머', 'feature': '소비의 뒷면',
+          'c_back': '소비의 뒷면', 'c_receipt': '영수증 너머', 'c_checkout': '체크아웃', 'c_label': '더 라벨', 'c_taste': '넥스트 카트', 'c_cart': '넥스트 카트',
+          'c_after': '제보 그 후', 'c_gap': '제도의 빈틈'}
 YAMA_PER_DAY = 3
-CUT_KINDS = ['c_back', 'c_receipt', 'c_checkout', 'c_label', 'c_taste', 'c_cart', 'yama']
+CUT_KINDS = ['c_back', 'c_receipt', 'c_checkout', 'c_label', 'c_cart', 'c_after', 'c_gap']
+TOOL_KINDS = ['yama']  # 발제 도구: 컷 목록과 따로 보여 줌
+CUT_LEN = '1500~1800'  # 운영자 2027-01-01: 기획 컷은 1,500자 이상 (네이버 심층·기획 기사)
 # 네이버 뉴스제휴 '자체기사' (운영자 2026-11-15): 보도자료·통계를 옮기기만 한 글이 아니라 기자가 직접 취재한 흔적이 본문에 있어야 함.
 # AI는 사람 말·사례를 지어내지 않고, 기자가 채울 자리를 [취재 필요]로 본문에 넣어 둔다. 이 표시가 남아 있으면 게시하지 않는다
 TODO = '[취재 필요'
@@ -140,18 +147,24 @@ KINDS = {
                           '[기획 각도]가 있으면 그 각도로 쓴다. 자료에 없는 사실은 보태지 않는다.'),
     # 기획 컷마다 쓰는 틀 (운영자 2026-11-15: '우리 기획기사 컷에 도움되는 것들'). 주제는 소보루 기획 기사처럼 최근 뉴스에서 고른 야마. 관리자에서 만들 때만 씀
     'c_back': dict(name='소비의 뒷면 · 피해 구조 파헤치기', needs=('naver',), category='생활', emoji='🔦', tone='t1', topics=True, cutkind=True,
-                   about='[주제]에서 소비자가 겪는 피해가 어떤 구조(수수료·약관·유통 단계·플랫폼 책임 공백)에서 생기는지 파헤친다. 무슨 피해가 있었나 → 왜 반복되나(구조) → 누가 이득을 보고 누가 손해를 보나 → 무엇이 바뀌어야 하나 순서.'),
+                   about='[주제]에서 소비자가 겪는 피해가 어떤 구조(수수료·약관·유통 단계·플랫폼 책임 공백)에서 생기는지 파헤친다. 새 쇼핑 방식(라이브커머스·구독·해외직구·AI 추천·간편결제)의 함정과 문제가 생겼을 때 누가 책임지는지도 여기서 다룬다. 무슨 피해가 있었나 → 왜 반복되나(구조) → 누가 이득을 보고 누가 손해를 보나 → 책임은 누구에게 있나 → 무엇이 바뀌어야 하나 순서. 당사자 반론 자리를 꼭 둔다.'),
     'c_receipt': dict(name='영수증 너머 · 값이 매겨지는 구조', needs=('naver',), category='생활', emoji='🧾', tone='t3', topics=True, cutkind=True,
-                      about='[주제]의 값·요금이 왜 그렇게 매겨졌는지 영수증 너머를 따진다. 가격이 얼마나 움직였나(자료의 숫자) → 원가·수수료·세금·유통 가운데 무엇이 값을 올렸나(자료 안에서) → 같은 돈으로 소비자가 받는 것은 늘었나 줄었나 → 덜 내는 방법.'),
+                      about='[주제]의 값·요금·숨은 비용(수수료·유지비·위약금·구독료 누적)이 왜 그렇게 매겨졌는지 영수증 너머를 따진다. 가격이 얼마나 움직였나(자료의 숫자) → 원가·수수료·세금·유통 가운데 무엇이 값을 올렸나(자료 안에서) → 같은 돈으로 소비자가 받는 것은 늘었나 줄었나 → 덜 내는 방법.'),
     'c_checkout': dict(name='체크아웃 · 결제 전 확인 목록', needs=('naver',), category='생활', emoji='✅', tone='t5', topics=True, cutkind=True,
                        about='[주제]를 결제하기 전에 소비자가 확인할 권리와 조건(청약철회·환불·위약금·자동결제·보증)을 법 조문 근거로 짚는다. 결제 전 → 결제 직후 → 문제가 생겼을 때 순서로, 확인할 곳과 물어볼 말을 구체적으로 쓴다. 조문에 없는 기간·금액은 쓰지 않는다.'),
     'c_label': dict(name='더 라벨 · 인터뷰 준비 노트', needs=('naver',), category='생활', emoji='🎙️', tone='t2', topics=True, cutkind=True, memo=True,
                     about='[주제]와 관련해 기자가 직접 만나 이야기를 들을 브랜드·사람 인터뷰를 준비하는 노트다. 기사가 아니다. 왜 지금 이 사람(브랜드)인지, 만날 후보(실명은 자료에 나온 기업·기관만, 개인은 "○○ 대표" 같은 역할로), 미리 확인할 사실, 물을 질문, 사진 찍을 장면을 정리한다. 답변은 지어내지 않는다.'),
+    # 취향수집은 넥스트 카트에 합침 (운영자 2027-01-01). 예전 글이 이 종류를 가리킬 수 있어 틀만 남겨 둠(컷 목록에는 안 보임)
     'c_taste': dict(name='취향수집 · 요즘 돈 쓰는 곳', needs=('naver',), category='생활', emoji='🧺', tone='t2', topics=True, cutkind=True,
                     about='[주제]에 요즘 소비자가 어디에 마음과 돈을 쓰는지 검색 추이·뉴스로 보여 준다. 얼마나 관심이 몰렸나 → 누가 왜 사나(자료 안에서) → 이 취향의 비용과 함정 → 똑똑하게 즐기는 법.'),
-    'c_cart': dict(name='넥스트 카트 · 새 쇼핑 방식과 함정', needs=('naver',), category='쇼핑', emoji='🛒', tone='t4', topics=True, cutkind=True,
-                   about='[주제]에서 새로 생긴 쇼핑 방식(라이브커머스·구독·해외직구·AI 추천·간편결제 등)이 어떻게 돌아가는지, 편해진 만큼 소비자가 놓치기 쉬운 함정과 책임 소재는 무엇인지 쓴다.'),
-    'yama': dict(name='뉴스로 소비자 취재 야마 잡기', needs=('naver',), category='생활', emoji='🧭', tone='t1', topics=True, cutkind=True, memo=True,
+    'c_cart': dict(name='넥스트 카트 · 요즘 소비가 어디로 가나', needs=('naver',), category='쇼핑', emoji='🛒', tone='t4', topics=True, cutkind=True,
+                   about='[주제]에서 요즘 소비가 어디로 가는지 쓴다. 새로 생긴 쇼핑 방식(라이브커머스·구독·해외직구·AI 추천·간편결제 등)이 어떻게 돌아가는지, 소비자의 돈과 관심이 어디로 몰리는지 검색 추이·통계로 보여 주고, 그 변화가 소비자에게 무엇을 바꾸는지 짚는다. 특정 가게·상품을 소개하거나 구매를 권하지 않는다. 피해·책임 문제는 짧게만 짚는다(깊게는 소비의 뒷면에서).'),
+    # 새 컷 (운영자 2027-01-01): 소보루만의 자료(제보)에서 출발하는 탐사, 제도가 실제로 작동하는지 점검하는 심층
+    'c_after': dict(name='제보 그 후 · 제보 하나 끝까지', needs=('site',), category='생활', emoji='📮', tone='t3', topics=True, cutkind=True,
+                    about='소비자고발제보센터에 들어온 [주제] 제보 하나를 끝까지 따라간다. 무슨 일이 있었나(제보 내용, 개인정보 없이) → 같은 피해가 얼마나 되나(소보루 제보 집계, 1372 상담 통계 자리) → 기업은 뭐라고 답했나(답변이 없으면 없다고, 반론 자리 필수) → 해결됐나 → 같은 일을 겪으면 무엇을 하나 순서. 제보자 이름·연락처는 쓰지 않는다.'),
+    'c_gap': dict(name='제도의 빈틈 · 제도가 실제로 작동하나', needs=('naver',), category='생활', emoji='🧩', tone='t5', topics=True, cutkind=True,
+                  about='[주제]와 관련된 소비자 제도(한국소비자원 피해구제·분쟁조정, 공정위 과징금·약관 시정, 지자체 단속 등)가 실제로 작동하는지 점검한다. 제도가 약속한 것 → 실제 숫자(처리 기간·건수·금액, 자료에 있는 것만) → 어디서 막히나 → 책임 기관의 설명 자리 → 무엇이 바뀌어야 하나 순서. 권고 기준과 법적 강제력이 있는 규정을 구분한다.'),
+    'yama': dict(name='발제 도구 · 뉴스로 취재 야마 잡기', needs=('naver',), category='생활', emoji='🧭', tone='t1', topics=True, cutkind=True, memo=True,
                  about='[주제]의 일반 뉴스를 보고 소보루가 소비자 편에서 새로 취재할 야마(각도)를 잡는 취재 메모다. 기사가 아니다. 뉴스가 놓친 소비자 쪽 질문, 이 야마가 맞는 소보루 컷과 이유, 만날 소비자·기업·전문가, 기업에 보낼 질문, 확인할 자료·숫자, 찍을 사진, 예상 제목을 정리한다.'),
 }
 ORDER = ['trend', 'reports', 'news', 'shopping', 'law']  # 하루 한 번씩 쓰는 종류 (돌아가며 시작하는 순서)
@@ -190,7 +203,7 @@ SOURCE = ('[출처 쓰는 법] 소보루 매거진도 언론이다. 다른 언�
           '[실명으로] 뉴스를 재구성한 우리 기사다. [자료]에 나온 기업·브랜드·플랫폼·기관 이름은 그대로 쓴다. "A사", "모 업체", "한 대형 플랫폼", "○○" 처럼 가리거나 감추지 않는다.\n'
           '[사례는 구체적으로] 사례를 들 때는 [자료]에 있는 만큼 누가(기관·법원·회사·지역), 언제, 무엇을, 어떤 결과(처분·판결·금액)였는지 밝힌다. 예: "서울중앙지법은 콘택트렌즈를 온라인으로 판 업자에게 의료기사법 위반으로 벌금형을 선고했다". '
           '"알려진 한 사례", "한 업체", "일각에서는", "한 관계자는", "업계 일부" 같은 흐린 말로 쓰지 않는다. 구체적으로 밝힐 내용이 [자료]에 없으면 그 사례는 쓰지 않는다.\n')
-VAGUE = re.compile(r'알려진 (?:한 )?사례|(?<![A-Za-z가-힣])[A-Z]사(?=[는가의를에와도로\s,.]|$)|모 (?:업체|기업|회사|업자)|한 사례에서는|일각에서는|한 관계자는|보도에 따르면|보도했다|보도됐다|일보에 따르면|뉴스에 따르면|외신에 따르면|언론에 따르면|매체에 따르면|(?<![가-힣] )(?<![가-힣])자료(?:에는|만으로는)|수치가 없어|알 수 없다|나와 있지 않')
+VAGUE = re.compile(r'알려진 (?:한 )?사례|(?<![A-Za-z가-힣])[A-Z]사(?=[는가의를에와도로\s,.]|$)|모 (?:업체|기업|회사|업자)|한 사례에서는|일각에서는|한 관계자는|(?:최근|언론|관련|일부|각종) 보도에 따르면|(?<![가-힣] )(?<![가-힣])보도에 따르면|외신에 따르면|언론에 따르면|매체에 따르면|(?<![가-힣] )(?<![가-힣])자료(?:에는|만으로는)|수치가 없어|알 수 없다|나와 있지 않')
 SYSTEM = ('너는 소보루 매거진(소비자 라이프스타일 매거진)의 기자다. 잡지 기사체(평서문 ~다)로, 해요체·친구 말투·앱 안내문 말투(토스식) 없이 쓴다. 어려운 말은 문장 안에서 풀고, 소비자에게 쓸모 있는 분석 기사를 쓴다.\n'
           + STYLE + SOURCE +
           '지켜야 할 것:\n'
@@ -227,18 +240,24 @@ NEWS = ('너는 「소비자를위한신문」 기자다. 신문 스트레이트
         "- title: 주체+사안 '핵심어'…\"인용 또는 수치\" 꼴(예: 경기도 '똑버스'의 배신…\"예산 수백억 쓰는데 30분 대기\"). 35자 이내. 수치·인용은 자료에 있는 것만.\n"
         '- summary: 부제 두 줄 + 한 줄 요약. 부제는 숫자 대비 / 문제…대안 필요 식으로 명사형으로 끝낸다.\n'
         '- 리드(intro 첫 문단) 한 문장: "~하고 있지만 정작 ~하지 못하고 있는 것으로 나타났다." 또는 "~하면서 ~에 나섰다." 꼴.\n'
-        '- 둘째 문단은 "{d}일 소비자를위한신문 취재를 종합하면,"으로 시작해 자료의 숫자를 제시한다.\n'
+        '- 둘째 문단은 숫자를 낸 기관·기업을 주어로 시작해 자료의 숫자를 제시한다(예: "한국소비자원에 따르면"). 출처가 흐린 "취재를 종합하면"은 쓰지 않는다.\n'
         '- 문단은 모두 8~11개, 문단마다 1~3문장. 소제목은 쓰지 않는다(sections의 heading은 빈 문자열). 중간에 한 문장 전환 문단 "문제는 ~다."를 하나 넣는다.\n'
         '- 끝맺음은 ~했다·~것으로 나타났다·~그쳤다·~셈이다·~지적이다·~전망이다·~방침이다.\n'
         '- 숫자는 1만8천104건, 1억1천100만원, 439억원처럼 쓰고 자료 안의 숫자끼리 비율·배수로 견준다(새 계산은 하지 않는다). 연도는 첫 언급에 "지난해(2025년)"처럼 밝힌다.\n'
         '- 마지막 문단은 해당 기업·기관의 해명이나 대책이 들어갈 자리다(reporting.answer).\n')
-SYSTEM_NEWS = (NEWS + SOURCE.replace('소보루 매거진도 언론이다', '소비자를위한신문은 언론이다').replace('매거진 기사처럼', '신문 기사로').replace('매거진 기사도 기사다', '신문 기사다')
+# 운영자 2027-01-01: 네이버 규정 O(출처 없는 타 기사 발췌 감점)·A(출처 투명) — 신문 기사는 다른 언론의 단독 취재를 쓸 때 매체 이름을 밝힘 (매거진 SOURCE의 '다른 언론 출처 금지'를 바꿈)
+NEWS_SOURCE = (SOURCE.replace('소보루 매거진도 언론이다', '소비자를위한신문은 언론이다').replace('매거진 기사처럼', '신문 기사로').replace('매거진 기사도 기사다', '신문 기사다')
+               .replace(SOURCE[SOURCE.index('다른 언론을 출처로 들지 않는다.'):SOURCE.index('\n')],
+                        '사실은 그것을 처음 밝힌 주체(기관·기업)를 출처로 쓴다. 다른 언론이 단독으로 취재한 내용을 쓸 때만 "○○일보 보도에 따르면"처럼 매체 이름을 밝힌다. 매체 이름 없는 "최근 보도에 따르면", "언론 보도에 따르면"은 쓰지 않는다.')
+               .replace('"보도에 따르면", "○○일보에 따르면", "언론에 따르면"은 어떤 경우에도 쓰지 않는다.', '매체 이름 없는 "보도에 따르면", "언론에 따르면"은 쓰지 않는다.')
+               .replace('"보도", "뉴스", "기사", "자료", "제공된"이라는 말로 우리가 무엇을 받아 썼는지 드러내지 않는다.', '"자료", "제공된"이라는 말로 우리가 무엇을 받았는지 드러내지 않는다. 다른 기사의 문장을 옮기지 않는다.'))
+SYSTEM_NEWS = (NEWS + NEWS_SOURCE + naver_rules.RULES.replace('[ ]로 비워 둔다', 'reporting에 적고 본문에는 [취재 필요: …]로 비워 둔다')
                + SYSTEM[SYSTEM.index('지켜야 할 것:'):SYSTEM.index('JSON 객체 하나로만')]
                + 'JSON 객체 하나로만 답한다: {"title": 제목, "summary": [부제 두 줄과 한 줄 요약, 문자열 3개], "highlight": 가장 중요한 한 문장, '
-               '"intro": [리드 문단과 "취재를 종합하면" 문단], "sections": [{"heading": "", "paragraphs": [문단 2~3개], "points": [], "terms": []}] 2~3개, '
+               '"intro": [리드 문단과 기관·기업이 밝힌 숫자 문단], "sections": [{"heading": "", "paragraphs": [문단 2~3개], "points": [], "terms": []}] 2~3개, '
                '"tips": [], "closing": {"heading": "", "paragraphs": [마지막 문단 1개]}, "category": 분야 목록 중 하나}\n'
                '이모지·느낌표·강조 기호는 쓰지 않는다.')
-AI_NOTE = '이 기사는 공개 자료 조사와 통계 정리에 AI를 활용했습니다.'
+AI_NOTE = naver_rules.AI_LINE
 
 
 class Skip(Exception):
@@ -823,6 +842,45 @@ def install(S):
                  '기업 숫자 안내': '숫자만 전하고 기업을 평가하지 않아요. 답변률은 기업이 답변을 1번 이상 단 제보 ÷ 기업에 전달된 공개 제보예요.'}
         return {'facts': facts, 'sources': [src('소보루 공개 제보 통계', SITE + '/reports')], 'topic': by_cat[0][0] if by_cat else ''}
 
+    # 제보 그 후 (운영자 2027-01-01): 공개 동의 + 게시된 제보 가운데 기업에 전달된 것 하나. 주제 = 접수번호
+    def after_cases(days=120):
+        since = (datetime.datetime.now() - datetime.timedelta(days=days)).isoformat(timespec='seconds')
+        with conn() as db:
+            rows = db.execute("""SELECT c.id,c.receipt FROM cases c JOIN companies co ON co.id=c.company_id
+                WHERE c.public_consent=1 AND c.published=1 AND c.review NOT IN ('rejected','duplicate') AND c.forwarded_at!='' AND c.forwarded_at IS NOT NULL AND c.created>=?
+                ORDER BY c.id DESC LIMIT 60""", (since,)).fetchall()
+            first = jebo.first_answers(db, [r['id'] for r in rows])
+        return [r['receipt'] for r in sorted(rows, key=lambda r: (r['id'] not in first, -r['id']))]  # 기업 답변을 받은 제보부터
+
+    def collect_after(topic):
+        scrub = lambda t: clean_personal(desk.scrub, t)
+        with conn() as db:
+            c = db.execute("""SELECT c.*,co.name AS co_name FROM cases c LEFT JOIN companies co ON co.id=c.company_id
+                WHERE c.receipt=? AND c.public_consent=1 AND c.published=1""", (topic,)).fetchone()
+            if not c: raise Skip(f'"{topic}" 공개 제보를 찾지 못했어요')
+            answers = [scrub(r['body'])[:800] for r in db.execute("SELECT body FROM messages WHERE case_id=? AND author='기업 답변' ORDER BY id", (c['id'],))]
+            since = (datetime.datetime.now() - datetime.timedelta(days=90)).isoformat(timespec='seconds')
+            same_co = db.execute("SELECT COUNT(*) FROM cases WHERE company_id=? AND public_consent=1 AND published=1 AND review NOT IN ('rejected','duplicate') AND created>=?",
+                                 (c['company_id'], since)).fetchone()[0] if c['company_id'] else 0
+            same_cat = db.execute("SELECT COUNT(*) FROM cases WHERE category=? AND public_consent=1 AND published=1 AND review NOT IN ('rejected','duplicate') AND created>=?",
+                                  (c['category'], since)).fetchone()[0]
+        co = c['co_name'] or c['company']
+        facts = {'자료': '소비자고발제보센터에 공개 동의·게시된 제보 한 건과 소보루 제보 집계 (제보자 개인정보 제외)', '주제': topic,
+                 '제보': {'접수일': c['created'][:10], '유형': jebo.cat_label(c['category']), '기업': co, '제목': scrub(c['subject'])[:120],
+                        '내용(요약 전 원문 일부)': scrub(c['description'])[:900], '제보자가 바란 것': scrub(c['request_text'])[:300], '진행 단계': c['status']},
+                 '기업 답변': answers or '기업 답변 없음 (기업에 전달됨)',
+                 '최근 90일 같은 기업 공개 제보(건)': same_co, '최근 90일 같은 유형 공개 제보(건)': same_cat,
+                 '빈 자리': '1372 소비자상담센터 같은 유형 상담 건수, 제보자 인터뷰, 기업 반론은 기자가 채운다'}
+        sources = [src(f'소비자고발제보센터 제보 {topic}', f'{SITE}/reports')]
+        try: news = recent_news(f'{co} {jebo.cat_label(c["category"])}', days=60, n=4)
+        except Exception: news = []
+        if news: facts['같은 기업·유형 최근 뉴스(제목·요약만)'] = news_facts(news); sources += [src(f"{i['source']} · {i['title'][:40]}", i['url']) for i in news]
+        hits = corpus.related(scrub(c['subject']) + ' ' + jebo.cat_label(c['category']), limit=3)
+        if hits:
+            facts['관련 법 조문(원문)'] = [{'조문': h['label'], '원문': corpus.clip(h['text'], 600)} for h in hits]
+            sources += [src(f"국가법령정보센터 · {h['label']}", h['source']) for h in hits]
+        return {'facts': facts, 'sources': sources, 'topic': topic, 'category': '생활'}
+
     def law_xml(path, params):
         last = None
         for base in ('http://www.law.go.kr', 'https://www.law.go.kr'):
@@ -1108,6 +1166,7 @@ def install(S):
     def topic_list(kind):
         import naverhub
         if kind == 'yama': return [i['topic'] for i in feature_pool(datetime.date.today().isoformat()) if i.get('angle')]  # 오늘 뉴스로 고른 주제만
+        if kind == 'c_after': return after_cases()
         if kind == 'feature' or kind in CUT_KINDS: return [i['topic'] for i in feature_pool(datetime.date.today().isoformat())]
         if kind == 'stat':
             try: return [n for n, _ in cpi_movers()]
@@ -1132,7 +1191,7 @@ def install(S):
 
     COLLECT = {'trend': collect_trend, 'shopping': collect_shopping, 'news': collect_news, 'reports': collect_reports, 'law': collect_law,
                'rights': collect_rights, 'fix': lambda t: collect_rights(t, FIX_TOPICS.get(t)), 'word': collect_word, 'shopcat': collect_shopcat, 'feature': collect_feature, 'stat': collect_stat,
-               **{k: collect_feature for k in CUT_KINDS}}
+               **{k: collect_feature for k in CUT_KINDS + TOOL_KINDS + ['c_taste']}, 'c_after': collect_after}
 
     def collect(kind, topic=None):
         ok, why = kind_ready(kind)
@@ -1202,7 +1261,7 @@ def install(S):
                 "법률 질문(소비자 법 궁금증), 기업 답변(기업별 제보와 소보루 등급).\n")
         # 운영자 2026-11-06: 매거진 기사는 어떤 글도 길게 쓰지 않고 1500자 정도로 (AI 값). long_form은 나중에 다시 켤 때를 위해 남겨 둠(지금은 안 씀)
         if NEWS_STYLE and not long_form:
-            long = (f"[분량·구성] 신문 기사다. 본문은 공백 포함 {NEWS_LEN}자. 리드 한 문장 → 취재를 종합하면(숫자) → 왜 그런가(구조·제도) → 문제는 ~다 → 소비자 피해·영향 → 대안·전문가 자리 → 기업·기관 해명 자리 순서. "
+            long = (f"[분량·구성] 신문 기사다. 본문은 공백 포함 {CUT_LEN if k.get('cutkind') else NEWS_LEN}자. 리드 한 문장 → 기관·기업이 밝힌 숫자 → 왜 그런가(구조·제도) → 문제는 ~다 → 소비자 피해·영향 → 대안·전문가 자리 → 기업·기관 해명 자리 순서. "
                     "지어낸 인용·전문가 말·사례 인물은 쓰지 않는다(그 자리는 reporting으로 남긴다). 같은 말을 되풀이하거나 분량을 채우려고 늘이지 않는다.\n")
         if long_form: size = ('3500~4500', '3~5', '3~5', 12000)
         else: size = (k.get('length') or '1300~1700', '2~3', '2', 5000)
@@ -1494,9 +1553,10 @@ def install(S):
             rows = db.execute("SELECT a.id,a.title,a.status,a.category,a.created,x.* FROM ai_articles x JOIN articles a ON a.id=x.article_id AND a.origin='ai' ORDER BY a.id DESC LIMIT 60").fetchall()
         card = lambda k: dict(KINDS[k], key=k, cut=CUT_OF.get(k, '') if k != 'yama' else '알맞은 컷을 골라 줘요', ready=kind_ready(k)[0], why=kind_ready(k)[1])
         kinds = [card(k) for k in dict.fromkeys(ORDER + EXTRA) if k not in PAUSED]
-        cut_kinds = [card(k) for k in ['yama'] + CUT_KINDS[:-1]]
+        cut_kinds = [card(k) for k in CUT_KINDS]
+        tool_kinds = [card(k) for k in TOOL_KINDS]
         items = [dict(ai_info(r), id=r['id'], title=r['title'], status=r['status'], category=r['category']) for r in rows]
-        return render_template('admin_life_ai.html', kinds=kinds, cut_kinds=cut_kinds, yama_n=YAMA_PER_DAY, items=items, cfg=settings(), cats_n=len(CATS), series_n=len(SERIES), ai_ready=desk.ai_ready(), logs=setting('writer_log', [])[:10],
+        return render_template('admin_life_ai.html', kinds=kinds, cut_kinds=cut_kinds, tool_kinds=tool_kinds, yama_n=YAMA_PER_DAY, items=items, cfg=settings(), cats_n=len(CATS), series_n=len(SERIES), ai_ready=desk.ai_ready(), logs=setting('writer_log', [])[:10],
                                per_run=PER_RUN, sources={k: f()[0] for k, f in SOURCES.items()})
 
     def done(r):

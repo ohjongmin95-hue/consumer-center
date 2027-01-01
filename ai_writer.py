@@ -14,6 +14,7 @@ import json
 import re
 import threading
 import urllib.parse
+import naver_rules
 
 from flask import flash, redirect, render_template, request, url_for
 
@@ -37,18 +38,18 @@ STYLE_SYSTEM = ('너는 신문사 데스크다. 아래는 경기일보 오민주
 BASE_RULES = ('[규칙]\n'
               '- 원문 문장을 옮기지 말고 문장 구조부터 새로 쓴다. 원문과 같은 어절이 8개 이상 이어지면 안 된다. 원문에 없는 각도(소비자 입장, 반복 문제, 제도 허점)로 다시 짠다.\n'
               '- 숫자·기관·기업·날짜는 원문에 있는 것만 쓴다. 숫자는 1만8천104건, 1억1천100만원, 439억원처럼 쓴다. 연도는 첫 언급에 "지난해(2025년)"처럼 밝힌다.\n'
-              '- "○○일보에 따르면", "보도에 따르면"처럼 다른 언론을 출처로 쓰지 않는다. 말한 주체(기관·기업·의원실)를 출처로 쓴다.\n'
-              '- 지어낸 인터뷰·반론에는 반드시 【가안】을 붙인다. 해요체 금지, ~했다·~것으로 나타났다·~셈이다·~지적이다·~방침이다로 끝낸다.\n'
+              '- 말한 주체(기관·기업·의원실)를 출처로 쓴다. 원문이 다른 언론의 단독 취재면 "○○일보 보도에 따르면"처럼 매체 이름을 밝힌다.\n'
+              '- 인터뷰·반론은 지어내지 않는다. 그 자리는 [소비자 사례: …], [업체 반론: ○○ 측에 물을 것]처럼 [ ]로 비워 둔다. 해요체 금지, ~했다·~것으로 나타났다·~셈이다·~지적이다·~방침이다로 끝낸다.\n'
               '- 문체 예시 기사는 꼴만 참고한다. 예시의 문장·사실은 절대 옮기지 않는다.\n')
 
 KIND_RULES = {
     'release': ('- 보도자료를 그대로 받아 쓰지 말고 소비자에게 무엇이 달라지는지부터 쓴다. 리드 한 문장에 핵심(누가·무엇을·왜)을 담는다.\n'
-                '- 보도자료를 낸 기관·기업 관계자 인용은 보도자료에 있는 말만 쓰고, 없으면 "【가안】"으로 표시한다.\n'),
+                '- 보도자료를 낸 기관·기업 관계자 인용은 보도자료에 있는 말만 쓰고, 없으면 [ ] 자리로 비워 둔다.\n'),
     'flash': ('- 속보다. 첫 문장에 무슨 일이 언제 일어났는지 바로 쓴다. 배경 설명은 짧게, 인터뷰는 넣지 않는다.\n'
               '- 제목은 사실 그대로 짧게(25자 이내), 따옴표 인용은 원문에 있을 때만.\n'),
-    'feature': ('- 중간에 한 문장 전환 문단 "문제는 ~다." 하나. 2문단은 "{d}일 소비자를위한신문 취재를 종합하면,"으로 시작해 숫자를 제시.\n'
-                '- 중후반: 시민 인터뷰 "○○시의 한 직장인 A씨(34)는 【가안】 "…"며 "…"고 전했다." 전문가 【가안】 인용 하나. 마지막 문단은 기업·기관 관계자 반론 【가안】.\n'
-                '- 맨 끝 줄: *이 기사는 공개 자료 조사와 통계 정리에 AI를 활용했습니다.*\n'),
+    # 운영자 2027-01-01 (네이버 규정): 멘트를 지어내지 않고 [ ]로 비움, 출처 흐린 '취재를 종합하면' 안 씀
+    'feature': ('- 중간에 한 문장 전환 문단 "문제는 ~다." 하나. 2문단은 숫자를 낸 기관·기업을 주어로 시작해 숫자를 제시.\n'
+                '- 중후반: [소비자 사례: 어떤 사람에게 무엇을 들을지] 한 자리, [전문가: 어떤 분야에 무엇을 물을지] 한 자리. 마지막 문단은 [업체 반론: ○○ 측에 물을 것].\n'),
 }
 
 OUT_SPEC = ('JSON으로만: {"title": "기사 제목", "titles": ["포털·검색용 제목 후보 3개, 핵심 검색어를 앞쪽에"], "deck": ["부제 1", "부제 2"], '
@@ -59,7 +60,7 @@ DEFAULT_GUIDE = ("- 제목: 주체+사안 '핵심어'…\"인용 또는 수치\"
                  '- 부제 2줄: 숫자 대비 / 문제…대안 필요 식, 명사형으로 끝.\n'
                  '- 리드 한 문장: "~하고 있지만 정작 ~하지 못하고 있는 것으로 나타났다." 또는 "~하면서 ~에 나섰다."\n'
                  '- 문단마다 1~3문장, 소제목 없음.\n'
-                 '- 인용: "지역 시민 A씨는 "…"며 "…"고 전했다." / "○○ 관계자는 "…"고 말했다."로 마무리.\n'
+                 '- 인용은 원문에 있는 말만. 없으면 [ ] 자리로 비워 둔다. 마지막은 [업체 반론] 자리.\n'
                  '- 끝맺음: ~했다, ~것으로 나타났다, ~그쳤다, ~셈이다, ~지적이다, ~전망이다, ~방침이다.')
 
 
@@ -206,7 +207,7 @@ def system_prompt(S, kind, day):
     s = (f'너는 「소비자를위한신문」 기자다. 아래 원문을 바탕으로 우리 신문 {label}를 새로 쓴다. 경기일보 오민주 기자 문체를 따른다.\n'
          f'[분량] 본문 {size}(공백 포함), {paras}, 문단마다 1~3문장, 문단 사이 빈 줄, 소제목 없음.\n'
          '[오민주 기자 문체]\n' + (st['guide'] or DEFAULT_GUIDE) + '\n'
-         + BASE_RULES + KIND_RULES[kind].replace('{d}', str(day)))
+         + BASE_RULES + naver_rules.RULES + KIND_RULES[kind].replace('{d}', str(day)) + f'- 맨 끝 줄: *{naver_rules.AI_LINE}*\n')
     if ex:
         s += '\n[문체 예시: 꼴만 보고 문장·사실은 옮기지 않는다]\n' + '\n\n'.join(
             f'(예시 {i}) {r["title"]}\n' + '\n\n'.join(r['body'].split('\n\n')[:4])[:900] for i, r in enumerate(ex, 1))
@@ -215,11 +216,7 @@ def system_prompt(S, kind, day):
 
 def similar_lines(body, sources):
     """원문과 90% 넘게 비슷한 내 문장들 (네이버 자체기사 기준)"""
-    import difflib
-    src = [s for t in sources for s in re.split(r'(?<=[.?!다])\s+', t) if len(s) > 15]
-    mine = [s for s in re.split(r'(?<=[.?!다])\s+', body) if len(s) > 15 and '【가안】' not in s and not s.startswith('*')]
-    hit = [s for s in mine if src and max(difflib.SequenceMatcher(None, s, x).ratio() for x in src) >= .9]
-    return hit, len(mine)
+    return naver_rules.similar(body, sources)
 
 
 def write(S, did, kind, src, url, memo):
@@ -245,7 +242,7 @@ def write(S, did, kind, src, url, memo):
         deck = [d for d in (out.get('deck') or []) if d][:2]
         full = ('\n\n'.join(deck) + '\n\n' if deck else '') + body
         pct = round(100 * (1 - len(hit) / total)) if total else 100
-        note = [f'원문과 다른 문장 {pct}% (90% 넘게 비슷한 문장 {len(hit)}개 / {total}개)']
+        note = [f'원문과 다른 문장 {pct}% (90% 넘게 비슷한 문장 {len(hit)}개 / {total}개)' + (' · 60%를 넘어 자체 기사가 아니에요. 다시 써 주세요' if total and len(hit) / total > .6 else '')]
         if out.get('titles'): note.append('검색용 제목: ' + ' / '.join(out['titles'][:3]))
         if out.get('keywords'): note.append('키워드: ' + ', '.join(out['keywords'][:8]))
         if out.get('needs'): note.append('채울 것: ' + ' · '.join(out['needs'][:5]))

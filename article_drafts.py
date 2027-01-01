@@ -10,6 +10,8 @@ from pathlib import Path
 
 from flask import abort, flash, redirect, render_template, request, url_for
 
+import naver_rules
+
 DRAFT_DIR = Path(__file__).resolve().parent / 'content' / 'drafts'
 STATUS = {'draft': '초안', 'ready': '고침 끝', 'posted': '신문에 올림'}
 
@@ -43,7 +45,8 @@ def install(S):
                            (title, (f.get('body') or '')[:50000], (f.get('source') or '')[:2000], st, S.now(), did))
                 flash('저장했어요.')
                 return redirect(url_for('admin_draft', did=did))
-        return render_template('admin_drafts.html', d=d, status=STATUS, rows=None)
+        # 운영자 2027-01-01: 모든 기사는 네이버 뉴스 제휴 평가 규정에 맞게 → 초안마다 규정 점검 목록
+        return render_template('admin_drafts.html', d=d, status=STATUS, rows=None, checks=naver_rules.check(d['title'], d['body'], d['cut']))
 
 
 def load_files(S):

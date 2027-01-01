@@ -23,6 +23,7 @@ import sys
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+import naver_rules
 from pathlib import Path
 
 MODEL = 'gpt-6-luna'
@@ -204,29 +205,27 @@ WRITE_SYSTEM = ('너는 대한민국 인터넷신문 「소비자를위한신문
                 '- 원문 제목·리드문을 그대로 쓰지 않는다. 원문의 문단 순서와 전개를 따르지 않는다. 단어를 유사어로 바꾸는 수준의 재작성은 금지.\n'
                 '- 핵심 사실로 새 기사 방향(야마)을 세운다. 기업 입장보다 소비자 권익과 실생활 영향을 먼저 본다 (비용 증가, 선택권·알 권리, 기업 설명과 실제 운영의 차이, 법·제도 허점, 정부 관리·감독, 소비자가 쓸 수 있는 대응 방법).\n'
                 '- 근거 없이 기업을 비판하거나 모든 기사를 부정적으로 쓰지 않는다. 이해관계자 입장을 균형 있게 담는다.\n'
-                '- 원문에 없는 사실·숫자·전문가 발언·관계자 멘트를 지어내지 않는다. 인용은 원문에 있는 것만, 말한 사람을 밝혀 쓴다.\n'
+                '- 원문에 없는 사실·숫자·전문가 발언·관계자 멘트를 지어내지 않는다. 인용은 원문에 있는 것만, 말한 사람을 밝혀 쓴다. 더 취재할 멘트 자리는 본문에 [소비자 사례: …], [업체 반론: …]처럼 [ ]로 비워 둔다.\n'
                 '- 정부기관·기업·의원실 등 1차 출처를 주어로 쓴다. 단독 취재나 다른 언론사의 독자 보도 내용은 "○○일보 보도에 따르면"처럼 출처를 밝힌다.\n'
+                + naver_rules.RULES +
                 '[문체]\n'
                 '- 주요 종합일간지·통신사 스트레이트 기사체. 간결하고 명확하게, 불필요한 수식어·반복 제거. 역피라미드: 리드문에 핵심 사실과 문제의식을 압축.\n'
                 '- 소제목 쓰지 않는다. AI 설명문·블로그·보고서 문체 금지. 해요체 금지.\n'
                 '- "~인 것으로 나타났다", "~로 파악됐다", "~라는 지적이 나온다" 등을 맥락에 맞게 쓰되 같은 종결어미·표현을 반복하지 않는다.\n'
                 '- 금액은 1억2천만원, 250만원처럼. 날짜는 오늘 기준으로 지난달, 지난 25일, 오는 30일처럼 정확히.\n'
                 '[분량] body는 본문 1,000~1,200자(공백 포함), 문단 7~10개, 문단마다 1~3문장, 문단 사이 줄바꿈. 같은 사실을 되풀이해 늘리지 않는다. '
-                '사실이 모자라면 짧게 쓰고 needs에 적는다. 맨 끝 줄: *이 기사는 공개 자료 조사와 통계 정리에 AI를 활용했습니다.*\n'
-                '[제목] titles 3개: ① 핵심 사실 스트레이트형 ② 소비자 피해·문제제기형 ③ 포털 검색·클릭 유도형. 기업명·핵심 수치·피해·정책 변화를 넣되 확인 안 된 의혹을 단정하지 않는다. 각 40자 이내.\n'
+                '사실이 모자라면 짧게 쓰고 needs에 적는다. 맨 끝 줄: *' + naver_rules.AI_LINE + '*\n'
+                '[제목] titles 3개: ① 핵심 사실 스트레이트형 ② 소비자 피해·문제제기형 ③ 포털 검색형(핵심 검색어를 앞에, 낚시성 표현 없이). 기업명·핵심 수치·피해·정책 변화를 넣되 확인 안 된 의혹을 단정하지 않는다. 각 40자 이내.\n'
                 '[부제] deck 2~3개, 핵심 내용 한 줄씩.\n'
                 '[추가 취재] needs 3~6개: 확보할 통계·공식 자료, 기업·관계기관에 확인할 질문, 독자 기사로 키울 취재 방향. 독자 취재·새 정보가 부족하면 그 사실도 적는다.\n'
-                '[자체 평가] score: 100점 만점 편집 품질 자체 평가(정수), review: 보완할 점 한 줄 (독창성·사실 정확성·균형·완결성·출처 기준). 실제 제휴 심사나 유사도 검사 결과로 쓰지 않는다.\n'
+                '[자체 평가] score: 100점 만점 편집 품질 자체 평가(정수), review: 보완할 점 한 줄 (네이버 제휴 규정 기준: 자체 생산·출처 투명·반론·제목과 본문 일치·분량). 실제 제휴 심사나 유사도 검사 결과로 쓰지 않는다.\n'
                 'JSON으로만: {"titles": ["..", "..", ".."], "deck": ["..", ".."], "category": "..", "body": "..", "needs": [".."], "score": 0, "review": ".."}')
 
 
 def overlap(body, sources):
-    """원문과 90% 이상 비슷한 문장 비율 (네이버 자체기사 기준 참고용)."""
-    src = [s for t in sources for s in re.split(r'(?<=[.?!다])\s+', t) if len(s) > 15]
-    mine = [s for s in re.split(r'(?<=[.?!다])\s+', body) if len(s) > 15 and '【가안】' not in s]
-    if not mine or not src: return 0.0
-    hit = sum(1 for s in mine if max(difflib.SequenceMatcher(None, s, x).ratio() for x in src) >= .9)
-    return hit / len(mine)
+    """원문과 90% 이상 비슷한 문장 비율 (네이버 자체기사 기준: 60%를 넘으면 자체 기사가 아님)."""
+    hit, total = naver_rules.similar(body, sources)
+    return len(hit) / total if total else 0.0
 
 
 def write_draft(issue, items, today):
@@ -309,7 +308,7 @@ def render(today, issues, items, drafts, kca=(), alerts=(), yamas=()):
         # 운영자 2026-11-29: 복사하기 편하게 — 본문 상자는 꾸밈 없이 드래그 한 번으로 복사, 제목 후보·추가 취재·출처·자체 평가는 상자 밑에
         lab = 'color:#CE6719;font-weight:700;font-size:13px;margin:14px 0 4px'
         body = ''.join(f'<p style="margin:0 0 14px">{e(p)}</p>' for p in (dr.get('body') or '').split('\n') if p.strip())
-        warn = f' · <span style="color:#F04452">원문과 비슷한 문장 {round(dr["similar"] * 100)}% (다시 고쳐 쓰세요)</span>' if dr.get('similar', 0) >= .1 else ''
+        warn = f' · <span style="color:#F04452">원문과 비슷한 문장 {round(dr["similar"] * 100)}% (60%를 넘으면 자체 기사가 아니에요. 다시 고쳐 쓰세요)</span>' if dr.get('similar', 0) >= .1 else ''
         titles = dr.get('titles') or [dr.get('title') or '']
         kinds = ['스트레이트', '문제제기', '검색·클릭']
         li = lambda xs: '<ul style="margin:0;padding-left:18px">' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul>'
