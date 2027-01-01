@@ -98,6 +98,9 @@ YAMA_PER_DAY = 3
 CUT_KINDS = ['c_back', 'c_receipt', 'c_checkout', 'c_label', 'c_cart', 'c_after', 'c_gap']
 TOOL_KINDS = ['yama']  # 발제 도구: 컷 목록과 따로 보여 줌
 CUT_LEN = '1500~1800'  # 운영자 2027-01-01: 기획 컷은 1,500자 이상 (네이버 심층·기획 기사)
+# 컷마다 분량 (기사 스레드 2027-01-01 매주 발행표: 탐사 컷이 짧으면 심층보도로 내기 어려움)
+CUT_LENS = {'c_receipt': '1800~2200', 'c_after': '2000~2500', 'c_checkout': '1500~1800', 'c_back': '2500~3000', 'c_cart': '1800~2200',
+            'c_label': '1800~2200', 'c_gap': '1800~2200'}
 # 네이버 뉴스제휴 '자체기사' (운영자 2026-11-15): 보도자료·통계를 옮기기만 한 글이 아니라 기자가 직접 취재한 흔적이 본문에 있어야 함.
 # AI는 사람 말·사례를 지어내지 않고, 기자가 채울 자리를 [취재 필요]로 본문에 넣어 둔다. 이 표시가 남아 있으면 게시하지 않는다
 TODO = '[취재 필요'
@@ -1261,10 +1264,10 @@ def install(S):
                 "법률 질문(소비자 법 궁금증), 기업 답변(기업별 제보와 소보루 등급).\n")
         # 운영자 2026-11-06: 매거진 기사는 어떤 글도 길게 쓰지 않고 1500자 정도로 (AI 값). long_form은 나중에 다시 켤 때를 위해 남겨 둠(지금은 안 씀)
         if NEWS_STYLE and not long_form:
-            long = (f"[분량·구성] 신문 기사다. 본문은 공백 포함 {CUT_LEN if k.get('cutkind') else NEWS_LEN}자. 리드 한 문장 → 기관·기업이 밝힌 숫자 → 왜 그런가(구조·제도) → 문제는 ~다 → 소비자 피해·영향 → 대안·전문가 자리 → 기업·기관 해명 자리 순서. "
+            long = (f"[분량·구성] 신문 기사다. 본문은 공백 포함 {CUT_LENS.get(kind, CUT_LEN) if k.get('cutkind') else NEWS_LEN}자. 리드 한 문장 → 기관·기업이 밝힌 숫자 → 왜 그런가(구조·제도) → 문제는 ~다 → 소비자 피해·영향 → 대안·전문가 자리 → 기업·기관 해명 자리 순서. "
                     "지어낸 인용·전문가 말·사례 인물은 쓰지 않는다(그 자리는 reporting으로 남긴다). 같은 말을 되풀이하거나 분량을 채우려고 늘이지 않는다.\n")
         if long_form: size = ('3500~4500', '3~5', '3~5', 12000)
-        else: size = (k.get('length') or '1300~1700', '2~3', '2', 5000)
+        else: size = (k.get('length') or '1300~1700', '2~3', '2', 8000 if kind in CUT_LENS else 5000)
         long = long.replace('{len}', size[0]).replace('{heads}', size[1]).replace('{paras}', size[2])
         cut = CUT_OF.get(kind, '소비의 뒷면')
         if k.get('memo'): long, self_on = MEMO, False
