@@ -14,7 +14,7 @@ from flask import abort, flash, redirect, render_template, request, url_for
 import naver_rules
 
 DRAFT_DIR = Path(__file__).resolve().parent / 'content' / 'drafts'
-# 운영자 2027-01-01: 기사 스레드가 매일 쓰는 컷 기사. 서버가 매시 drafts 브랜치에서 가져와 여기 둠 (deploy/drafts-sync.sh)
+# 운영자 2027-01-01: 기사 스레드가 매일 쓰는 컷 기사. 서버가 매시 기사 스레드 브랜치에서 가져와 여기 둠 (deploy/drafts-sync.sh)
 INBOX = Path(os.getenv('DRAFT_INBOX', '/var/lib/soboru-drafts'))
 STATUS = {'draft': '초안', 'ready': '고침 끝', 'posted': '신문에 올림'}
 

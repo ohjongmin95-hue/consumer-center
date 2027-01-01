@@ -52,7 +52,7 @@ cat > /etc/cron.d/soboru-expert-digest <<'CRON'
 0 18 * * * root set -a; . /etc/soboru.env; set +a; cd /opt/soboru/app && runuser -u soboru -- /opt/soboru/venv/bin/python expert_digest.py >/dev/null 2>&1
 CRON
 chmod 644 /etc/cron.d/soboru-expert-digest
-# 운영자 2027-01-01: 기사 스레드가 drafts 브랜치에 올린 컷 기사를 매시 정각 관리자 > 기사 초안으로 (배포 없이)
+# 운영자 2027-01-01: 기사 스레드가 기사 스레드 브랜치(claude/project-thread-3qbwgn)에 올린 컷 기사를 매시 정각 관리자 > 기사 초안으로 (배포 없이)
 cat > /etc/cron.d/soboru-drafts <<'CRON'
 0 * * * * root bash /opt/soboru/app/deploy/drafts-sync.sh >/dev/null 2>&1
 CRON
