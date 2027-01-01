@@ -1227,3 +1227,49 @@ body.console .cs-form textarea.cs-compose{min-height:96px;border:0;border-radius
 body.console .cs-form textarea.cs-compose:focus{background:#fff;box-shadow:inset 0 0 0 2px #FE9800}
 body.console .cs-form textarea.cs-compose+.cs-btn{display:flex;align-items:center;justify-content:center;width:100%;height:48px;margin-top:8px;border-radius:12px;background:#FFF3E0;color:#F57800;font-weight:600}
 body.console .cs-form textarea.cs-compose+.cs-btn:active{background:#FFE0B0}
+
+/* ===== 운영자 2026-12-30: 관리자 화면 v4 다듬기 — 토스 UI/UX + TDS 값으로 통일 =====
+   글자: 제목 T2 26/35 · 섹션 T4 20/29 · 본문 15/22.5 · 보조 13/19.5 (자간 0)
+   입력: 테두리 없는 Grey100 r12 h48 · 버튼: h44 r12 (주 버튼 Orange500, 나머지 Grey100)
+   목록 먼저 → 등록 칸은 '…하기' 줄을 눌러 펼침 */
+body.console .ad-main .cs-title,body.console .ad-main .page-title,body.console .ad-head h1{font-size:26px;line-height:35px;font-weight:700;letter-spacing:0;color:#191F28}
+body.console .ad-main .cs-lead,body.console .ad-main .page-intro>p{max-width:720px;margin:4px 0 24px;font-size:15px;line-height:22.5px;color:#6B7684}
+body.console .ad-main .cs-lead b,body.console .ad-main .page-intro>p b{font-weight:600;color:#4E5968}
+body.console .ad-main .cs-panel>h2,body.console .ad-main section>h2,body.console .ad-main form>h2{font-size:20px;line-height:29px;font-weight:700;letter-spacing:0;color:#191F28}
+body.console .ad-main .cs-muted{font-size:13px;line-height:19.5px;color:#8B95A1}
+body.console .ad-main input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):not([type=color]):not([type=search]),body.console .ad-main select{min-height:48px;box-sizing:border-box;border:0;border-radius:12px;background-color:#F2F4F6;padding-left:14px;padding-right:14px;font-size:15px;color:#191F28;box-shadow:none}
+body.console .ad-main textarea{border:0;border-radius:12px;background:#F2F4F6;padding:12px 14px;font-size:15px;line-height:22.5px;color:#191F28;box-shadow:none}
+body.console .ad-main input:not([type=checkbox]):not([type=radio]):not([type=file]):hover,body.console .ad-main select:hover,body.console .ad-main textarea:hover{border:0;background-color:#EBEEF1}
+body.console .ad-main input:not([type=checkbox]):not([type=radio]):not([type=file]):focus,body.console .ad-main select:focus,body.console .ad-main textarea:focus{outline:0;border:0;background-color:#fff;box-shadow:inset 0 0 0 2px #FE9800}
+body.console .ad-main input::placeholder,body.console .ad-main textarea::placeholder{color:#B0B8C1}
+body.console .ad-main .cs-btn,body.console .ad-main .primary,body.console .ad-main .secondary{min-height:44px;padding:0 18px;border-radius:12px;font-size:15px;font-weight:600;box-shadow:none}
+body.console .ad-main .cs-btn-main,body.console .ad-main .primary{background:#FE9800;color:#fff}
+body.console .ad-main .cs-btn-main:hover,body.console .ad-main .primary:hover{background:#FB8800;box-shadow:none}
+body.console .ad-main .cs-table th{padding:12px 16px;border-bottom:1px solid #F2F4F6;color:#8B95A1;font-size:13px;font-weight:500}
+body.console .ad-main .cs-table td{padding:16px;border-bottom:1px solid #F2F4F6;font-size:15px}
+body.console .ad-main .ad-add{margin:0 0 16px;border-top:1px solid #F2F4F6;border-bottom:1px solid #F2F4F6}
+body.console .ad-main .ad-add+.ad-add{margin-top:-17px}
+body.console .ad-main .ad-add>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:56px;padding:0 4px;color:#F57800;font-size:17px;line-height:25.5px;font-weight:600;cursor:pointer}
+body.console .ad-main .ad-add>summary::-webkit-details-marker{display:none}
+body.console .ad-main .ad-add>summary::before{content:'';flex:none;width:24px;height:24px;border-radius:50%;background:#FFF3E0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 7v10M7 12h10' stroke='%23F57800' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/18px no-repeat}
+body.console .ad-main .ad-add[open]>summary::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12h10' stroke='%23F57800' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+body.console .ad-main .ad-add>summary small{margin-left:4px;color:#8B95A1;font-size:13px;font-weight:400}
+body.console .ad-main .ad-add-sub>summary{color:#4E5968;font-size:15px}
+body.console .ad-main .ad-add-sub>summary::before{background-color:#F2F4F6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='%236B7684' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+body.console .ad-main .ad-add-sub[open]>summary::before{transform:rotate(90deg)}
+body.console .ad-main .ad-add-body{padding:0 0 16px}
+body.console .ad-main .ad-add-body>.cs-panel{margin:0 0 12px;padding:20px 0 0;border:0;box-shadow:none;background:none}
+body.console .ad-main .ad-add-body>.cs-panel>h2{font-size:17px;line-height:25.5px;margin:0 0 8px}
+/* 기업 찾기·상태 탭 (토스 칩) */
+body.console .ad-main .co-find{margin:8px 0 12px}
+body.console .ad-main .co-find input{width:100%;max-width:480px;height:48px;box-sizing:border-box;border:0;border-radius:12px;font-size:15px;outline:0;padding-left:44px!important;background:#F2F4F6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5' fill='none' stroke='%238B95A1' stroke-width='2'/%3E%3Cpath d='M15.5 15.5L20 20' stroke='%238B95A1' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 14px center/20px no-repeat!important}
+body.console .ad-main .co-tabs{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;scrollbar-width:none}
+body.console .ad-main .co-tabs a{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;background:#F2F4F6;color:#4E5968;font-size:14px;font-weight:600;text-decoration:none}
+body.console .ad-main .co-tabs a b{color:#8B95A1;font-weight:600}
+body.console .ad-main .co-tabs a.on{background:#191F28;color:#fff}body.console .ad-main .co-tabs a.on b{color:#B0B8C1}
+body.console .ad-main .co-found{margin:0 0 8px}
+/* 휴대폰에서 내용이 짧으면 메뉴와 본문 사이가 벌어지던 것 */
+body.console .ad-shell{align-content:start}
+/* 기자 계정 줄: 중지·삭제를 나란히 두지 않고 삭제는 글자 버튼으로 */
+body.console .ad-main .cs-btn-danger.st-del{background:none;color:#F04452;padding:0 4px;min-height:44px}
+body.console .ad-main .co-find input{border:0!important;box-shadow:none!important}body.console .ad-main .co-find input:focus{box-shadow:inset 0 0 0 2px #FE9800!important}

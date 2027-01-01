@@ -3177,8 +3177,13 @@ def admin_companies():
             (SELECT group_concat(name,', ') FROM company_users WHERE company_id=co.id AND user_id IS NOT NULL) AS social_staff,
             (SELECT COUNT(*) FROM cases WHERE company_id=co.id) AS n_cases
             FROM companies co ORDER BY CASE co.status WHEN 'pending' THEN 0 WHEN 'active' THEN 1 WHEN 'listed' THEN 2 ELSE 3 END,co.id DESC""").fetchall()
+        # 운영자 2026-12-30: 기업이 수백 곳이라 찾기·상태별로 보기 (목록은 화면에서만 거름)
+        st_counts={}
+        for r in companies:st_counts[r['status']]=st_counts.get(r['status'],0)+1
     claims={r['id']:r['name'] for r in companies if r['status']=='listed'}
-    return render_template('admin_companies.html',companies=companies,statuses=COMPANY_STATUSES,claims=claims,master_id=admin_setting('biz_master_id'))
+    q=' '.join(request.args.get('q','').split())[:60];st=request.args.get('st','')
+    shown=[r for r in companies if (not st or r['status']==st) and (not q or any(q.lower() in (r[k] or '').lower() for k in ('name','brand','aliases','biz_name','official_email','contact_email')))]
+    return render_template('admin_companies.html',companies=shown,all_count=len(companies),st_counts=st_counts,q=q,st=st,statuses=dict(COMPANY_STATUSES,listed='등록만'),claims=claims,master_id=admin_setting('biz_master_id'))
 
 # ---- 집단 피해 공동 대응 (/groups) -------------------------------------------
 # 같은 업체·같은 피해가 쌓이면 운영자가 공동 대응을 열고 피해자 참여 신청을 받음.
@@ -3391,6 +3396,7 @@ import aialert;aialert.install(types.SimpleNamespace(**globals()))  # OpenAI 충
 import aiusage;aiusage.install(types.SimpleNamespace(**globals()))  # 기능별 AI 호출 횟수·토큰 기록 (aiusage.py)
 import public_data;public_data.install(types.SimpleNamespace(**globals()))
 import article_drafts;article_drafts.install(types.SimpleNamespace(**globals()))
+import article_data;article_data.install(types.SimpleNamespace(**globals()))  # 기사용 제보 자료: 집계·답변 받은 제보 목록 복사 (article_data.py, 운영자 2027-01-01)
 import ai_writer;ai_writer.install(types.SimpleNamespace(**globals()))  # AI 기사 쓰기: 보도자료·원문 → 오민주 기자 문체 기사 초안 (운영자 2026-11-17)  # 기사 초안함: 기사 스레드 초안을 관리자에서 고치고 복사 (운영자 2026-11-15)  # 공공데이터: 서버가 매일 받아 두고 관리자에서 봄 (public_data.py)
 import phoneauth;phoneauth.install(types.SimpleNamespace(**globals()))  # 휴대폰 번호로 시작하기 (phoneauth.py)
 import soboru_cm;soboru_cm.install(types.SimpleNamespace(**globals()))  # 소보루 커뮤니티: 내돈내산 후기 피드·골라주세요·수다방·사장님 소식 (soboru_cm.py)

@@ -1,0 +1,69 @@
+{% extends 'console.html' %}
+{% block title %}기사용 자료 | {{ site_name() }}{% endblock %}
+{% block content %}
+{# 운영자 2027-01-01: 기획 컷 '소보루 데이터'·'제보 그 후'용 제보센터 집계 (article_data.py). 개인정보 없음 #}
+<main class="cs-page kd">
+  <h1 class="cs-title">기사용 자료</h1>
+  <p class="cs-lead">제보센터 접수 자료를 기사에 쓸 수 있게 세어 뒀어요. 제보자 이름·연락처·지역은 넣지 않고, 요약은 기사 활용이나 공개에 동의한 제보만 보여요. 답변 비율과 평균 답변 일수는 3건 이상일 때만 내요.</p>
+
+  <nav class="kd-tabs" aria-label="기간">{% for n, label in ((30, '30일'), (90, '90일'), (180, '180일'), (365, '1년')) %}<a href="{{ url_for('admin_article_data', days=n) }}"{% if days == n %} class="on"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+
+  <div class="kd-sum">{% for k, v in d['전체'].items() %}<div><small>{{ k.replace('(건)', '') }}</small><b>{{ '{:,}'.format(v) }}<i>건</i></b></div>{% endfor %}</div>
+
+  <button type="button" class="kd-copy" id="kd-copy">기사 스레드에 붙여 넣을 글 복사하기</button>
+  <p class="kd-msg" id="kd-msg" role="status"></p>
+  <textarea id="kd-text" class="kd-text" readonly aria-label="복사할 글">{{ text }}</textarea>
+
+  {% macro table(title, rows) %}
+  <h2 class="kd-h">{{ title }}</h2>
+  <div class="cs-table-wrap"><table class="cs-table kd-t"><thead><tr><th>이름</th><th>접수</th><th>기업 전달</th><th>답변</th><th>답변 비율</th><th>평균 답변 일수</th></tr></thead><tbody>
+    {% for x in rows %}<tr><td>{{ x['이름'] }}</td><td>{{ x['접수(건)'] }}</td><td>{{ x['기업 전달(건)'] }}</td><td>{{ x['답변(건)'] }}</td>
+      <td>{{ '%d%%'|format(x['답변 비율(%)']) if x['답변 비율(%)'] is not none else '–' }}</td><td>{{ '%s일'|format(x['평균 답변 일수']) if x['평균 답변 일수'] is not none else '–' }}</td></tr>
+    {% else %}<tr><td colspan="6" class="cs-empty">이 기간에 접수된 제보가 없어요.</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% endmacro %}
+  {{ table('업종별', d['업종별']) }}
+  {{ table('기업별 (접수 많은 순)', d['기업별']) }}
+
+  <h2 class="kd-h">월별</h2>
+  <div class="cs-table-wrap"><table class="cs-table kd-t"><thead><tr><th>달</th><th>접수</th><th>기업 전달</th><th>답변</th><th>종결</th></tr></thead><tbody>
+    {% for m in d['월별'] %}<tr><td>{{ m['달'] }}</td><td>{{ m['접수(건)'] }}</td><td>{{ m['기업 전달(건)'] }}</td><td>{{ m['답변(건)'] }}</td><td>{{ m['종결(건)'] }}</td></tr>{% endfor %}
+  </tbody></table></div>
+
+  <h2 class="kd-h">기업 답변을 받았거나 종결된 제보 <small>{{ d['답변·종결 제보']|length }}건</small></h2>
+  <ul class="kd-cases">{% for c in d['답변·종결 제보'] %}
+    <li><p class="kd-meta">{{ c['접수번호'] }} · {{ c['업종'] }} · {{ c['기업'] }} · {{ c['단계'] }}{% if c['기사화'] %} · 기사화{% endif %}</p>
+      <b>{{ c['제목'] }}</b>
+      <p>{{ c['요약'] }}</p>
+      <p class="kd-meta">접수 {{ c['접수일'] }}{% if c['기업 답변일'] %} · 기업 답변 {{ c['기업 답변일'] }}{% endif %}{% if c['종결일'] %} · 종결 {{ c['종결일'] }}{% endif %} · 기사 활용 동의 {{ c['기사 활용 동의'] }}</p></li>
+  {% else %}<li class="cs-empty">아직 없어요.</li>{% endfor %}</ul>
+</main>
+<script>
+(function () {
+  var btn = document.getElementById('kd-copy'), msg = document.getElementById('kd-msg'), box = document.getElementById('kd-text');
+  btn.onclick = function () {
+    (navigator.clipboard ? navigator.clipboard.writeText(box.value) : Promise.reject()).then(function () { msg.textContent = '복사했어요. 기사 스레드에 붙여 넣으세요.'; },
+      function () { box.focus(); box.select(); msg.textContent = '글을 골라 뒀어요. 복사해서 붙여 넣으세요.'; });
+  };
+})();
+</script>
+<style>
+body.console .kd .cs-lead{font-size:15px;line-height:22.5px;color:#6B7684;max-width:720px}
+.kd-tabs{display:flex;gap:8px;margin:8px 0 16px}
+.kd-tabs a{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;background:#F2F4F6;color:#4E5968;font-size:14px;font-weight:600;text-decoration:none}
+.kd-tabs a.on{background:#191F28;color:#fff}
+.kd-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.kd-sum div{padding:16px;border-radius:16px;background:#F9FAFB}.kd-sum small{display:block;font-size:13px;color:#8B95A1}
+.kd-sum b{font-size:22px;line-height:31px;color:#191F28}.kd-sum i{font-style:normal;font-size:15px;margin-left:2px;color:#4E5968;font-weight:500}
+.kd-copy{display:block;width:100%;max-width:480px;min-height:56px;border:0;border-radius:16px;background:#FE9800;color:#fff;font-size:17px;font-weight:600;cursor:pointer}
+.kd-copy:hover{background:#FB8800}
+.kd-msg{min-height:20px;margin:6px 0;font-size:14px;color:#4E5968}
+.kd-text{width:100%;height:160px;box-sizing:border-box;border:0;border-radius:12px;background:#F2F4F6;padding:12px 14px;font-size:13px;line-height:1.6;color:#4E5968;resize:vertical}
+.kd-h{font-size:20px;line-height:29px;margin:32px 0 8px}.kd-h small{font-size:15px;color:#8B95A1;font-weight:500}
+.kd-cases{list-style:none;margin:0;padding:0}
+.kd-cases li{padding:16px 0;border-bottom:1px solid #F2F4F6}
+.kd-cases b{display:block;font-size:17px;line-height:25.5px;color:#191F28;margin:2px 0}
+.kd-cases p{margin:0;font-size:15px;line-height:22.5px;color:#4E5968}.kd-cases .kd-meta{font-size:13px;color:#8B95A1}
+@media(max-width:680px){.kd-sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+{% endblock %}
